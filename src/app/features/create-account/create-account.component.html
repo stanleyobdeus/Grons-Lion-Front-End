@@ -1,0 +1,278 @@
+<!-- Main form -->
+<div class="create-account-page">
+
+  <!-- Hero banner -->
+  <div class="hero-banner">
+    <div class="hero-content text-center text-white py-5">
+      <div class="hero-icon mx-auto mb-3">
+        <i class="fas fa-user-plus"></i>
+      </div>
+      <h2 class="fw-bold mb-1">Créer mon compte</h2>
+      <p class="mb-0 opacity-75">Complétez le formulaire pour finaliser votre inscription</p>
+    </div>
+  </div>
+
+  <!-- Token missing warning -->
+  <div *ngIf="!token" class="container py-5">
+    <div class="alert alert-warning d-flex align-items-center gap-3 shadow-sm">
+      <i class="fas fa-exclamation-triangle fa-2x text-warning"></i>
+      <div>
+        <h6 class="mb-1 fw-bold">Lien invalide</h6>
+        <p class="mb-0 text-muted">Ce lien d'invitation est invalide ou expiré. Veuillez contacter votre administrateur.</p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="token" class="container py-4">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Message succès / erreur serveur -->
+      <div *ngIf="hasSubmitted" class="mb-4">
+        <div *ngIf="submitSuccess" class="alert alert-success d-flex align-items-center gap-2 mb-0">
+          <i class="fas fa-check-circle"></i>
+          <span>{{ submitSuccess }} Redirection vers la page de connexion dans 3 secondes...</span>
+        </div>
+        <div *ngIf="submitError" class="alert alert-danger d-flex align-items-center gap-2 mb-0">
+          <i class="fas fa-exclamation-circle"></i>
+          <span>{{ submitError }}</span>
+        </div>
+      </div>
+
+      <!-- ── 1) Informations personnelles ── -->
+      <div class="form-card mb-4">
+        <div class="form-card-header">
+          <div class="section-icon">
+            <i class="fas fa-user"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Informations personnelles</h5>
+            <small class="text-muted">Vos informations d'identité</small>
+          </div>
+        </div>
+        <div class="form-card-body">
+          <div class="row g-4">
+
+            <!-- Photo upload -->
+            <div class="col-12 d-flex justify-content-center">
+              <div class="photo-upload-wrapper">
+                <img [src]="photoPreview || 'assets/img/avatar.png'" alt="Photo" class="owner-avatar" />
+                <label for="photoInput" class="avatar-edit-btn" title="Changer la photo">
+                  <i class="fas fa-camera"></i>
+                </label>
+                <input type="file" id="photoInput" accept="image/*"
+                  (change)="onPhotoSelected($event)" style="display:none" />
+                <p class="text-muted small mt-2 text-center mb-0">Photo du propriétaire</p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <mdb-form-control>
+                <input mdbInput mdbValidate type="text" id="lastName"
+                  class="form-control" formControlName="lastName" />
+                <label mdbLabel class="form-label fw-semibold" for="lastName">
+                  Nom <span class="text-danger">*</span>
+                </label>
+                <mdb-error *ngIf="f['lastName'].invalid && f['lastName'].touched">Requis.</mdb-error>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-6">
+              <mdb-form-control>
+                <input mdbInput mdbValidate type="text" id="firstName"
+                  class="form-control" formControlName="firstName" />
+                <label mdbLabel class="form-label fw-semibold" for="firstName">
+                  Prénom <span class="text-danger">*</span>
+                </label>
+                <mdb-error *ngIf="f['firstName'].invalid && f['firstName'].touched">Requis.</mdb-error>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-4">
+              <mdb-form-control>
+                <mdb-select [clearButton]="true" formControlName="sexe">
+                  <mdb-option value="Male">Masculin</mdb-option>
+                  <mdb-option value="Female">Féminin</mdb-option>
+                  <mdb-option value="Other">Autre</mdb-option>
+                </mdb-select>
+                <label mdbLabel class="form-label fw-semibold">
+                  Sexe <span class="text-danger">*</span>
+                </label>
+                <mdb-error *ngIf="f['sexe'].invalid && f['sexe'].touched">Requis.</mdb-error>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-4">
+              <mdb-form-control>
+                <input mdbInput mdbValidate type="text" id="numeroIdentiteOnwer"
+                  class="form-control" formControlName="numeroIdentiteOnwer" />
+                <label mdbLabel class="form-label fw-semibold" for="numeroIdentiteOnwer">
+                  N° Identité <span class="text-danger">*</span>
+                </label>
+                <mdb-error *ngIf="f['numeroIdentiteOnwer'].invalid && f['numeroIdentiteOnwer'].touched">Requis.</mdb-error>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-4">
+              <mdb-form-control>
+                <input mdbInput mdbValidate type="tel" id="phone"
+                  class="form-control" formControlName="phone" />
+                <label mdbLabel class="form-label fw-semibold" for="phone">
+                  Téléphone <span class="text-danger">*</span>
+                </label>
+                <mdb-error *ngIf="f['phone'].invalid && f['phone'].touched">
+                  <span *ngIf="f['phone'].errors?.['required']">Requis.</span>
+                  <span *ngIf="f['phone'].errors?.['pattern']">Format invalide (ex: +50912345678).</span>
+                </mdb-error>
+              </mdb-form-control>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 2) Adresse ── -->
+      <div class="form-card mb-4" formGroupName="adresse">
+        <div class="form-card-header">
+          <div class="section-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Adresse</h5>
+            <small class="text-muted">Informations de localisation (optionnel)</small>
+          </div>
+        </div>
+        <div class="form-card-body">
+          <div class="row g-4">
+            <div class="col-12">
+              <mdb-form-control>
+                <input mdbInput type="text" id="street" class="form-control" formControlName="street" />
+                <label mdbLabel class="form-label fw-semibold" for="street">Rue / Adresse ligne 1</label>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-4">
+              <mdb-form-control>
+                <input mdbInput type="text" id="city" class="form-control" formControlName="city" />
+                <label mdbLabel class="form-label fw-semibold" for="city">Ville</label>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-4">
+              <mdb-form-control>
+                <input mdbInput type="text" id="state" class="form-control" formControlName="state" />
+                <label mdbLabel class="form-label fw-semibold" for="state">Province / État</label>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-2">
+              <mdb-form-control>
+                <input mdbInput type="text" id="postal_code" class="form-control" formControlName="postal_code" />
+                <label mdbLabel class="form-label fw-semibold" for="postal_code">Code postal</label>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-2">
+              <mdb-form-control>
+                <mdb-select [clearButton]="true" formControlName="country">
+                  <mdb-option value="HT">Haïti</mdb-option>
+                  <mdb-option value="CA">Canada</mdb-option>
+                  <mdb-option value="US">USA</mdb-option>
+                  <mdb-option value="FR">France</mdb-option>
+                </mdb-select>
+                <label mdbLabel class="form-label fw-semibold">Pays</label>
+              </mdb-form-control>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 3) Informations de connexion ── -->
+      <div class="form-card mb-4">
+        <div class="form-card-header">
+          <div class="section-icon">
+            <i class="fas fa-key"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Informations de connexion</h5>
+            <small class="text-muted">Identifiants pour accéder à l'application</small>
+          </div>
+        </div>
+        <div class="form-card-body">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <mdb-form-control>
+                <input mdbInput mdbValidate type="text" id="username"
+                  class="form-control" formControlName="username" />
+                <label mdbLabel class="form-label fw-semibold" for="username">
+                  Nom d'utilisateur <span class="text-danger">*</span>
+                </label>
+                <mdb-error *ngIf="f['username'].invalid && f['username'].touched">
+                  <span *ngIf="f['username'].errors?.['required']">Requis.</span>
+                  <span *ngIf="f['username'].errors?.['minlength']">Minimum 3 caractères.</span>
+                  <span *ngIf="f['username'].errors?.['maxlength']">Maximum 50 caractères.</span>
+                </mdb-error>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-8">
+              <mdb-form-control>
+                <input mdbInput mdbValidate type="email" id="email"
+                  class="form-control" formControlName="email" />
+                <label mdbLabel class="form-label fw-semibold" for="email">
+                  Email <span class="text-danger">*</span>
+                </label>
+                <mdb-error *ngIf="f['email'].invalid && f['email'].touched">
+                  <span *ngIf="f['email'].errors?.['required']">Requis.</span>
+                  <span *ngIf="f['email'].errors?.['email']">Email invalide.</span>
+                </mdb-error>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-6">
+              <mdb-form-control>
+                <input mdbInput mdbValidate [type]="showPassword ? 'text' : 'password'" id="password"
+                  class="form-control" formControlName="password" />
+                <label mdbLabel class="form-label fw-semibold" for="password">
+                  Mot de passe <span class="text-danger">*</span>
+                </label>
+                <span class="password-toggle" (click)="showPassword = !showPassword">
+                  <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                </span>
+                <mdb-error *ngIf="f['password'].invalid && f['password'].touched">
+                  <span *ngIf="f['password'].errors?.['required']">Requis.</span>
+                  <span *ngIf="f['password'].errors?.['minlength']">Minimum 8 caractères.</span>
+                </mdb-error>
+              </mdb-form-control>
+            </div>
+
+            <div class="col-md-6">
+              <mdb-form-control>
+                <input mdbInput [type]="showConfirm ? 'text' : 'password'" id="confirmPassword"
+                  class="form-control" [class.is-invalid]="passwordMismatch"
+                  formControlName="confirmPassword" />
+                <label mdbLabel class="form-label fw-semibold" for="confirmPassword">
+                  Confirmer le mot de passe <span class="text-danger">*</span>
+                </label>
+                <span class="password-toggle" (click)="showConfirm = !showConfirm">
+                  <i [class]="showConfirm ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                </span>
+                <div *ngIf="passwordMismatch" class="invalid-feedback d-block">
+                  Les mots de passe ne correspondent pas.
+                </div>
+              </mdb-form-control>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="text-center pb-5">
+        <button type="submit" class="btn btn-success btn-submit px-5 py-3" [disabled]="form.invalid || isSubmitting">
+          <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!isSubmitting" class="fas fa-user-check me-2"></i>
+          {{ isSubmitting ? 'Création en cours...' : 'Créer mon compte' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+</div>

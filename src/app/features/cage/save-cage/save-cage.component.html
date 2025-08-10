@@ -1,0 +1,80 @@
+<!-- Header -->
+<div class="cage-modal-header">
+  <div class="cage-modal-icon">
+    <i class="fas fa-border-all"></i>
+  </div>
+  <div>
+    <h5 class="mb-0 fw-bold">{{ 'CAGE.ADD' | translate }}</h5>
+    <small class="text-muted">{{ 'CAGE.ADD_SUBTITLE' | translate }}</small>
+  </div>
+  <button class="btn-modal-close ms-auto" (click)="modalRef.close()">
+    <i class="fas fa-times"></i>
+  </button>
+</div>
+
+<!-- Error -->
+<div *ngIf="errorMessage" class="cage-alert-error">
+  <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage }}
+</div>
+
+<!-- Form -->
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <div class="cage-form-body">
+
+    <!-- Image upload -->
+    <div class="cage-upload-zone" [class.has-preview]="previewUrl">
+      <ng-container *ngIf="!previewUrl">
+        <label for="cageFile" class="upload-label">
+          <div class="upload-icon"><i class="fas fa-camera"></i></div>
+          <div class="upload-text">{{ 'CAGE.PHOTO_HINT' | translate }}</div>
+          <div class="upload-sub">{{ 'CAGE.PHOTO_SUB' | translate }}</div>
+        </label>
+        <input id="cageFile" type="file" accept="image/*" class="upload-input" (change)="onFileChange($event)" />
+      </ng-container>
+      <ng-container *ngIf="previewUrl">
+        <img [src]="previewUrl" class="upload-preview" alt="Aperçu" />
+        <button type="button" class="upload-remove" (click)="clearImage()">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </ng-container>
+    </div>
+
+    <!-- Nom -->
+    <div class="cage-field">
+      <label class="cage-label">{{ 'CAGE.NAME_LABEL' | translate }} <span class="text-danger">*</span></label>
+      <input type="text" class="cage-input" formControlName="nom"
+        [class.is-invalid]="isInvalid('nom')"
+        placeholder="{{ 'CAGE.NAME_PLACEHOLDER' | translate }}" />
+      <div class="cage-error" *ngIf="isInvalid('nom')">{{ 'FORM.REQUIRED' | translate }}</div>
+    </div>
+
+    <!-- Capacité -->
+    <div class="cage-field">
+      <label class="cage-label">{{ 'CAGE.CAPACITY' | translate }} <span class="text-danger">*</span></label>
+      <input type="number" class="cage-input" formControlName="capacity" min="1"
+        [class.is-invalid]="isInvalid('capacity')"
+        placeholder="Ex: 50" />
+      <div class="cage-error" *ngIf="isInvalid('capacity')">{{ 'CAGE.CAPACITY_MIN' | translate }}</div>
+    </div>
+
+    <!-- Description -->
+    <div class="cage-field cage-field-full">
+      <label class="cage-label">{{ 'CAGE.DESCRIPTION' | translate }}</label>
+      <textarea class="cage-input cage-textarea" formControlName="description" rows="3"
+        placeholder="{{ 'CAGE.DESC_PLACEHOLDER' | translate }}"></textarea>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="cage-modal-footer">
+    <button type="button" class="btn btn-cage-cancel" (click)="modalRef.close()">
+      <i class="fas fa-times me-2"></i>{{ 'COMMON.CANCEL' | translate }}
+    </button>
+    <button type="submit" class="btn btn-cage-save" [disabled]="isSubmitting">
+      <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+      <i *ngIf="!isSubmitting" class="fas fa-save me-2"></i>
+      {{ (isSubmitting ? 'CAGE.SAVING' : 'COMMON.SAVE') | translate }}
+    </button>
+  </div>
+</form>

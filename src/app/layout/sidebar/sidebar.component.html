@@ -1,0 +1,202 @@
+<div class="sidebar-wrapper">
+  <!-- Logo -->
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-icon">
+      <i class="fas fa-tractor"></i>
+    </div>
+    <div class="sidebar-brand-text">
+      <span class="sidebar-brand-name">GrosLion</span>
+      <span class="sidebar-brand-sub">Farm Management</span>
+    </div>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- Menu -->
+  <ul class="sidenav-menu sidebar-nav">
+    <!-- Utilisateurs -->
+    <mdb-sidenav-item>
+      <a class="sidenav-link sidebar-link">
+        <div class="sidebar-link-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <span>{{ "NAV.USER" | translate }}</span>
+      </a>
+      <ul mdbCollapse class="sidenav-collapse">
+        <li class="sidenav-item">
+          <a
+            class="sidenav-link sidebar-sub-link"
+            routerLink="/profile"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-user-circle me-2"></i
+            >{{ "NAV.USER_PROFILE" | translate }}
+          </a>
+        </li>
+        <li class="sidenav-item">
+          <a
+            class="sidenav-link sidebar-sub-link"
+            routerLink="/gestion-utilisateur"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-users-cog me-2"></i
+            >{{ "NAV.USER_MANAGEMENT" | translate }}
+          </a>
+        </li>
+      </ul>
+    </mdb-sidenav-item>
+
+    <!-- Rôles -->
+    <mdb-sidenav-item>
+      <a class="sidenav-link sidebar-link">
+        <div class="sidebar-link-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <span>{{ "NAV.ROLE" | translate }}</span>
+      </a>
+      <ul mdbCollapse class="sidenav-collapse">
+        <li class="sidenav-item">
+          <a
+            class="sidenav-link sidebar-sub-link"
+            routerLink="/role-create"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-plus-circle me-2"></i
+            >{{ "NAV.ROLE_CREATE" | translate }}
+          </a>
+        </li>
+        <li class="sidenav-item">
+          <a
+            class="sidenav-link sidebar-sub-link"
+            routerLink="/role-list"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-list me-2"></i>{{ "NAV.ROLE_LIST" | translate }}
+          </a>
+        </li>
+        <li class="sidenav-item">
+          <a
+            class="sidenav-link sidebar-sub-link"
+            routerLink="/role-assign"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-link me-2"></i>{{ "NAV.ROLE_ASSIGN" | translate }}
+          </a>
+        </li>
+      </ul>
+    </mdb-sidenav-item>
+
+    <!-- Ferme -->
+    <mdb-sidenav-item>
+      <a class="sidenav-link sidebar-link">
+        <div class="sidebar-link-icon">
+          <i class="fas fa-tractor"></i>
+        </div>
+        <span>{{ "NAV.FARM" | translate }}</span>
+      </a>
+      <ul mdbCollapse class="sidenav-collapse">
+        <li class="sidenav-item">
+          <a
+            class="sidenav-link sidebar-sub-link"
+            routerLink="/list-famer"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-list me-2"></i>{{ "NAV.FARM_LIST" | translate }}
+          </a>
+        </li>
+      </ul>
+    </mdb-sidenav-item>
+
+    <!-- Travailleur -->
+    <mdb-sidenav-item>
+      <a class="sidenav-link sidebar-link">
+        <div class="sidebar-link-icon">
+          <i class="fas fa-hard-hat"></i>
+        </div>
+        <span>{{ "NAV.WORKER" | translate }}</span>
+      </a>
+      <ul mdbCollapse class="sidenav-collapse">
+        <li class="sidenav-item">
+          <a
+            class="sidenav-link sidebar-sub-link"
+            routerLink="/worker/save"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-plus-circle me-2"></i
+            >{{ "NAV.WORKER_REGISTER" | translate }}
+          </a>
+        </li>
+        <li class="sidenav-item">
+          <a
+            class="sidenav-link sidebar-sub-link"
+            routerLink="/worker/list"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-list me-2"></i>{{ "NAV.WORKER_LIST" | translate }}
+          </a>
+        </li>
+      </ul>
+    </mdb-sidenav-item>
+
+    <!-- Cage -->
+    <li class="sidenav-item list-unstyled">
+      <a class="sidenav-link sidebar-link sidebar-direct-link"
+        routerLink="/cage/list" routerLinkActive="sidebar-direct-active">
+        <div class="sidebar-link-icon">
+          <i class="fas fa-border-all"></i>
+        </div>
+        <span>{{ "NAV.CAGE" | translate }}</span>
+      </a>
+    </li>
+
+    <!-- Animal -->
+    <mdb-sidenav-item>
+      <a class="sidenav-link sidebar-link">
+        <div class="sidebar-link-icon">
+          <i class="fas fa-paw"></i>
+        </div>
+        <span>{{ "NAV.ANIMAL" | translate }}</span>
+      </a>
+      <ul mdbCollapse class="sidenav-collapse">
+        <li class="sidenav-item">
+          <a class="sidenav-link sidebar-sub-link" routerLinkActive="active">
+            <i class="fas fa-plus-circle me-2"></i
+            >{{ "NAV.ANIMAL_REGISTER" | translate }}
+          </a>
+        </li>
+        <li class="sidenav-item">
+          <a
+            class="sidenav-link sidebar-sub-link"
+            routerLink="/animal/list"
+            routerLinkActive="active"
+          >
+            <i class="fas fa-list me-2"></i>{{ "NAV.ANIMAL_LIST" | translate }}
+          </a>
+        </li>
+      </ul>
+    </mdb-sidenav-item>
+
+    <!-- Couple -->
+    <mdb-sidenav-item>
+      <a class="sidenav-link sidebar-link">
+        <div class="sidebar-link-icon">
+          <i class="fas fa-venus-mars"></i>
+        </div>
+        <span>{{ "NAV.COUPLE" | translate }}</span>
+      </a>
+      <ul mdbCollapse class="sidenav-collapse">
+        <li class="sidenav-item">
+          <a class="sidenav-link sidebar-sub-link" routerLinkActive="active">
+            <i class="fas fa-random me-2"></i
+            >{{ "NAV.COUPLE_CROSSING" | translate }}
+          </a>
+        </li>
+        <li class="sidenav-item">
+          <a class="sidenav-link sidebar-sub-link" routerLinkActive="active">
+            <i class="fas fa-list me-2"></i>{{ "NAV.COUPLE_LIST" | translate }}
+          </a>
+        </li>
+      </ul>
+    </mdb-sidenav-item>
+  </ul>
+</div>

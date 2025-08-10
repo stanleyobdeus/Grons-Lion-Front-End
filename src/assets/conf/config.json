@@ -1,0 +1,15 @@
+{
+  "name": "GROS-LION-UI",
+  "version": "0.0.2",
+  "sigerh-core": {
+    "endpoint": "http://localhost:7979"
+  },
+  "keycloak": {
+    "config": {
+      "realm": "GrosLion",
+      "url": "http://192.168.150.4:3073",
+      "clientId": "gros-lion-lapin"
+    },
+    "bearerExcludedUrls": ["/assets", "/GROS-LION"]
+  }
+}

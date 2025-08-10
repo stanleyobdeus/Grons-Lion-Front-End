@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(cmd /c \"cd \\\\\"C:\\\\Users\\\\Developpeur Web\\\\Downloads\\\\MDB5-ANGULAR-UI-KIT-Pro-Advanced\\\\\" && node node_modules/typescript/bin/tsc --noEmit\")",
+      "Bash(/mnt/c/Windows/System32/cmd.exe /c \"cd \\\\\"C:\\\\Users\\\\Developpeur Web\\\\Downloads\\\\MDB5-ANGULAR-UI-KIT-Pro-Advanced\\\\\" && node node_modules/typescript/bin/tsc --noEmit\")"
+    ]
+  }
+}

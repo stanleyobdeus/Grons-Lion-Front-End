@@ -1,0 +1,99 @@
+.list-page {
+  padding: 24px;
+}
+
+.page-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, #1a7a4a, #2e9e60);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+// Table header
+.table-header th {
+  background: #f8fafb;
+  color: #374151;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid #e5e7eb;
+  padding: 12px 16px;
+  white-space: nowrap;
+
+  &.sortable {
+    cursor: pointer;
+    user-select: none;
+    &:hover { background: #f0fdf4; color: #1a7a4a; }
+  }
+}
+
+// Table rows
+tbody tr {
+  font-size: 0.875rem;
+  transition: background 0.15s;
+
+  td { padding: 12px 16px; vertical-align: middle; }
+
+  &:hover td { background: #f0fdf4; }
+}
+
+tbody tr.row-clickable {
+  cursor: pointer;
+
+  &:hover td { background: #e8f5ee; }
+  &:active td { background: #d1fae5; }
+}
+
+// Status badges
+.badge-success  { background: #d1fae5; color: #065f46; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.badge-warning  { background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.badge-danger   { background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.badge-secondary{ background: #f3f4f6; color: #6b7280; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+
+// Type badge
+.badge-type {
+  background: #ede9fe;
+  color: #5b21b6;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+// Action buttons
+.btn-action {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 0.75rem;
+}
+
+// Pagination
+.pagination .page-link {
+  border-radius: 6px !important;
+  margin: 0 2px;
+  font-size: 0.82rem;
+  color: #374151;
+  border-color: #e5e7eb;
+}
+
+.pagination .page-item.active .page-link {
+  background: #1a7a4a;
+  border-color: #1a7a4a;
+  color: #fff;
+}
+
+.pagination .page-item.disabled .page-link {
+  opacity: 0.4;
+  pointer-events: none;
+}

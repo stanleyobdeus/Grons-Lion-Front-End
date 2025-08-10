@@ -1,0 +1,55 @@
+.custom-upload-wrapper {
+  border: 2px dashed #6c757d;
+  border-radius: 12px;
+  background-color: #f8f9fa;
+  padding: 40px 20px;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e9ecef;
+  }
+}
+
+.custom-file-upload .file-drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-file-upload .file-drop-zone::before {
+  content: "⬆️";
+  font-size: 32px;
+  margin-bottom: 10px;
+  display: block;
+  color: #495057;
+}
+
+.custom-file-upload .file-drop-message {
+  font-size: 16px;
+  font-weight: 500;
+  color: #495057;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.shake {
+  animation: shake 0.3s;
+}

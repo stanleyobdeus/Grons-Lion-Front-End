@@ -1,0 +1,184 @@
+// ── Reset MDB modal defaults ──────────────────────────────────────
+:host {
+  display: block;
+}
+
+// ── Header ───────────────────────────────────────────────────────
+.dlg-header {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.dlg-header-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a3d1f 0%, #1a7a4a 55%, #22c55e 100%);
+}
+
+.dlg-header-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px 18px;
+}
+
+.dlg-header-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.dlg-title {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.dlg-close-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+
+  &:hover { background: rgba(255, 255, 255, 0.28); }
+}
+
+// ── Body ─────────────────────────────────────────────────────────
+.dlg-body {
+  padding: 32px 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: #fff;
+}
+
+.dlg-body-icon-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.dlg-body-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fef9c3, #fef08a);
+  border: 3px solid #fde047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ca8a04;
+  font-size: 1.8rem;
+  box-shadow: 0 6px 24px rgba(202, 138, 4, 0.2);
+}
+
+.dlg-body-content {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #374151;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+// ── Footer ───────────────────────────────────────────────────────
+.dlg-footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 24px 24px;
+  background: #fff;
+  border-top: 1px solid #f3f4f6;
+}
+
+.dlg-btn-confirm {
+  background: linear-gradient(135deg, #1a7a4a, #22c55e);
+  color: #fff;
+  border: none;
+  padding: 0.55rem 2rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+  transition: all 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    background: linear-gradient(135deg, #155f3a, #16a34a);
+    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+    transform: translateY(-2px);
+    color: #fff;
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+  }
+}
+
+.dlg-btn-cancel {
+  background: #f9fafb;
+  color: #374151;
+  border: 1.5px solid #e5e7eb;
+  padding: 0.55rem 1.8rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    transform: translateY(-1px);
+    color: #374151;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ── Override MDB modal padding ────────────────────────────────────
+::ng-deep .modal-content {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+::ng-deep .modal-header,
+::ng-deep .modal-body,
+::ng-deep .modal-footer {
+  padding: 0 !important;
+  border: none !important;
+}

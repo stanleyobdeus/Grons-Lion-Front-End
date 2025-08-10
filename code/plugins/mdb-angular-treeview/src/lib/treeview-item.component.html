@@ -1,0 +1,60 @@
+<ng-container *ngIf="!hasChildren">
+  <ng-container *ngIf="selectable" [ngTemplateOutlet]="checkboxTemplate"></ng-container>
+  <i *ngIf="node.icon" [ngClass]="node.icon"></i>
+  {{ node[textField] }}
+</ng-container>
+
+<ng-container *ngIf="hasChildren">
+  <a
+    #anchor
+    class="treeview-category"
+    role="button"
+    tabindex="-1"
+    [attr.aria-expanded]="!node.collapsed"
+    [ngClass]="{ 'treeview-disabled': node.disabled, active: active }"
+    [ngStyle]="{ 'margin-left.rem': selectable ? -1 : 0 }"
+    (click)="_onClick($event)"
+  >
+    <span aria-label="toggle">
+      <i class="mx-1" [ngClass]="collapseIconClass" [ngStyle]="rotationStyle"></i
+    ></span>
+    <ng-container *ngIf="selectable" [ngTemplateOutlet]="checkboxTemplate"></ng-container>
+    <i *ngIf="node.icon" [ngClass]="node.icon"></i>
+    {{ node[treeview.textField] }}</a
+  >
+  <ul
+    role="tree"
+    [ngClass]="{ 'treeview-line': line }"
+    mdbCollapse
+    [collapsed]="node.collapsed"
+    (collapseShow)="_onCollapseShow()"
+    (collapseHide)="_onCollapseHide()"
+  >
+    <mdb-treeview-item
+      #childItem
+      *ngFor="let childNode of node[childrenField]"
+      [accordion]="accordion"
+      [checkedField]="checkedField"
+      [childrenField]="childrenField"
+      [line]="line"
+      [node]="childNode"
+      [openOnClick]="openOnClick"
+      [rotationAngle]="rotationAngle"
+      [selectable]="selectable"
+      [textField]="textField"
+    ></mdb-treeview-item>
+  </ul>
+</ng-container>
+
+<ng-template #checkboxTemplate>
+  <input
+    mdbCheckbox
+    class="form-check-input mx-1"
+    type="checkbox"
+    value=""
+    [disabled]="node.disabled"
+    (click)="_onCheckboxClick()"
+    [checked]="node[checkedField]"
+    (change)="_onCheckboxChange()"
+  />
+</ng-template>

@@ -1,0 +1,92 @@
+<div
+  class="card d-flex justify-content-center align-items-center"
+  style="padding: 30px; margin: 20px"
+>
+  <form [formGroup]="firstFormGroup" (ngSubmit)="onSubmit()" class="w-50">
+    <!-- Logo entreprise -->
+    <div class="text-center mb-4">
+      <img
+        src="assets/img/gwo-lyon-icon.png"
+        alt="Logo entreprise"
+        style="max-width: 120px"
+      />
+    </div>
+
+    <!-- Champs inputs -->
+    <div class="mb-3">
+      <!-- Username -->
+      <mdb-form-control>
+        <input
+          mdbInput
+          mdbValidate
+          type="text"
+          id="username"
+          class="form-control"
+          formControlName="username"
+        />
+        <label mdbLabel class="form-label fw-bold" for="username">
+          Nom d’utilisateur <span class="text-danger">*</span>
+        </label>
+      </mdb-form-control>
+    </div>
+
+    <div class="mb-3">
+      <!-- Password -->
+      <mdb-form-control>
+        <input
+          mdbInput
+          mdbValidate
+          type="password"
+          id="password"
+          class="form-control"
+          formControlName="password"
+        />
+        <label mdbLabel class="form-label fw-bold" for="password">
+          Mot de passe <span class="text-danger">*</span>
+        </label>
+      </mdb-form-control>
+    </div>
+
+    <div class="mb-3">
+      <!-- Confirm Password -->
+      <mdb-form-control>
+        <input
+          mdbInput
+          mdbValidate
+          type="password"
+          id="confirmPassword"
+          class="form-control"
+          formControlName="confirmPassword"
+        />
+        <label mdbLabel class="form-label fw-bold" for="confirmPassword">
+          Confirmer mot de passe <span class="text-danger">*</span>
+        </label>
+      </mdb-form-control>
+
+      <!-- ⚠️ Message erreur si mots de passe différents -->
+      <div
+        class="text-danger mt-1"
+        *ngIf="
+          firstFormGroup.hasError('passwordMismatch') &&
+          firstFormGroup.get('confirmPassword')?.touched
+        "
+      >
+        ⚠️ Les mots de passe ne correspondent pas.
+      </div>
+    </div>
+
+    <!-- Boutons en bas -->
+    <div class="text-center mt-4">
+      <button
+        type="submit"
+        class="btn btn-primary me-2"
+        [disabled]="firstFormGroup.invalid"
+      >
+        Enregistrer
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

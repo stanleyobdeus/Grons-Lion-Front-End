@@ -1,0 +1,75 @@
+@import "@fortawesome/fontawesome-free/css/all.css";
+
+@import "mdb-angular-ui-kit/assets/scss/mdb.scss";
+
+// ─── Boutons globaux : carrés, sans ombre ────────────────────────
+.btn,
+button.btn,
+a.btn {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  &:hover,
+  &:focus,
+  &:active,
+  &.active {
+    box-shadow: none !important;
+  }
+}
+
+.page-link {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+@import "mdb-angular-calendar/scss/calendar.scss";
+@import "mdb-angular-wysiwyg/scss/wysiwyg.scss";
+@import "mdb-angular-drag-and-drop/scss/drag-and-drop.scss";
+//@import "mdb-angular-vector-maps/scss/vector-map.scss";
+@import "mdb-angular-file-upload/scss/file-upload.scss";
+@import "mdb-angular-treeview/scss/treeview.scss";
+@import "mdb-angular-transfer/scss/transfer.scss";
+@import "mdb-angular-mention/scss/mention.scss";
+@import "mdb-angular-parallax/scss/parallax.scss";
+@import "mdb-angular-countdown/scss/countdown.scss";
+@import "mdb-angular-color-picker/scss/color-picker.scss";
+@import "mdb-angular-multi-item-carousel/scss/multi-item-carousel.scss";
+@import "mdb-angular-ecommerce-gallery/scss/ecommerce-gallery.scss";
+@import "mdb-angular-organization-chart/scss/organization-chart.scss";
+@import "mdb-angular-treetable/scss/treetable.scss";
+
+@import "mdb-angular-file-upload/scss/file-upload.scss";
+
+// ─── Sidebar : largeur réduite, pas de scroll horizontal ─────────
+mdb-sidenav .sidenav,
+mdb-sidenav {
+  width: 240px !important;
+  max-width: 240px !important;
+  overflow-x: hidden !important;
+}
+
+mdb-sidenav-layout mdb-sidenav-content {
+  padding-left: 240px !important;
+}
+
+// ─── Date input global ───────────────────────────────────────────
+input[type="date"] {
+  position: relative;
+  cursor: pointer;
+  color: #111827;
+  font-size: 0.875rem;
+
+  &::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+    filter: invert(40%) sepia(80%) saturate(400%) hue-rotate(90deg);
+    transition: opacity 0.2s;
+
+    &:hover { opacity: 1; }
+  }
+
+  &:focus {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12) !important;
+    outline: none;
+  }
+}

@@ -1,0 +1,30 @@
+<div class="at-toast">
+
+  <!-- Barre de progression -->
+  <div class="at-progress">
+    <div class="at-progress-bar" [style.width.%]="progress"></div>
+  </div>
+
+  <div class="at-body">
+    <!-- Icône -->
+    <div class="at-icon">
+      <i class="fas fa-paw"></i>
+    </div>
+
+    <!-- Texte -->
+    <div class="at-content">
+      <p class="at-title">{{ 'ANIMAL.TOAST_TITLE' | translate }}</p>
+      <p class="at-msg">
+        {{ 'ANIMAL.TOAST_MSG_1' | translate }}
+        <strong class="at-cage-name">{{ cageName }}</strong>
+        {{ 'ANIMAL.TOAST_MSG_2' | translate }}
+      </p>
+    </div>
+
+    <!-- Fermer -->
+    <button class="at-close" (click)="close()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+</div>

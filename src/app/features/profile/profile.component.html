@@ -1,0 +1,257 @@
+<!-- ── SKELETON (pendant le chargement) ───────────────────────── -->
+<div class="profile-wrapper" *ngIf="loading">
+
+  <!-- Sidebar skeleton -->
+  <aside class="profile-sidebar">
+    <div class="profile-avatar-wrap">
+      <div class="sk-circle"></div>
+      <div class="sk-bar" style="width:80px;height:22px;margin-top:8px;border-radius:999px"></div>
+    </div>
+    <div class="profile-sidebar-name sk-card">
+      <div class="sk-bar" style="width:70%;height:18px;margin:0 auto 8px"></div>
+      <div class="sk-bar" style="width:50%;height:14px;margin:0 auto"></div>
+    </div>
+    <div class="recap-block sidebar-recap-block" style="gap:10px;display:flex;flex-direction:column">
+      <div class="sk-bar" style="width:100%;height:14px"></div>
+      <div class="sk-bar" style="width:90%;height:14px"></div>
+      <div class="sk-bar" style="width:80%;height:14px"></div>
+      <div class="sk-bar" style="width:85%;height:14px"></div>
+    </div>
+  </aside>
+
+  <!-- Main skeleton -->
+  <main class="profile-main">
+    <div class="pcard" *ngFor="let c of [1,2,3]">
+      <div class="pcard-header">
+        <div class="sk-icon"></div>
+        <div class="sk-bar" style="width:160px;height:14px"></div>
+      </div>
+      <div class="pcard-body">
+        <div class="recap-blocks">
+          <div class="recap-block" *ngFor="let b of [1,2]">
+            <div class="sk-bar" style="width:50%;height:12px;margin-bottom:12px"></div>
+            <div class="sk-bar" style="width:100%;height:12px;margin-bottom:8px"></div>
+            <div class="sk-bar" style="width:90%;height:12px;margin-bottom:8px"></div>
+            <div class="sk-bar" style="width:80%;height:12px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ── ERROR ──────────────────────────────────────────────────── -->
+<div class="profile-error" *ngIf="error && !loading">
+  <div class="error-icon"><i class="fas fa-exclamation-circle"></i></div>
+  <p>{{ 'COMMON.ERROR_SERVER' | translate }}</p>
+</div>
+
+<!-- ── PROFILE CONTENT ────────────────────────────────────────── -->
+<div class="profile-wrapper" *ngIf="profile && !loading">
+
+  <!-- ── LEFT SIDEBAR ─────────────────────────────── -->
+  <aside class="profile-sidebar">
+
+    <div class="profile-avatar-wrap">
+      <!-- Photo backend -->
+      <img *ngIf="photoUrl" [src]="photoUrl" alt="Photo" class="profile-photo" />
+      <!-- Avatar par défaut -->
+      <div *ngIf="!photoUrl" class="profile-initials-circle">
+        <i class="fas fa-user-circle"></i>
+      </div>
+      <span class="profile-status-badge" [class.active]="profile.active">
+        <i class="fas fa-circle me-1"></i>
+        {{ profile.active ? ('PROFILE.ACTIVE' | translate) : 'Inactif' }}
+      </span>
+    </div>
+
+    <div class="profile-sidebar-name">
+      <h2>{{ fullName }}</h2>
+      <p class="profile-username-text"><i class="fas fa-at me-1"></i>{{ profile.username }}</p>
+    </div>
+
+    <div class="recap-block sidebar-recap-block">
+      <div class="recap-block-title"><i class="fas fa-address-card me-2 text-success"></i>Contact</div>
+      <div class="recap-row" *ngIf="profile.email">
+        <span class="recap-label"><i class="fas fa-envelope me-1"></i>{{ 'WORKER.EMAIL' | translate }}</span>
+        <span class="recap-value">{{ profile.email }}</span>
+      </div>
+      <div class="recap-row" *ngIf="profile.phone">
+        <span class="recap-label"><i class="fas fa-phone me-1"></i>{{ 'WORKER.PHONE' | translate }}</span>
+        <span class="recap-value">{{ profile.phone }}</span>
+      </div>
+      <div class="recap-row" *ngIf="profile.sexe">
+        <span class="recap-label"><i class="fas fa-venus-mars me-1"></i>{{ 'WORKER.SEX' | translate }}</span>
+        <span class="recap-value">{{ profile.sexe }}</span>
+      </div>
+    </div>
+
+    <div class="profile-farm-badge" *ngIf="profile.famer">
+      <i class="fas fa-tractor me-2"></i>
+      <div>
+        <div class="farm-badge-label">Ferme associée</div>
+        <div class="farm-badge-name">{{ profile.famer.name }}</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── MAIN CONTENT ──────────────────────────────── -->
+  <main class="profile-main">
+
+    <!-- Personal info -->
+    <div class="pcard">
+      <div class="pcard-header">
+        <div class="pcard-header-icon"><i class="fas fa-id-card"></i></div>
+        <span>{{ 'PROFILE.PERSONAL_INFO' | translate }}</span>
+      </div>
+      <div class="pcard-body">
+        <div class="recap-blocks">
+          <div class="recap-block">
+            <div class="recap-block-title"><i class="fas fa-user me-2 text-success"></i>{{ 'WORKER.SECTION_IDENTITY' | translate }}</div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'WORKER.FIRST_NAME' | translate }}</span>
+              <span class="recap-value">{{ profile.firstName || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'WORKER.LAST_NAME' | translate }}</span>
+              <span class="recap-value">{{ profile.lastName || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'WORKER.SEX' | translate }}</span>
+              <span class="recap-value">{{ profile.sexe || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'WORKER.ID_NUMBER' | translate }}</span>
+              <span class="recap-value">{{ profile.numeroIdentite || '—' }}</span>
+            </div>
+          </div>
+          <div class="recap-block">
+            <div class="recap-block-title"><i class="fas fa-lock me-2 text-success"></i>{{ 'WORKER.SECTION_LOGIN' | translate }}</div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'WORKER.USERNAME' | translate }}</span>
+              <span class="recap-value">{{ profile.username || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'WORKER.EMAIL' | translate }}</span>
+              <span class="recap-value">{{ profile.email || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'WORKER.PHONE' | translate }}</span>
+              <span class="recap-value">{{ profile.phone || '—' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div class="pcard" *ngIf="profile.address">
+      <div class="pcard-header">
+        <div class="pcard-header-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <span>{{ 'WORKER.ADDRESS_SECTION' | translate }}</span>
+      </div>
+      <div class="pcard-body">
+        <div class="recap-blocks">
+          <div class="recap-block">
+            <div class="recap-block-title"><i class="fas fa-map-marker-alt me-2 text-success"></i>{{ 'FORM.STREET' | translate }} & {{ 'FORM.CITY' | translate }}</div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'FORM.STREET' | translate }}</span>
+              <span class="recap-value">{{ profile.address.street || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'FORM.CITY' | translate }}</span>
+              <span class="recap-value">{{ profile.address.city || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'FORM.PROVINCE' | translate }}</span>
+              <span class="recap-value">{{ profile.address.state || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'FORM.POSTAL_CODE' | translate }}</span>
+              <span class="recap-value">{{ profile.address.postal_code || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'FORM.COUNTRY' | translate }}</span>
+              <span class="recap-value">{{ profile.address.country || '—' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Farm -->
+    <div class="pcard" *ngIf="profile.famer">
+      <div class="pcard-header">
+        <div class="pcard-header-icon farm-icon"><i class="fas fa-tractor"></i></div>
+        <span>{{ 'NAV.FARM' | translate }}</span>
+      </div>
+      <div class="pcard-body">
+        <div class="recap-blocks">
+          <div class="recap-block">
+            <div class="recap-block-title"><i class="fas fa-tractor me-2 text-success"></i>{{ 'FARM.NAME' | translate }}</div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'FARM.NAME' | translate }}</span>
+              <span class="recap-value">{{ profile.famer.name || '—' }}</span>
+            </div>
+            <div class="recap-row" *ngIf="profile.famer.description">
+              <span class="recap-label">Description</span>
+              <span class="recap-value">{{ profile.famer.description }}</span>
+            </div>
+          </div>
+          <div class="recap-block" *ngIf="profile.famer.address">
+            <div class="recap-block-title"><i class="fas fa-map-marker-alt me-2 text-success"></i>{{ 'WORKER.ADDRESS_SECTION' | translate }}</div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'FORM.CITY' | translate }}</span>
+              <span class="recap-value">{{ profile.famer.address.city || '—' }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'FORM.COUNTRY' | translate }}</span>
+              <span class="recap-value">{{ profile.famer.address.country || '—' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security -->
+    <div class="pcard">
+      <div class="pcard-header">
+        <div class="pcard-header-icon"><i class="fas fa-shield-alt"></i></div>
+        <span>{{ 'PROFILE.SECURITY' | translate }}</span>
+      </div>
+      <div class="pcard-body">
+        <div class="recap-blocks">
+          <div class="recap-block">
+            <div class="recap-block-title"><i class="fas fa-lock me-2 text-success"></i>{{ 'PROFILE.PASSWORD' | translate }}</div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'PROFILE.PASSWORD' | translate }}</span>
+              <span class="recap-value">••••••••••</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">&nbsp;</span>
+              <button class="btn btn-sm btn-outline-success px-3">
+                <i class="fas fa-key me-1"></i>{{ 'PROFILE.CHANGE_PASSWORD' | translate }}
+              </button>
+            </div>
+          </div>
+          <div class="recap-block">
+            <div class="recap-block-title"><i class="fas fa-sign-in-alt me-2 text-success"></i>{{ 'PROFILE.SESSION' | translate }}</div>
+            <div class="recap-row">
+              <span class="recap-label">{{ 'PROFILE.SESSION' | translate }}</span>
+              <span class="recap-value">{{ 'PROFILE.SESSION_DESC' | translate }}</span>
+            </div>
+            <div class="recap-row">
+              <span class="recap-label">Statut</span>
+              <span class="session-active-pill">
+                <i class="fas fa-circle me-1" style="font-size:0.45rem;vertical-align:middle"></i>
+                {{ 'PROFILE.ACTIVE' | translate }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>

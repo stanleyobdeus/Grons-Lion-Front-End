@@ -1,0 +1,189 @@
+<div class="list-page">
+
+  <!-- ── Page header ──────────────────────────────────────────── -->
+  <div class="cage-page-header">
+    <div class="d-flex align-items-center gap-3">
+      <div class="page-icon">
+        <i class="fas fa-border-all"></i>
+      </div>
+      <div>
+        <h4 class="mb-0 fw-bold text-dark">{{ 'CAGE.TITLE' | translate }}</h4>
+        <small class="text-muted">
+          {{ totalElements }} {{ 'CAGE.TOTAL' | translate }}
+        </small>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+      <select class="form-select form-select-sm" style="width:auto"
+        [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
+        <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
+      </select>
+      <button class="btn btn-add-cage" (click)="openAddModal()">
+        <i class="fas fa-plus me-2"></i>{{ 'CAGE.ADD' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Table Card ────────────────────────────────────────────── -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+
+      <!-- Erreur -->
+      <div *ngIf="errorMessage && !isLoading" class="alert alert-danger m-3 d-flex align-items-center gap-2">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>{{ errorMessage }}</span>
+        <button class="btn btn-sm btn-outline-danger ms-auto" (click)="loadPage()">
+          <i class="fas fa-redo me-1"></i>{{ 'COMMON.RETRY' | translate }}
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-header">
+            <tr>
+              <th *ngFor="let h of headers">{{ h.label | translate }}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- Spinner -->
+            <tr *ngIf="isLoading">
+              <td [attr.colspan]="headers.length" class="text-center py-5">
+                <div class="spinner-border text-success" role="status"></div>
+                <p class="mt-2 mb-0 text-muted small">{{ 'COMMON.LOADING' | translate }}</p>
+              </td>
+            </tr>
+
+            <!-- Vide -->
+            <tr *ngIf="!isLoading && dataSource.length === 0 && !errorMessage">
+              <td [attr.colspan]="headers.length" class="text-center py-5 text-muted">
+                <div class="empty-state">
+                  <div class="empty-icon"><i class="fas fa-border-all"></i></div>
+                  <p class="mt-3 mb-1 fw-semibold">{{ 'CAGE.NONE_FOUND' | translate }}</p>
+                  <small>{{ 'CAGE.NONE_FOUND_SUB' | translate }}</small>
+                  <br>
+                  <button class="btn btn-add-cage mt-3" (click)="openAddModal()">
+                    <i class="fas fa-plus me-2"></i>{{ 'CAGE.ADD' | translate }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Données -->
+            <ng-container *ngIf="!isLoading">
+              <tr *ngFor="let cage of dataSource" class="row-data">
+
+                <!-- Photo -->
+                <td>
+                  <ng-container *ngIf="getImageSrc(cage) as src; else noPhoto">
+                    <img [src]="src" class="cage-thumb" [alt]="cage.nom" />
+                  </ng-container>
+                  <ng-template #noPhoto>
+                    <div class="cage-thumb-icon">
+                      <i class="fas fa-border-all"></i>
+                    </div>
+                  </ng-template>
+                </td>
+
+                <!-- Nom -->
+                <td>
+                  <span class="cage-name">{{ cage.nom }}</span>
+                </td>
+
+                <!-- Code -->
+                <td>
+                  <span *ngIf="cage.code" class="badge-code">{{ cage.code }}</span>
+                  <span *ngIf="!cage.code" class="text-muted">—</span>
+                </td>
+
+                <!-- Capacité + barre de remplissage -->
+                <td>
+                  <div class="capacity-wrap">
+                    <span class="capacity-label">{{ cage.capacity }}</span>
+                    <div class="capacity-bar">
+                      <div class="capacity-fill {{ getFillClass(getFillPct(cage)) }}"
+                        [style.width.%]="getFillPct(cage)"></div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Animaux -->
+                <td>
+                  <span class="badge-animals" [class.full]="cage.animalsCount >= cage.capacity">
+                    <i class="fas fa-paw me-1"></i>{{ cage.animalsCount }}
+                  </span>
+                </td>
+
+                <!-- Ferme -->
+                <td>
+                  <span *ngIf="cage.famerName" class="badge-farm">
+                    <i class="fas fa-tractor me-1"></i>{{ cage.famerName }}
+                  </span>
+                  <span *ngIf="!cage.famerName" class="text-muted">—</span>
+                </td>
+
+                <!-- Description -->
+                <td class="text-muted small cage-desc">
+                  {{ cage.description || '—' }}
+                </td>
+
+                <!-- Actions -->
+                <td>
+                  <div class="d-flex gap-2 align-items-center">
+                    <button class="btn-add-animal"
+                      [mdbTooltip]="'ANIMAL.ADD_TITLE' | translate"
+                      (click)="openAddAnimalModal(cage, $event)">
+                      <i class="fas fa-paw me-1"></i>
+                      <span>{{ 'ANIMAL.ADD_BTN_SHORT' | translate }}</span>
+                    </button>
+                    <button class="btn-action btn-action-view"
+                      [mdbTooltip]="'COMMON.DETAILS' | translate">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-action btn-action-edit"
+                      [mdbTooltip]="'COMMON.EDIT' | translate">
+                      <i class="fas fa-pen"></i>
+                    </button>
+                  </div>
+                </td>
+
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="!isLoading && totalPages > 0"
+        class="d-flex align-items-center justify-content-between px-4 py-3 border-top flex-wrap gap-2">
+        <small class="text-muted">
+          {{ 'COMMON.PAGE' | translate }} <strong>{{ currentPage + 1 }}</strong>
+          {{ 'COMMON.OF' | translate }} <strong>{{ totalPages }}</strong>
+          — {{ totalElements }} {{ 'COMMON.RESULTS' | translate }}
+        </small>
+        <nav>
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" [class.disabled]="currentPage === 0">
+              <button class="page-link" (click)="goToPage(0)"><i class="fas fa-angle-double-left"></i></button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === 0">
+              <button class="page-link" (click)="goToPage(currentPage - 1)"><i class="fas fa-angle-left"></i></button>
+            </li>
+            <li *ngFor="let p of pages" class="page-item" [class.active]="p === currentPage">
+              <button class="page-link" (click)="goToPage(p)">{{ p + 1 }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+              <button class="page-link" (click)="goToPage(currentPage + 1)"><i class="fas fa-angle-right"></i></button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+              <button class="page-link" (click)="goToPage(totalPages - 1)"><i class="fas fa-angle-double-right"></i></button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,590 @@
+<div class="worker-page">
+  <!-- Page Title -->
+  <div class="page-title-bar">
+    <div class="page-title-icon">
+      <i class="fas fa-hard-hat"></i>
+    </div>
+    <div>
+      <h4 class="mb-0 fw-bold">{{ "WORKER.REGISTER_TITLE" | translate }}</h4>
+      <small class="text-muted">{{
+        "WORKER.REGISTER_SUBTITLE" | translate
+      }}</small>
+    </div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="worker-card">
+    <!-- Succès -->
+    <div *ngIf="submitSuccess" class="feedback feedback-success mb-3">
+      <div class="d-flex align-items-center gap-3">
+        <i class="fas fa-check-circle fa-2x"></i>
+        <div>
+          <div class="fw-bold">{{ "WORKER.SUCCESS" | translate }}</div>
+          <small>{{ "WORKER.SUCCESS_MSG" | translate }}</small>
+        </div>
+        <button
+          class="btn btn-sm btn-outline-success ms-auto"
+          (click)="resetForm()"
+        >
+          <i class="fas fa-plus me-1"></i>{{ "COMMON.NEW" | translate }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Erreur -->
+    <div *ngIf="submitError" class="feedback feedback-error mb-3">
+      <i class="fas fa-exclamation-triangle me-2"></i>{{ submitError }}
+    </div>
+
+    <!-- Step Pills -->
+    <div class="step-bar">
+      <div
+        class="step-pill"
+        [class.active]="activeStep === 0"
+        [class.completed]="activeStep > 0"
+        (click)="navigateToStep(stepper, 0)"
+      >
+        <span class="step-num">
+          <i *ngIf="activeStep > 0" class="fas fa-check fa-xs"></i>
+          <span *ngIf="activeStep === 0">1</span>
+        </span>
+        <span class="step-label">{{ "WORKER.STEP_INFO" | translate }}</span>
+      </div>
+
+      <div class="step-line" [class.done]="activeStep > 0"></div>
+
+      <div
+        class="step-pill"
+        [class.active]="activeStep === 1"
+        [class.completed]="activeStep > 1"
+        (click)="navigateToStep(stepper, 1)"
+      >
+        <span class="step-num">
+          <i *ngIf="activeStep > 1" class="fas fa-check fa-xs"></i>
+          <span *ngIf="activeStep <= 1">2</span>
+        </span>
+        <span class="step-label">{{ "WORKER.STEP_ADDRESS" | translate }}</span>
+      </div>
+
+      <div class="step-line" [class.done]="activeStep > 1"></div>
+
+      <div
+        class="step-pill"
+        [class.active]="activeStep === 2"
+        (click)="navigateToStep(stepper, 2)"
+      >
+        <span class="step-num">3</span>
+        <span class="step-label">{{ "WORKER.STEP_CONFIRM" | translate }}</span>
+      </div>
+    </div>
+
+    <!-- Stepper -->
+    <mdb-stepper #stepper [linear]="true" [disableHeadSteps]="true">
+      <!-- ───── ÉTAPE 1 : Informations ───── -->
+      <mdb-step [stepForm]="infoForm" name="Informations">
+        <form [formGroup]="infoForm">
+          <div class="form-layout">
+            <!-- Colonne gauche : Photo -->
+            <div class="photo-col">
+              <div class="photo-wrapper">
+                <img
+                  *ngIf="photoPreview"
+                  [src]="photoPreview"
+                  class="worker-avatar"
+                  alt="Photo du travailleur"
+                />
+                <div *ngIf="!photoPreview" class="worker-avatar-placeholder">
+                  <i class="fas fa-user fa-2x"></i>
+                </div>
+                <label
+                  class="photo-edit-btn"
+                  for="workerPhoto"
+                  mdbTooltip="Changer la photo"
+                >
+                  <i class="fas fa-camera fa-xs"></i>
+                </label>
+              </div>
+              <input
+                type="file"
+                id="workerPhoto"
+                accept="image/*"
+                class="d-none"
+                (change)="onPhotoSelected($event)"
+              />
+              <span class="photo-hint" [class.text-danger]="photoInvalid">
+                <i
+                  class="fas fa-exclamation-circle me-1"
+                  *ngIf="photoInvalid"
+                ></i>
+                {{
+                  (photoInvalid ? "WORKER.PHOTO_REQUIRED" : "WORKER.PHOTO_HINT")
+                    | translate
+                }}
+              </span>
+            </div>
+
+            <!-- Colonne droite : Champs -->
+            <div class="fields-col">
+              <div class="fields-section-title">
+                <i class="fas fa-user text-success me-2"></i
+                >{{ "WORKER.SECTION_IDENTITY" | translate }}
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                  <mdb-form-control>
+                    <input
+                      mdbInput
+                      mdbValidate
+                      type="text"
+                      id="firstName"
+                      class="form-control"
+                      formControlName="firstName"
+                    />
+                    <label
+                      mdbLabel
+                      class="form-label fw-semibold"
+                      for="firstName"
+                    >
+                      {{ "WORKER.FIRST_NAME" | translate }}
+                      <span class="text-danger">*</span>
+                    </label>
+                    <mdb-error
+                      *ngIf="
+                        infoForm.get('firstName')?.invalid &&
+                        infoForm.get('firstName')?.touched
+                      "
+                    >
+                      {{ "FORM.NAME_REQUIRED" | translate }}
+                    </mdb-error>
+                  </mdb-form-control>
+                </div>
+
+                <div class="col-md-4">
+                  <mdb-form-control>
+                    <input
+                      mdbInput
+                      mdbValidate
+                      type="text"
+                      id="lastName"
+                      class="form-control"
+                      formControlName="lastName"
+                    />
+                    <label
+                      mdbLabel
+                      class="form-label fw-semibold"
+                      for="lastName"
+                    >
+                      {{ "WORKER.LAST_NAME" | translate }}
+                      <span class="text-danger">*</span>
+                    </label>
+                    <mdb-error
+                      *ngIf="
+                        infoForm.get('lastName')?.invalid &&
+                        infoForm.get('lastName')?.touched
+                      "
+                    >
+                      {{ "FORM.NAME_REQUIRED" | translate }}
+                    </mdb-error>
+                  </mdb-form-control>
+                </div>
+
+                <div class="col-md-4">
+                  <mdb-form-control>
+                    <mdb-select [clearButton]="true" formControlName="sexe">
+                      <mdb-option
+                        *ngFor="let s of sexeOptions"
+                        [value]="s.value"
+                        >{{ s.label | translate }}</mdb-option
+                      >
+                    </mdb-select>
+                    <label mdbLabel class="form-label fw-semibold">
+                      {{ "WORKER.SEX" | translate }}
+                      <span class="text-danger">*</span>
+                    </label>
+                    <mdb-error
+                      *ngIf="
+                        infoForm.get('sexe')?.invalid &&
+                        infoForm.get('sexe')?.touched
+                      "
+                    >
+                      {{ "FORM.REQUIRED" | translate }}
+                    </mdb-error>
+                  </mdb-form-control>
+                </div>
+
+                <div class="col-md-4">
+                  <mdb-form-control>
+                    <input
+                      mdbInput
+                      mdbValidate
+                      type="tel"
+                      id="phone"
+                      class="form-control"
+                      formControlName="phone"
+                    />
+                    <label mdbLabel class="form-label fw-semibold" for="phone">
+                      {{ "WORKER.PHONE" | translate }}
+                      <span class="text-danger">*</span>
+                    </label>
+                    <mdb-error
+                      *ngIf="
+                        infoForm.get('phone')?.invalid &&
+                        infoForm.get('phone')?.touched
+                      "
+                    >
+                      {{ "FORM.INVALID_PHONE" | translate }}
+                    </mdb-error>
+                  </mdb-form-control>
+                </div>
+
+                <div class="col-md-4">
+                  <mdb-form-control>
+                    <input
+                      mdbInput
+                      mdbValidate
+                      type="text"
+                      id="numeroIdentiteOnwer"
+                      class="form-control"
+                      formControlName="numeroIdentiteOnwer"
+                    />
+                    <label
+                      mdbLabel
+                      class="form-label fw-semibold"
+                      for="numeroIdentiteOnwer"
+                    >
+                      {{ "FORM.ID_NUMBER" | translate }}
+                      <span class="text-danger">*</span>
+                    </label>
+                    <mdb-error
+                      *ngIf="
+                        infoForm.get('numeroIdentiteOnwer')?.invalid &&
+                        infoForm.get('numeroIdentiteOnwer')?.touched
+                      "
+                    >
+                      {{ "FORM.ID_REQUIRED" | translate }}
+                    </mdb-error>
+                  </mdb-form-control>
+                </div>
+              </div>
+
+              <div class="fields-section-title">
+                <i class="fas fa-lock text-success me-2"></i
+                >{{ "WORKER.SECTION_LOGIN" | translate }}
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <mdb-form-control>
+                    <input
+                      mdbInput
+                      mdbValidate
+                      type="text"
+                      id="username"
+                      class="form-control"
+                      formControlName="username"
+                    />
+                    <label
+                      mdbLabel
+                      class="form-label fw-semibold"
+                      for="username"
+                    >
+                      {{ "WORKER.USERNAME" | translate }}
+                      <span class="text-danger">*</span>
+                    </label>
+                    <mdb-error
+                      *ngIf="
+                        infoForm.get('username')?.invalid &&
+                        infoForm.get('username')?.touched
+                      "
+                    >
+                      {{ "FORM.USERNAME_REQUIRED" | translate }}
+                    </mdb-error>
+                  </mdb-form-control>
+                </div>
+
+                <div class="col-md-4">
+                  <mdb-form-control>
+                    <input
+                      mdbInput
+                      mdbValidate
+                      type="email"
+                      id="email"
+                      class="form-control"
+                      formControlName="email"
+                    />
+                    <label mdbLabel class="form-label fw-semibold" for="email">
+                      {{ "WORKER.EMAIL" | translate }}
+                      <span class="text-danger">*</span>
+                    </label>
+                    <mdb-error
+                      *ngIf="
+                        infoForm.get('email')?.invalid &&
+                        infoForm.get('email')?.touched
+                      "
+                    >
+                      {{ "FORM.INVALID_EMAIL" | translate }}
+                    </mdb-error>
+                  </mdb-form-control>
+                </div>
+
+                <div class="col-md-4">
+                  <mdb-form-control>
+                    <input
+                      mdbInput
+                      mdbValidate
+                      type="password"
+                      id="password"
+                      class="form-control"
+                      formControlName="password"
+                    />
+                    <label
+                      mdbLabel
+                      class="form-label fw-semibold"
+                      for="password"
+                    >
+                      {{ "FORM.PASSWORD" | translate }}
+                      <span class="text-danger">*</span>
+                    </label>
+                    <mdb-error
+                      *ngIf="
+                        infoForm.get('password')?.invalid &&
+                        infoForm.get('password')?.touched
+                      "
+                    >
+                      {{ "FORM.PASSWORD_MIN" | translate }}
+                    </mdb-error>
+                  </mdb-form-control>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </mdb-step>
+
+      <!-- ───── ÉTAPE 2 : Adresse ───── -->
+      <mdb-step [stepForm]="adresseForm" name="Adresse">
+        <form [formGroup]="adresseForm">
+          <div class="fields-section-title mb-3">
+            <i class="fas fa-map-marker-alt text-success me-2"></i
+            >{{ "WORKER.SECTION_ADDRESS" | translate }}
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <mdb-form-control>
+                <input
+                  mdbInput
+                  type="text"
+                  id="street"
+                  class="form-control"
+                  formControlName="street"
+                />
+                <label mdbLabel class="form-label fw-semibold" for="street">{{
+                  "FORM.STREET" | translate
+                }}</label>
+              </mdb-form-control>
+            </div>
+            <div class="col-md-6">
+              <mdb-form-control>
+                <input
+                  mdbInput
+                  type="text"
+                  id="city"
+                  class="form-control"
+                  formControlName="city"
+                />
+                <label mdbLabel class="form-label fw-semibold" for="city">{{
+                  "FORM.CITY" | translate
+                }}</label>
+              </mdb-form-control>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <mdb-form-control>
+                <input
+                  mdbInput
+                  type="text"
+                  id="state"
+                  class="form-control"
+                  formControlName="state"
+                />
+                <label mdbLabel class="form-label fw-semibold" for="state">{{
+                  "FORM.PROVINCE" | translate
+                }}</label>
+              </mdb-form-control>
+            </div>
+            <div class="col-md-4">
+              <mdb-form-control>
+                <input
+                  mdbInput
+                  type="text"
+                  id="postal_code"
+                  class="form-control"
+                  formControlName="postal_code"
+                />
+                <label
+                  mdbLabel
+                  class="form-label fw-semibold"
+                  for="postal_code"
+                  >{{ "FORM.POSTAL_CODE" | translate }}</label
+                >
+              </mdb-form-control>
+            </div>
+            <div class="col-md-4">
+              <mdb-form-control>
+                <mdb-select [clearButton]="true" formControlName="country">
+                  <mdb-option
+                    *ngFor="let c of countryOptions"
+                    [value]="c.code"
+                    >{{ c.name }}</mdb-option
+                  >
+                </mdb-select>
+                <label mdbLabel class="form-label fw-semibold">{{
+                  "FORM.COUNTRY" | translate
+                }}</label>
+              </mdb-form-control>
+            </div>
+          </div>
+        </form>
+      </mdb-step>
+
+      <!-- ───── ÉTAPE 3 : Confirmation ───── -->
+      <mdb-step name="Confirmation">
+        <div class="fields-section-title mb-3">
+          <i class="fas fa-check-circle text-success me-2"></i
+          >{{ "WORKER.SECTION_RECAP" | translate }}
+        </div>
+
+        <div class="recap-layout">
+          <!-- Photo -->
+          <div class="recap-photo-col">
+            <img
+              *ngIf="photoPreview"
+              [src]="photoPreview"
+              class="recap-avatar"
+              alt="Photo"
+            />
+            <div class="recap-name">
+              {{ infoForm.get("firstName")?.value }}
+              {{ infoForm.get("lastName")?.value }}
+            </div>
+            <div class="recap-username text-muted">
+              {{ "@" + (infoForm.get("username")?.value || "") }}
+            </div>
+          </div>
+
+          <!-- Blocs -->
+          <div class="recap-blocks">
+            <div class="recap-block">
+              <div class="recap-block-title">
+                <i class="fas fa-user me-2 text-success"></i
+                >{{ "WORKER.ID_SECTION" | translate }}
+              </div>
+              <div class="recap-row">
+                <span class="recap-label">{{ "WORKER.SEX" | translate }}</span
+                ><span class="recap-value">{{
+                  infoForm.get("sexe")?.value || "—"
+                }}</span>
+              </div>
+              <div class="recap-row">
+                <span class="recap-label">{{ "WORKER.PHONE" | translate }}</span
+                ><span class="recap-value">{{
+                  infoForm.get("phone")?.value || "—"
+                }}</span>
+              </div>
+              <div class="recap-row">
+                <span class="recap-label">{{
+                  "FORM.ID_NUMBER" | translate
+                }}</span
+                ><span class="recap-value">{{
+                  infoForm.get("numeroIdentiteOnwer")?.value || "—"
+                }}</span>
+              </div>
+            </div>
+
+            <div class="recap-block">
+              <div class="recap-block-title">
+                <i class="fas fa-lock me-2 text-success"></i
+                >{{ "WORKER.ACCOUNT_SECTION" | translate }}
+              </div>
+              <div class="recap-row">
+                <span class="recap-label">{{ "WORKER.EMAIL" | translate }}</span
+                ><span class="recap-value">{{
+                  infoForm.get("email")?.value || "—"
+                }}</span>
+              </div>
+              <div class="recap-row">
+                <span class="recap-label">{{
+                  "FORM.PASSWORD" | translate
+                }}</span
+                ><span class="recap-value">••••••••</span>
+              </div>
+            </div>
+
+            <div class="recap-block">
+              <div class="recap-block-title">
+                <i class="fas fa-map-marker-alt me-2 text-success"></i
+                >{{ "WORKER.ADDRESS_SECTION" | translate }}
+              </div>
+              <div class="recap-row">
+                <span class="recap-label">{{ "FORM.STREET" | translate }}</span
+                ><span class="recap-value">{{
+                  adresseForm.get("street")?.value || "—"
+                }}</span>
+              </div>
+              <div class="recap-row">
+                <span class="recap-label">{{ "FORM.CITY" | translate }}</span
+                ><span class="recap-value">{{
+                  adresseForm.get("city")?.value || "—"
+                }}</span>
+              </div>
+              <div class="recap-row">
+                <span class="recap-label">{{ "FORM.COUNTRY" | translate }}</span
+                ><span class="recap-value">{{
+                  adresseForm.get("country")?.value || "—"
+                }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mdb-step>
+    </mdb-stepper>
+
+    <!-- Navigation -->
+    <div class="form-navigation">
+      <button
+        class="btn btn-outline-secondary btn-nav"
+        [disabled]="activeStep === 0"
+        (click)="onPreviousStep(stepper)"
+      >
+        <i class="fas fa-chevron-left me-2"></i
+        >{{ "COMMON.PREVIOUS" | translate }}
+      </button>
+
+      <button
+        *ngIf="!isLastStep"
+        class="btn btn-success btn-nav"
+        (click)="onNextStep(stepper)"
+      >
+        {{ "COMMON.NEXT" | translate }}<i class="fas fa-chevron-right ms-2"></i>
+      </button>
+
+      <button
+        *ngIf="isLastStep"
+        class="btn btn-success btn-nav"
+        (click)="onSubmit()"
+        [disabled]="isSubmitting"
+      >
+        <span
+          *ngIf="isSubmitting"
+          class="spinner-border spinner-border-sm me-2"
+        ></span>
+        <i *ngIf="!isSubmitting" class="fas fa-save me-2"></i>
+        {{ (isSubmitting ? "WORKER.SUBMITTING" : "COMMON.SAVE") | translate }}
+      </button>
+    </div>
+  </div>
+</div>

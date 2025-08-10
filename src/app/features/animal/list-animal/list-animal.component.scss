@@ -1,0 +1,382 @@
+.al-page {
+  padding: 0;
+  min-height: 100%;
+  background: #f9fafb;
+}
+
+// ── Header ───────────────────────────────────────────────────────
+.al-header {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.al-header-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a3d1f 0%, #1a7a4a 50%, #22c55e 100%);
+}
+
+.al-header-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 32px 28px;
+}
+
+.al-header-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.al-header-text { flex: 1; }
+
+.al-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+
+.al-subtitle {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+}
+
+// ── Alert ────────────────────────────────────────────────────────
+.al-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 28px 20px;
+  padding: 12px 20px;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-radius: 12px;
+  color: #b91c1c;
+  font-size: 0.875rem;
+}
+
+.al-retry-btn {
+  margin-left: auto;
+  background: #b91c1c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s;
+
+  &:hover { background: #991b1b; }
+}
+
+// ── Card ─────────────────────────────────────────────────────────
+.al-card {
+  margin: 0 28px 28px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+
+.al-table-wrap {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+
+// ── Table ────────────────────────────────────────────────────────
+.al-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+
+  thead tr {
+    background: linear-gradient(90deg, #f0fdf4, #dcfce7);
+    border-bottom: 2px solid #bbf7d0;
+  }
+
+  th {
+    padding: 14px 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #166534;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    color: #374151;
+    vertical-align: middle;
+    border-bottom: 1px solid #f3f4f6;
+    white-space: nowrap;
+  }
+}
+
+.al-row {
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover td { background: #f0fdf4; }
+}
+
+// ── Loading / Empty ───────────────────────────────────────────────
+.al-loading-cell,
+.al-empty-cell {
+  text-align: center;
+  padding: 60px 20px !important;
+}
+
+.al-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.al-loading-text {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.al-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.al-empty-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  border: 2px solid #bbf7d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4ade80;
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.al-empty-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.al-empty-sub {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+// ── Avatar ───────────────────────────────────────────────────────
+.al-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #bbf7d0;
+  flex-shrink: 0;
+
+  &.al-avatar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    color: #16a34a;
+    font-size: 1rem;
+    overflow: visible;
+  }
+}
+
+.al-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// ── Badges ───────────────────────────────────────────────────────
+.al-type-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.al-sex-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  &.male {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+
+  &.female {
+    background: #fdf2f8;
+    color: #9d174d;
+    border: 1px solid #fbcfe8;
+  }
+}
+
+.al-info-text {
+  font-size: 0.85rem;
+  color: #374151;
+  font-weight: 500;
+}
+
+.al-color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #374151;
+}
+
+.al-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.15);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.al-status-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  &.pregnant {
+    background: #fff1f2;
+    color: #be185d;
+    border: 1px solid #fecdd3;
+  }
+
+  &.not-pregnant {
+    background: #f9fafb;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+  }
+}
+
+.al-cage-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.al-muted { color: #9ca3af; font-size: 0.85rem; }
+
+// ── Page-size select (header) ─────────────────────────────────────
+.al-page-size-select {
+  margin-left: auto;
+  appearance: none;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+
+  option { background: #0f4c2a; color: #fff; }
+}
+
+// ── Pagination bar ────────────────────────────────────────────────
+.al-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-top: 1px solid #f3f4f6;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.al-pagination-info {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.al-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.al-page-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid #e5e7eb;
+  background: #fff;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.8rem;
+
+  &.al-page-num { min-width: 34px; font-weight: 600; }
+
+  &.active {
+    background: linear-gradient(135deg, #1a7a4a, #22c55e);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(22,163,74,0.3);
+  }
+
+  &:hover:not(:disabled):not(.active) {
+    border-color: #16a34a;
+    color: #16a34a;
+    background: #f0fdf4;
+  }
+
+  &:disabled { opacity: 0.35; cursor: not-allowed; }
+}

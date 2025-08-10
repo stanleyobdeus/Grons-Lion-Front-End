@@ -1,0 +1,272 @@
+<!-- ─── Template : Détails du travailleur ─────────────────────── -->
+<ng-template #detailContent>
+  <div class="detail-modal" *ngIf="selectedWorker">
+
+    <!-- En-tête : photo + nom + username -->
+    <div class="detail-header">
+      <ng-container *ngIf="getImageSrc(selectedWorker) as src; else detailNoPhoto">
+        <img [src]="src" class="detail-avatar" [alt]="selectedWorker.firstName" />
+      </ng-container>
+      <ng-template #detailNoPhoto>
+        <div class="detail-avatar-placeholder">
+          <i class="fas fa-user fa-2x"></i>
+        </div>
+      </ng-template>
+      <div>
+        <h5 class="mb-1 fw-bold">{{ selectedWorker.firstName }} {{ selectedWorker.lastName }}</h5>
+        <span class="badge-username">{{ '@' + (selectedWorker.username || '') }}</span>
+      </div>
+    </div>
+
+    <!-- Blocs d'info -->
+    <div class="detail-grid mt-3">
+
+      <!-- Identité -->
+      <div class="detail-block">
+        <div class="detail-block-title">
+          <i class="fas fa-user text-success me-2"></i>{{ 'WORKER.ID_SECTION' | translate }}
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'WORKER.FIRST_NAME' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.firstName || '—' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'WORKER.LAST_NAME' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.lastName || '—' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'WORKER.SEX' | translate }}</span>
+          <span class="detail-value">{{ getSexeLabel(selectedWorker.sexe) | translate }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'WORKER.ID_NUMBER' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.numeroIdentiteOnwer || '—' }}</span>
+        </div>
+      </div>
+
+      <!-- Compte -->
+      <div class="detail-block">
+        <div class="detail-block-title">
+          <i class="fas fa-lock text-success me-2"></i>{{ 'WORKER.ACCOUNT_SECTION' | translate }}
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'WORKER.USERNAME' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.username || '—' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'WORKER.EMAIL' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.email || '—' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'WORKER.PHONE' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.phone || '—' }}</span>
+        </div>
+      </div>
+
+      <!-- Adresse -->
+      <div class="detail-block detail-block-full">
+        <div class="detail-block-title">
+          <i class="fas fa-map-marker-alt text-success me-2"></i>{{ 'WORKER.ADDRESS_SECTION' | translate }}
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'FORM.STREET' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.adresse?.street || '—' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'FORM.CITY' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.adresse?.city || '—' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'FORM.PROVINCE' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.adresse?.state || '—' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'FORM.POSTAL_CODE' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.adresse?.postal_code || '—' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'FORM.COUNTRY' | translate }}</span>
+          <span class="detail-value">{{ selectedWorker.adresse?.country || '—' }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</ng-template>
+
+<!-- ─── Template : Confirmation suppression ───────────────────── -->
+<ng-template #deleteContent>
+  <div class="delete-modal" *ngIf="selectedWorker">
+    <div class="delete-icon-wrapper">
+      <i class="fas fa-trash-alt fa-2x"></i>
+    </div>
+    <p class="mt-3 mb-1">{{ 'WORKER.DELETE_CONFIRM' | translate }}</p>
+    <p class="fw-bold fs-6">
+      {{ selectedWorker.firstName }} {{ selectedWorker.lastName }}
+      <span class="badge-username ms-2">{{ '@' + (selectedWorker.username || '') }}</span>
+    </p>
+    <p class="text-muted small mb-0">{{ 'COMMON.IRREVERSIBLE' | translate }}</p>
+  </div>
+</ng-template>
+
+<!-- ─── Page ───────────────────────────────────────────────────── -->
+<div class="list-page">
+
+  <!-- Header Card -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-3 py-3 px-4">
+      <div class="d-flex align-items-center gap-2">
+        <div class="page-icon">
+          <i class="fas fa-hard-hat"></i>
+        </div>
+        <div>
+          <h5 class="mb-0 fw-bold">{{ 'WORKER.TITLE' | translate }}</h5>
+          <small class="text-muted">{{ totalElements }} {{ 'WORKER.TOTAL' | translate }}</small>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <mdb-form-control style="min-width:220px">
+          <input mdbInput type="text" class="form-control form-control-sm"
+            id="search" [(ngModel)]="searchTerm" />
+          <label mdbLabel class="form-label" for="search">
+            <i class="fas fa-search me-1"></i>{{ 'COMMON.SEARCH' | translate }}
+          </label>
+        </mdb-form-control>
+
+        <select class="form-select form-select-sm" style="width:auto"
+          [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
+          <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+
+      <div *ngIf="errorMessage && !isLoading" class="alert alert-danger m-3 d-flex align-items-center gap-2">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>{{ errorMessage }}</span>
+        <button class="btn btn-sm btn-outline-danger ms-auto" (click)="loadPage()">
+          <i class="fas fa-redo me-1"></i>{{ 'COMMON.RETRY' | translate }}
+        </button>
+      </div>
+
+      <!-- Table (toujours rendue, header toujours visible) -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-header">
+            <tr>
+              <th *ngFor="let h of headers">{{ h.label | translate }}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- Spinner pendant le chargement -->
+            <tr *ngIf="isLoading">
+              <td [attr.colspan]="headers.length" class="text-center py-5">
+                <div class="spinner-border text-success" role="status"></div>
+                <p class="mt-2 mb-0 text-muted small">{{ 'COMMON.LOADING' | translate }}</p>
+              </td>
+            </tr>
+
+            <!-- Vide (après chargement) -->
+            <tr *ngIf="!isLoading && dataSource.length === 0 && !errorMessage">
+              <td [attr.colspan]="headers.length" class="text-center py-5 text-muted">
+                <i class="fas fa-inbox fa-2x mb-2 d-block opacity-50"></i>
+                {{ 'WORKER.NONE_FOUND' | translate }}
+              </td>
+            </tr>
+
+            <!-- Données -->
+            <ng-container *ngIf="!isLoading">
+              <tr *ngFor="let worker of dataSource" class="row-clickable">
+
+                <td>
+                  <ng-container *ngIf="getImageSrc(worker) as src; else noPhoto">
+                    <img [src]="src" class="worker-thumb" [alt]="worker.firstName" />
+                  </ng-container>
+                  <ng-template #noPhoto>
+                    <div class="worker-thumb-placeholder">
+                      <i class="fas fa-user"></i>
+                    </div>
+                  </ng-template>
+                </td>
+
+                <td class="fw-semibold">{{ worker.firstName || '—' }}</td>
+                <td class="fw-semibold">{{ worker.lastName || '—' }}</td>
+                <td>
+                  <span class="badge-username">{{ '@' + (worker.username || '') }}</span>
+                </td>
+                <td class="text-muted small">{{ worker.email || '—' }}</td>
+                <td>{{ worker.phone || '—' }}</td>
+                <td>
+                  <span class="badge-sexe">{{ getSexeLabel(worker.sexe) | translate }}</span>
+                </td>
+                <td class="text-muted small">{{ worker.numeroIdentiteOnwer || '—' }}</td>
+
+                <td>
+                  <div class="d-flex gap-2 align-items-center">
+                    <button class="btn btn-sm btn-outline-primary btn-action"
+                      [mdbTooltip]="'COMMON.DETAILS' | translate"
+                      (click)="openDetailModal(detailContent, worker); $event.stopPropagation()">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger btn-action"
+                      [mdbTooltip]="'COMMON.DELETE' | translate"
+                      (click)="openDeleteModal(deleteContent, worker); $event.stopPropagation()">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="!isLoading && totalPages > 0"
+        class="d-flex align-items-center justify-content-between px-4 py-3 border-top flex-wrap gap-2">
+
+        <small class="text-muted">
+          {{ 'COMMON.PAGE' | translate }} <strong>{{ currentPage + 1 }}</strong> {{ 'COMMON.OF' | translate }} <strong>{{ totalPages }}</strong>
+          — {{ totalElements }} {{ 'COMMON.RESULTS' | translate }}
+        </small>
+
+        <nav>
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" [class.disabled]="currentPage === 0">
+              <button class="page-link" (click)="goToPage(0)">
+                <i class="fas fa-angle-double-left"></i>
+              </button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === 0">
+              <button class="page-link" (click)="goToPage(currentPage - 1)">
+                <i class="fas fa-angle-left"></i>
+              </button>
+            </li>
+            <li *ngFor="let p of pages" class="page-item" [class.active]="p === currentPage">
+              <button class="page-link" (click)="goToPage(p)">{{ p + 1 }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+              <button class="page-link" (click)="goToPage(currentPage + 1)">
+                <i class="fas fa-angle-right"></i>
+              </button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+              <button class="page-link" (click)="goToPage(totalPages - 1)">
+                <i class="fas fa-angle-double-right"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+</div>

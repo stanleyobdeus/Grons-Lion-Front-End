@@ -1,0 +1,38 @@
+<!-- Mode DROPZONE -->
+<div *ngIf="mode === 'dropzone'" class="dropzone-wrapper">
+  <mdb-file-upload
+    (fileAdded)="onFileSelected($event)"
+    (fileRemoved)="removeFile()"
+    [defaultMsg]="defaultMsg"
+  ></mdb-file-upload>
+</div>
+
+<!-- Mode AVATAR -->
+<div
+  *ngIf="mode === 'avatar'"
+  class="position-relative d-inline-block text-center"
+>
+  <img
+    [src]="avatarPreview || 'assets/img/avatar.png'"
+    alt="Avatar"
+    class="border shadow rounded-circle"
+    style="width: 250px; height: 250px; object-fit: cover"
+  />
+
+  <label
+    for="fileInputAvatar"
+    class="position-absolute top-0 end-0 bg-white border rounded-circle p-1"
+    style="cursor: pointer; transform: translate(25%, -25%)"
+    title="Changer la photo"
+  >
+    <i class="fas fa-pen"></i>
+  </label>
+
+  <input
+    type="file"
+    id="fileInputAvatar"
+    accept="image/*"
+    (change)="onFileSelected($event)"
+    style="display: none"
+  />
+</div>

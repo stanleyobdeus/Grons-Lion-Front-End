@@ -1,0 +1,255 @@
+:host {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  max-width: 240px;
+  width: 240px;
+}
+
+.sidebar-wrapper {
+  width: 240px;
+  max-width: 240px;
+  height: 100%;
+  background: linear-gradient(180deg, #0f4c2a 0%, #1a7a4a 40%, #16a34a 100%);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.18);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 80px;
+    left: -40px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    pointer-events: none;
+  }
+}
+
+// ─── Brand ───────────────────────────────────────────────────────────────────
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 20px 18px;
+}
+
+.sidebar-brand-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  backdrop-filter: blur(4px);
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.sidebar-brand-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-brand-sub {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+
+// ─── Divider ─────────────────────────────────────────────────────────────────
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 0 16px 8px;
+}
+
+// ─── Nav ─────────────────────────────────────────────────────────────────────
+.sidebar-nav {
+  list-style: none;
+  padding: 4px 8px;
+  margin: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ─── Top-level link ───────────────────────────────────────────────────────────
+.sidebar-link {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+  width: 100%;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+  }
+
+  &.active-parent {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+  }
+}
+
+.sidebar-link-icon {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #a7f3d0;
+  flex-shrink: 0;
+  transition: background 0.2s;
+
+  .sidebar-link:hover & {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+}
+
+
+// ─── Lien direct (sans sous-menu) ────────────────────────────────────────────
+.sidebar-direct-link {
+  &.sidebar-direct-active {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #fff !important;
+
+    .sidebar-link-icon {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+  }
+}
+
+// ─── Sub-menu ────────────────────────────────────────────────────────────────
+.sidenav-collapse {
+  list-style: none;
+  padding: 2px 0 6px 40px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.sidenav-item {
+  margin: 1px 0;
+}
+
+.sidebar-sub-link {
+  display: flex !important;
+  align-items: center;
+  padding: 7px 12px !important;
+  border-radius: 6px !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 0.82rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+
+  i {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.78rem;
+    width: 16px;
+    transition: color 0.15s;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+
+    i {
+      color: #6ee7b7;
+    }
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #fff !important;
+    font-weight: 600;
+
+    i {
+      color: #34d399;
+    }
+  }
+}
+
+// ─── Override MDB sidenav defaults ───────────────────────────────────────────
+::ng-deep {
+  mdb-sidenav-item {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .sidenav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1) !important;
+    }
+  }
+
+  .sidenav-collapse {
+    background: transparent !important;
+  }
+
+  // Flèche native MDB : style + marge
+  mdb-sidenav-item .rotate-icon {
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 0.65rem !important;
+    margin-right: 6px;
+    transition: transform 0.25s ease !important;
+  }
+
+  // Bloquer tout débordement horizontal dans le sidenav MDB
+  mdb-sidenav,
+  .sidenav,
+  mdb-sidenav-item,
+  .sidenav-menu {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+  }
+}

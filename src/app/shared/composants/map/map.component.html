@@ -1,0 +1,70 @@
+<mdb-vector-map
+  style="background-color: #b3e5fc"
+  [readonly]="true"
+  [markers]="pins"
+  [markerFill]="'#F93154'"
+  [markerStroke]="'#F93154'"
+  [fill]="'#C8E6C9'"
+  [selectFill]="'#81C784'"
+  [hoverFill]="'#A5D6A7'"
+></mdb-vector-map>
+<div class="my-3 d-flex flex-wrap">
+  <button
+    class="btn btn-primary m-1"
+    (click)="updateActivePin('Warsaw', 533, 290)"
+    [ngClass]="{
+      activet: activePin === 'Warsaw'
+    }"
+  >
+    Warsaw
+  </button>
+  <button
+    class="btn btn-primary m-1"
+    (click)="updateActivePin('New York', 267, 337)"
+    [ngClass]="{
+      activet: activePin === 'New York'
+    }"
+  >
+    New York
+  </button>
+  <button
+    class="btn btn-primary m-1"
+    (click)="updateActivePin('London', 474, 294)"
+    [ngClass]="{
+      activet: activePin === 'London'
+    }"
+  >
+    London
+  </button>
+  <button
+    class="btn btn-primary m-1"
+    (click)="updateActivePin('Oslo', 505, 252)"
+    [ngClass]="{
+      activet: activePin === 'Oslo'
+    }"
+  >
+    Oslo
+  </button>
+  <button
+    class="btn btn-primary m-1"
+    (click)="updateActivePin('Paris', 481, 308)"
+    [ngClass]="{
+      activet: activePin === 'Paris'
+    }"
+  >
+    Paris
+  </button>
+  <button
+    class="btn btn-primary m-1"
+    data-mdb-label="Beijing"
+    data-mdb-region="CN"
+    data-mdb-x="800"
+    data-mdb-y="338"
+    (click)="updateActivePin('Beijing', 800, 338)"
+    [ngClass]="{
+      activet: activePin === 'Beijing'
+    }"
+  >
+    Beijing
+  </button>
+</div>

@@ -1,0 +1,84 @@
+$organization-chart-lines-color: var(--mdb-border-color) !default;
+$organization-chart-card-cap-color: color-contrast($primary) !default;
+$organization-chart-card-cap-bg: var(--mdb-surface-bg) !default;
+$organization-chart-card-color: var(--mdb-surface-color) !default;
+
+.organization-chart-node {
+  --mdb-organization-chart-lines-color: #{$organization-chart-lines-color};
+
+  border: 1px solid var(--mdb-organization-chart-lines-color);
+  padding: 1rem;
+  display: inline-block;
+  p {
+    margin: 0;
+    font-family: 'Segoe UI' sans-serif;
+  }
+
+  i {
+    cursor: pointer;
+    transition: 0.2s ease-out;
+  }
+}
+
+.organization-card {
+  --mdb-card-bg: #{$organization-chart-card-cap-bg};
+  --mdb-card-color: #{$organization-chart-card-color};
+  --mdb-card-cap-bg: #{$primary};
+  --mdb-card-cap-color: #{$organization-chart-card-cap-color};
+  display: inline-block;
+
+  i {
+    cursor: pointer;
+    transition: 0.2s ease-out;
+  }
+
+  img {
+    width: 3rem;
+    border-radius: 50%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.organization-chart-table {
+  --mdb-organization-chart-lines-color: #{$organization-chart-lines-color};
+
+  td {
+    text-align: center;
+    vertical-align: top;
+    padding: 0 0.3rem;
+  }
+}
+
+.organization-chart-line {
+  height: 20px;
+  border-right: 1px solid var(--mdb-organization-chart-lines-color);
+  border-top: 1px solid var(--mdb-organization-chart-lines-color);
+}
+
+.organization-chart-lines-top {
+  div {
+    background: var(--mdb-organization-chart-lines-color);
+    margin: 0 auto;
+    height: 20px;
+    width: 1px;
+    text-align: center;
+  }
+}
+
+.organization-chart-hide {
+  visibility: hidden;
+}
+
+.organization-chart-hide .organization-chart-line {
+  border-color: transparent;
+}
+
+// Additional MDB Angular styles
+
+// Because of Angular's mechanism for adding unique ng-tns classes to elements the selector
+// from _reboot.scss file a:not([href]):not([class]) does not work on these <a> elements and
+// therefore we need to manually style them
+.organization-chart-content a {
+  color: inherit;
+}
+// Additional MDB Angular styles

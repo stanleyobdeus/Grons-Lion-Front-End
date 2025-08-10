@@ -1,0 +1,419 @@
+<div class="register-page">
+
+  <!-- Hero Banner -->
+  <div class="register-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content text-center text-white position-relative">
+      <div class="hero-icon-wrapper mb-3">
+        <i class="fas fa-tractor fa-3x"></i>
+      </div>
+      <h1 class="fw-bold display-6 mb-2">{{ 'FARM.REGISTER_TITLE' | translate }}</h1>
+      <p class="lead mb-0 opacity-75">{{ 'FARM.REGISTER_SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Step Indicators -->
+  <div class="step-indicator-wrapper">
+    <div class="step-indicator-inner">
+
+      <div class="step-pill"
+           [class.active]="activeStep === 0"
+           [class.completed]="activeStep > 0"
+           (click)="navigateToStep(stepper, 0)">
+        <span class="step-num">
+          <i *ngIf="activeStep > 0" class="fas fa-check fa-xs"></i>
+          <span *ngIf="activeStep === 0">1</span>
+        </span>
+        <span class="step-label">{{ 'FARM.STEP_INFO' | translate }}</span>
+      </div>
+
+      <div class="step-divider" [class.completed]="activeStep > 0"></div>
+
+      <div class="step-pill"
+           [class.active]="activeStep === 1"
+           [class.completed]="activeStep > 1"
+           (click)="navigateToStep(stepper, 1)">
+        <span class="step-num">
+          <i *ngIf="activeStep > 1" class="fas fa-check fa-xs"></i>
+          <span *ngIf="activeStep <= 1">2</span>
+        </span>
+        <span class="step-label">{{ 'FARM.STEP_ADDRESS' | translate }}</span>
+      </div>
+
+      <div class="step-divider" [class.completed]="activeStep > 1"></div>
+
+      <div class="step-pill"
+           [class.active]="activeStep === 2"
+           (click)="navigateToStep(stepper, 2)">
+        <span class="step-num">3</span>
+        <span class="step-label">{{ 'FARM.STEP_CONFIRM' | translate }}</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Form Card -->
+  <div class="register-container">
+    <div class="register-card">
+
+      <mdb-stepper #stepper [linear]="true" [disableHeadSteps]="true">
+
+        <!-- ───── ÉTAPE 1 : Informations sur la ferme ───── -->
+        <mdb-step [stepForm]="firstFormGroup" name="Informations sur la Ferme">
+          <form [formGroup]="firstFormGroup">
+            <div class="section-header mb-4">
+              <i class="fas fa-barn text-success me-2"></i>
+              <h5 class="mb-0 fw-bold text-dark">{{ 'FARM.SECTION_GENERAL' | translate }}</h5>
+            </div>
+
+            <!-- Ligne 1 -->
+            <div class="row mb-4 g-3">
+              <div class="col-md-4">
+                <mdb-form-control>
+                  <input mdbInput mdbValidate type="text" id="nameFarmer"
+                    class="form-control" formControlName="nameFarmer" />
+                  <label mdbLabel class="form-label fw-semibold" for="nameFarmer">
+                    Nom de la ferme <span class="text-danger">*</span>
+                  </label>
+                  <mdb-error *ngIf="firstFormGroup.get('nameFarmer')?.invalid && firstFormGroup.get('nameFarmer')?.touched">
+                    Champ requis (max 100 caractères)
+                  </mdb-error>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-4">
+                <mdb-form-control>
+                  <mdb-select [clearButton]="true" formControlName="typeFarmer">
+                    <mdb-option *ngFor="let option of options" [value]="option.value">
+                      {{ option.label }}
+                    </mdb-option>
+                  </mdb-select>
+                  <label mdbLabel class="form-label fw-semibold">Type d'élevage</label>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-4">
+                <mdb-form-control>
+                  <input mdbInput type="number" id="surfaceFamer"
+                    class="form-control" formControlName="surfaceFamer" />
+                  <label mdbLabel class="form-label fw-semibold" for="surfaceFamer">
+                    Surface (m²)
+                  </label>
+                </mdb-form-control>
+              </div>
+            </div>
+
+            <!-- Ligne 2 -->
+            <div class="row mb-4 g-3">
+              <div class="col-md-6">
+                <mdb-form-control>
+                  <input mdbInput type="text" id="numberEnregistrement"
+                    class="form-control" formControlName="numberEnregistrement" />
+                  <label mdbLabel class="form-label fw-semibold" for="numberEnregistrement">
+                    N° d'enregistrement
+                  </label>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-6">
+                <mdb-form-control>
+                  <input mdbInput type="text" id="taxIdentificationNumber"
+                    class="form-control" formControlName="taxIdentificationNumber" />
+                  <label mdbLabel class="form-label fw-semibold" for="taxIdentificationNumber">
+                    N° fiscal
+                  </label>
+                </mdb-form-control>
+              </div>
+            </div>
+
+            <!-- Ligne 3 -->
+            <div class="row mb-4 g-3">
+              <div class="col-md-3">
+                <mdb-form-control>
+                  <input mdbInput [mdbDatepicker]="datepicker" type="text"
+                    class="form-control" id="creationDate" formControlName="creationDate" />
+                  <label mdbLabel class="form-label fw-semibold" for="creationDate">
+                    Date de création
+                  </label>
+                  <mdb-datepicker-toggle [mdbDatepicker]="datepicker"></mdb-datepicker-toggle>
+                  <mdb-datepicker #datepicker></mdb-datepicker>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-3">
+                <mdb-form-control>
+                  <input mdbInput [mdbDatepicker]="datepicker2" type="text"
+                    class="form-control" id="businessLicenseDate" formControlName="businessLicenseDate" />
+                  <label mdbLabel class="form-label fw-semibold" for="businessLicenseDate">
+                    Date de licence
+                  </label>
+                  <mdb-datepicker-toggle [mdbDatepicker]="datepicker2"></mdb-datepicker-toggle>
+                  <mdb-datepicker #datepicker2></mdb-datepicker>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-3">
+                <mdb-form-control>
+                  <mdb-select [clearButton]="true" formControlName="hasElectricity">
+                    <mdb-option [value]="true">Oui</mdb-option>
+                    <mdb-option [value]="false">Non</mdb-option>
+                  </mdb-select>
+                  <label mdbLabel class="form-label fw-semibold">Électricité</label>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-3">
+                <mdb-form-control>
+                  <mdb-select [clearButton]="true" formControlName="isFenced">
+                    <mdb-option [value]="true">Oui</mdb-option>
+                    <mdb-option [value]="false">Non</mdb-option>
+                  </mdb-select>
+                  <label mdbLabel class="form-label fw-semibold">Ferme clôturée</label>
+                </mdb-form-control>
+              </div>
+            </div>
+
+            <!-- Ligne 4 : Status légal + Description -->
+            <div class="row mb-4 g-3">
+              <div class="col-md-4">
+                <mdb-form-control>
+                  <mdb-select [clearButton]="true" formControlName="legalStatus">
+                    <mdb-option value="SARL">SARL</mdb-option>
+                    <mdb-option value="SA">SA</mdb-option>
+                    <mdb-option value="EI">Entreprise individuelle</mdb-option>
+                    <mdb-option value="COOP">Coopérative</mdb-option>
+                    <mdb-option value="AUTRE">Autre</mdb-option>
+                  </mdb-select>
+                  <label mdbLabel class="form-label fw-semibold">Statut légal</label>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-8">
+                <mdb-form-control>
+                  <textarea mdbInput id="description" class="form-control" rows="2"
+                    formControlName="description"></textarea>
+                  <label mdbLabel class="form-label fw-semibold" for="description">Description</label>
+                </mdb-form-control>
+              </div>
+            </div>
+
+            <!-- Upload fichier -->
+            <div class="upload-section" id="file-upload-container"
+              [ngClass]="{ 'border-danger-dashed': fileInvalid }">
+              <div class="upload-label mb-2">
+                <i class="fas fa-image text-success me-2"></i>
+                <span class="fw-semibold">Photo / Document de la ferme</span>
+                <span class="text-danger ms-1">*</span>
+              </div>
+              <app-file-upload-wrapper
+                formControlName="picture"
+                (fileSelected)="onFileSelected($event)"
+              ></app-file-upload-wrapper>
+              <p *ngIf="fileInvalid" class="text-danger small mt-1">
+                <i class="fas fa-exclamation-circle me-1"></i>Veuillez sélectionner un fichier.
+              </p>
+            </div>
+          </form>
+        </mdb-step>
+
+        <!-- ───── ÉTAPE 2 : Adresse ───── -->
+        <mdb-step [stepForm]="secondFormGroup" name="Adresse de la Ferme">
+          <form [formGroup]="secondFormGroup">
+            <div class="section-header mb-4">
+              <i class="fas fa-map-marker-alt text-success me-2"></i>
+              <h5 class="mb-0 fw-bold text-dark">{{ 'FARM.SECTION_ADDRESS' | translate }}</h5>
+            </div>
+
+            <div class="row mb-4 g-3">
+              <div class="col-md-4">
+                <mdb-form-control>
+                  <input mdbInput mdbValidate type="text" id="street" class="form-control" formControlName="street" />
+                  <label mdbLabel class="form-label fw-semibold" for="street">
+                    Rue <span class="text-danger">*</span>
+                  </label>
+                  <mdb-error *ngIf="secondFormGroup.get('street')?.invalid && secondFormGroup.get('street')?.touched">Champ requis</mdb-error>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-4">
+                <mdb-form-control>
+                  <input mdbInput mdbValidate type="text" id="addressLine1" class="form-control" formControlName="addressLine1" />
+                  <label mdbLabel class="form-label fw-semibold" for="addressLine1">
+                    Adresse ligne 1 <span class="text-danger">*</span>
+                  </label>
+                  <mdb-error *ngIf="secondFormGroup.get('addressLine1')?.invalid && secondFormGroup.get('addressLine1')?.touched">Champ requis</mdb-error>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-4">
+                <mdb-form-control>
+                  <input mdbInput type="text" id="addressLine2" class="form-control" formControlName="addressLine2" />
+                  <label mdbLabel class="form-label fw-semibold" for="addressLine2">Adresse ligne 2</label>
+                </mdb-form-control>
+              </div>
+            </div>
+
+            <div class="row mb-4 g-3">
+              <div class="col-md-3">
+                <mdb-form-control>
+                  <input mdbInput mdbValidate type="text" id="city" class="form-control" formControlName="city" />
+                  <label mdbLabel class="form-label fw-semibold" for="city">
+                    Ville <span class="text-danger">*</span>
+                  </label>
+                  <mdb-error *ngIf="secondFormGroup.get('city')?.invalid && secondFormGroup.get('city')?.touched">Champ requis</mdb-error>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-3">
+                <mdb-form-control>
+                  <input mdbInput mdbValidate type="text" id="province" class="form-control" formControlName="province" />
+                  <label mdbLabel class="form-label fw-semibold" for="province">
+                    Province <span class="text-danger">*</span>
+                  </label>
+                  <mdb-error *ngIf="secondFormGroup.get('province')?.invalid && secondFormGroup.get('province')?.touched">Champ requis</mdb-error>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-3">
+                <mdb-form-control>
+                  <input mdbInput mdbValidate type="text" id="postalCode" class="form-control" formControlName="postalCode" />
+                  <label mdbLabel class="form-label fw-semibold" for="postalCode">
+                    Code postal <span class="text-danger">*</span>
+                  </label>
+                  <mdb-error *ngIf="secondFormGroup.get('postalCode')?.invalid && secondFormGroup.get('postalCode')?.touched">Champ requis</mdb-error>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-3">
+                <mdb-form-control>
+                  <mdb-select [clearButton]="true" formControlName="country">
+                    <mdb-option *ngFor="let country of countryOptions" [value]="country.code">
+                      {{ country.name }}
+                    </mdb-option>
+                  </mdb-select>
+                  <label mdbLabel class="form-label fw-semibold">Pays <span class="text-danger">*</span></label>
+                </mdb-form-control>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-4">
+                <mdb-form-control>
+                  <input mdbInput mdbValidate type="tel" id="famerTelephone" class="form-control" formControlName="famerTelephone" />
+                  <label mdbLabel class="form-label fw-semibold" for="famerTelephone">
+                    Téléphone <span class="text-danger">*</span>
+                  </label>
+                  <mdb-error *ngIf="secondFormGroup.get('famerTelephone')?.invalid && secondFormGroup.get('famerTelephone')?.touched">Numéro invalide</mdb-error>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-4">
+                <mdb-form-control>
+                  <input mdbInput mdbValidate type="email" id="famerEmail" class="form-control" formControlName="famerEmail" />
+                  <label mdbLabel class="form-label fw-semibold" for="famerEmail">
+                    Email <span class="text-danger">*</span>
+                  </label>
+                  <mdb-error *ngIf="secondFormGroup.get('famerEmail')?.invalid && secondFormGroup.get('famerEmail')?.touched">Email invalide</mdb-error>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-2">
+                <mdb-form-control>
+                  <input mdbInput type="text" id="latitude" class="form-control" formControlName="latitude" />
+                  <label mdbLabel class="form-label fw-semibold" for="latitude">Latitude</label>
+                </mdb-form-control>
+              </div>
+
+              <div class="col-md-2">
+                <mdb-form-control>
+                  <input mdbInput type="text" id="longitude" class="form-control" formControlName="longitude" />
+                  <label mdbLabel class="form-label fw-semibold" for="longitude">Longitude</label>
+                </mdb-form-control>
+              </div>
+            </div>
+          </form>
+        </mdb-step>
+
+        <!-- ───── ÉTAPE 3 : Confirmation ───── -->
+        <mdb-step name="Confirmation">
+          <div class="section-header mb-4">
+            <i class="fas fa-check-circle text-success me-2"></i>
+            <h5 class="mb-0 fw-bold text-dark">{{ 'FARM.SECTION_TERMS' | translate }}</h5>
+          </div>
+
+          <div class="terms-container" #termDiv (scroll)="onScroll(termDiv)">
+            <h6 class="fw-bold">Paragraphe 1 : Objet</h6>
+            <p>Ces termes et conditions régissent la relation entre la Ferme et toute personne souhaitant s'inscrire en tant que fermier affilié. En vous inscrivant, vous reconnaissez avoir lu, compris et accepté les présentes conditions.</p>
+
+            <h6 class="fw-bold mt-3">Paragraphe 2 : Engagement de l'inscrit</h6>
+            <p>Le fermier s'engage à respecter les normes d'élevage, de santé et de sécurité mises en place par la ferme. Toute négligence pouvant mettre en danger les animaux ou les installations entraînera la suspension immédiate de l'inscription.</p>
+
+            <h6 class="fw-bold mt-3">Paragraphe 3 : Utilisation des infrastructures</h6>
+            <p>L'accès aux installations de la ferme est exclusivement réservé aux personnes autorisées. Le matériel doit être utilisé conformément aux consignes reçues et restitué en bon état.</p>
+
+            <h6 class="fw-bold mt-3">Paragraphe 4 : Confidentialité et données personnelles</h6>
+            <p>Les informations personnelles fournies lors de l'inscription seront utilisées uniquement dans le cadre des activités de la ferme et ne seront pas partagées avec des tiers sans votre consentement, sauf obligation légale.</p>
+
+            <h6 class="fw-bold mt-3">Paragraphe 5 : Acceptation des risques</h6>
+            <p>L'élevage d'animaux comporte des risques naturels (maladies, blessures, pertes). En s'inscrivant, le fermier reconnaît être conscient de ces risques et s'engage à suivre toutes les procédures pour les minimiser.</p>
+
+            <h6 class="fw-bold mt-3">Paragraphe 6 : Résiliation</h6>
+            <p>Toute violation des présentes conditions peut entraîner la résiliation immédiate de l'enregistrement sans préavis ni indemnité. La ferme se réserve le droit de prendre toute action légale nécessaire.</p>
+          </div>
+
+          <div class="terms-scroll-hint" *ngIf="!hasReadTerms">
+            <i class="fas fa-arrow-down me-1"></i> {{ 'FARM.SCROLL_HINT' | translate }}
+          </div>
+
+          <div class="form-check d-flex align-items-center mt-3">
+            <input mdbCheckbox class="form-check-input me-2" type="checkbox"
+              id="accept-terms" [checked]="hasReadTerms" [disabled]="!hasReadTerms" />
+            <label class="form-check-label fw-semibold" for="accept-terms">
+              {{ 'FARM.ACCEPT_TERMS' | translate }}
+            </label>
+          </div>
+        </mdb-step>
+
+      </mdb-stepper>
+
+      <!-- Navigation Buttons -->
+      <div class="form-navigation mt-4">
+        <button class="btn btn-outline-secondary btn-nav px-4"
+          (click)="onPreviousStep(stepper)">
+          <i class="fas fa-chevron-left me-2"></i>{{ 'COMMON.PREVIOUS' | translate }}
+        </button>
+
+        <button *ngIf="!isLastStep" class="btn btn-success btn-nav px-4"
+          (click)="onNextStep(stepper)">
+          {{ 'COMMON.NEXT' | translate }}<i class="fas fa-chevron-right ms-2"></i>
+        </button>
+
+        <button *ngIf="isLastStep" class="btn btn-success btn-nav px-4"
+          (click)="onSubmit()" [disabled]="!hasReadTerms || isSubmitting">
+          <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!isSubmitting" class="fas fa-check me-2"></i>
+          {{ (isSubmitting ? 'FARM.SUBMITTING' : 'FARM.SUBMIT') | translate }}
+        </button>
+      </div>
+
+      <!-- Succès -->
+      <div *ngIf="submitSuccess" class="submit-feedback submit-success mt-3">
+        <i class="fas fa-check-circle me-2"></i>
+        {{ 'FARM.SUCCESS' | translate }}
+      </div>
+
+      <!-- Erreur -->
+      <div *ngIf="submitError" class="submit-feedback submit-error mt-3">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        {{ submitError }}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="register-footer text-center text-white py-3">
+    <small class="opacity-75">&copy; {{ currentYear }} — Système de gestion des fermes</small>
+  </div>
+
+</div>

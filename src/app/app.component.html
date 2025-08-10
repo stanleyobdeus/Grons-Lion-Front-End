@@ -1,0 +1,27 @@
+<ng-container *ngIf="showLayout; else publicPage">
+  <mdb-sidenav-layout>
+    <mdb-sidenav
+      #sidenav="mdbSidenav"
+      [mode]="mode"
+      [position]="'fixed'"
+      [hidden]="hidden"
+    >
+      <app-sidebar></app-sidebar>
+    </mdb-sidenav>
+
+    <mdb-sidenav-content #sidenavContent>
+      <app-header (menuToggle)="toggleSidenav()"></app-header>
+
+      <main
+        style="margin-top: 80px; margin-left: 10px; margin-right: 10px"
+        class="pb-5"
+      >
+        <router-outlet></router-outlet>
+      </main>
+    </mdb-sidenav-content>
+  </mdb-sidenav-layout>
+</ng-container>
+
+<ng-template #publicPage>
+  <router-outlet></router-outlet>
+</ng-template>

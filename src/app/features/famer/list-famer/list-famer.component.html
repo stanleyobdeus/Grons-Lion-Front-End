@@ -1,0 +1,182 @@
+<ng-template #confirmContent>
+  <p>{{ 'FARM.CONFIRM_VALIDATE' | translate }}</p>
+</ng-template>
+
+<div class="list-page">
+
+  <!-- Header Card -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-3 py-3 px-4">
+      <div class="d-flex align-items-center gap-2">
+        <div class="page-icon">
+          <i class="fas fa-tractor"></i>
+        </div>
+        <div>
+          <h5 class="mb-0 fw-bold">{{ 'FARM.TITLE' | translate }}</h5>
+          <small class="text-muted">{{ totalElements }} {{ 'FARM.TOTAL' | translate }}</small>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <!-- Recherche -->
+        <mdb-form-control style="min-width:220px">
+          <input mdbInput type="text" class="form-control form-control-sm"
+            id="search" [(ngModel)]="searchTerm" />
+          <label mdbLabel class="form-label" for="search">
+            <i class="fas fa-search me-1"></i>{{ 'COMMON.SEARCH' | translate }}
+          </label>
+        </mdb-form-control>
+
+        <!-- Taille page -->
+        <select class="form-select form-select-sm" style="width:auto"
+          [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
+          <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+
+      <!-- Erreur -->
+      <div *ngIf="errorMessage && !isLoading" class="alert alert-danger m-3 d-flex align-items-center gap-2">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>{{ errorMessage }}</span>
+        <button class="btn btn-sm btn-outline-danger ms-auto" (click)="loadPage()">
+          <i class="fas fa-redo me-1"></i>{{ 'COMMON.RETRY' | translate }}
+        </button>
+      </div>
+
+      <!-- Table (toujours rendue, header toujours visible) -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-header">
+            <tr>
+              <th *ngFor="let h of headers" [class.sortable]="h.sortable"
+                (click)="h.sortable ? sortColumn(h.field) : null">
+                {{ h.label | translate }}
+                <ng-container *ngIf="h.sortable">
+                  <i *ngIf="sortBy !== h.field" class="fas fa-sort text-muted ms-1 fa-xs"></i>
+                  <i *ngIf="sortBy === h.field && direction === 'ASC'" class="fas fa-sort-up text-success ms-1 fa-xs"></i>
+                  <i *ngIf="sortBy === h.field && direction === 'DESC'" class="fas fa-sort-down text-success ms-1 fa-xs"></i>
+                </ng-container>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- Spinner pendant le chargement -->
+            <tr *ngIf="isLoading">
+              <td [attr.colspan]="headers.length" class="text-center py-5">
+                <div class="spinner-border text-success" role="status"></div>
+                <p class="mt-2 mb-0 text-muted small">{{ 'COMMON.LOADING' | translate }}</p>
+              </td>
+            </tr>
+
+            <!-- Vide (après chargement) -->
+            <tr *ngIf="!isLoading && dataSource.length === 0 && !errorMessage">
+              <td [attr.colspan]="headers.length" class="text-center py-5 text-muted">
+                <i class="fas fa-inbox fa-2x mb-2 d-block opacity-50"></i>
+                {{ 'FARM.NONE_FOUND' | translate }}
+              </td>
+            </tr>
+
+            <!-- Données -->
+            <ng-container *ngIf="!isLoading">
+              <tr *ngFor="let famer of dataSource"
+                class="row-clickable"
+                (click)="onRowClick(famer, $event)">
+                <td class="fw-semibold">{{ famer.famerName || '-' }}</td>
+
+                <td>
+                  <span *ngIf="famer.typeFarmer" class="badge-type">
+                    {{ famer.typeFarmer }}
+                  </span>
+                  <span *ngIf="!famer.typeFarmer" class="text-muted">-</span>
+                </td>
+
+                <td class="text-muted small">{{ getAddress(famer) }}</td>
+
+                <td>{{ famer.famerTelephone || '-' }}</td>
+
+                <td class="text-muted small">{{ famer.famerEmail || '-' }}</td>
+
+                <td>
+                  <span class="badge {{ getStatusClass(famer.status) }}">
+                    {{ famer.status || 'N/A' }}
+                  </span>
+                </td>
+
+                <td class="text-muted small">{{ famer.validerBy || '-' }}</td>
+
+                <td>
+                  <div class="d-flex gap-2 align-items-center">
+                    <button class="btn btn-sm btn-outline-success btn-action"
+                      [mdbTooltip]="'FARM.VALIDATE' | translate"
+                      *ngIf="famer.status !== 'VALIDER'"
+                      (click)="openValidationModal(confirmContent, famer.id)">
+                      <i class="fas fa-check"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary btn-action"
+                      [mdbTooltip]="'COMMON.DETAILS' | translate">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="!isLoading && totalPages > 0"
+        class="d-flex align-items-center justify-content-between px-4 py-3 border-top flex-wrap gap-2">
+
+        <small class="text-muted">
+          {{ 'COMMON.PAGE' | translate }} <strong>{{ currentPage + 1 }}</strong> {{ 'COMMON.OF' | translate }} <strong>{{ totalPages }}</strong>
+          — {{ totalElements }} {{ 'COMMON.RESULTS' | translate }}
+        </small>
+
+        <nav>
+          <ul class="pagination pagination-sm mb-0">
+            <!-- Première -->
+            <li class="page-item" [class.disabled]="currentPage === 0">
+              <button class="page-link" (click)="goToPage(0)">
+                <i class="fas fa-angle-double-left"></i>
+              </button>
+            </li>
+            <!-- Précédent -->
+            <li class="page-item" [class.disabled]="currentPage === 0">
+              <button class="page-link" (click)="goToPage(currentPage - 1)">
+                <i class="fas fa-angle-left"></i>
+              </button>
+            </li>
+
+            <!-- Pages numérotées -->
+            <li *ngFor="let p of pages" class="page-item" [class.active]="p === currentPage">
+              <button class="page-link" (click)="goToPage(p)">{{ p + 1 }}</button>
+            </li>
+
+            <!-- Suivant -->
+            <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+              <button class="page-link" (click)="goToPage(currentPage + 1)">
+                <i class="fas fa-angle-right"></i>
+              </button>
+            </li>
+            <!-- Dernière -->
+            <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+              <button class="page-link" (click)="goToPage(totalPages - 1)">
+                <i class="fas fa-angle-double-right"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+</div>

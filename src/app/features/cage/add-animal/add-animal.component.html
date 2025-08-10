@@ -1,0 +1,217 @@
+<!-- ── HEADER ──────────────────────────────────────────────────── -->
+<div class="am-header">
+  <div class="am-header-bg"></div>
+  <div class="am-header-content">
+    <div class="am-header-icon">
+      <i class="fas fa-paw"></i>
+    </div>
+    <div class="am-header-text">
+      <h5 class="am-title">{{ 'ANIMAL.ADD_TITLE' | translate }}</h5>
+      <p class="am-subtitle">
+        <i class="fas fa-border-all me-1"></i>{{ cageName }}
+      </p>
+    </div>
+    <button class="am-close-btn" (click)="modalRef.close()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ── ERROR ──────────────────────────────────────────────────── -->
+<div *ngIf="errorMessage" class="am-alert">
+  <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage | translate }}
+</div>
+
+<!-- ── FORM ───────────────────────────────────────────────────── -->
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="am-form">
+
+  <!-- Photo upload -->
+  <div class="am-photo-zone" [class.has-preview]="previewUrl">
+    <ng-container *ngIf="!previewUrl">
+      <label for="animalFile" class="am-photo-label">
+        <div class="am-photo-icon-wrap">
+          <i class="fas fa-camera"></i>
+        </div>
+        <span class="am-photo-text">{{ 'ANIMAL.PHOTO_HINT' | translate }}</span>
+        <span class="am-photo-sub">PNG · JPG · WEBP</span>
+      </label>
+      <input id="animalFile" type="file" accept="image/*"
+        class="am-photo-input" (change)="onFileChange($event)" />
+    </ng-container>
+    <ng-container *ngIf="previewUrl">
+      <img [src]="previewUrl" class="am-photo-preview" alt="preview" />
+      <div class="am-photo-overlay">
+        <button type="button" class="am-photo-remove" (click)="clearImage()">
+          <i class="fas fa-trash-alt me-1"></i>{{ 'ANIMAL.CHANGE_PHOTO' | translate }}
+        </button>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- Grid de champs -->
+  <div class="am-grid">
+
+    <!-- Type d'animal -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-tag me-1 text-success"></i>{{ 'ANIMAL.TYPE' | translate }}
+        <span class="am-required">*</span>
+      </label>
+      <select class="am-input am-select" formControlName="typeAnimal"
+        [class.invalid]="isInvalid('typeAnimal')">
+        <option value="" disabled selected>{{ 'ANIMAL.TYPE_PLACEHOLDER' | translate }}</option>
+        <option *ngFor="let t of typeAnimalOptions" [value]="t">{{ t }}</option>
+      </select>
+      <span class="am-error" *ngIf="isInvalid('typeAnimal')">{{ 'FORM.REQUIRED' | translate }}</span>
+    </div>
+
+    <!-- Sexe -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-venus-mars me-1 text-success"></i>{{ 'WORKER.SEX' | translate }}
+        <span class="am-required">*</span>
+      </label>
+      <div class="am-sex-group">
+        <label class="am-sex-option" *ngFor="let opt of sexeOptions"
+          [class.selected]="form.get('sexe')?.value === opt.value">
+          <input type="radio" formControlName="sexe" [value]="opt.value" class="d-none" />
+          <i class="fas" [class.fa-mars]="opt.value === 'Male'"
+             [class.fa-venus]="opt.value === 'Female'"></i>
+          {{ opt.label | translate }}
+        </label>
+      </div>
+      <span class="am-error" *ngIf="isInvalid('sexe')">{{ 'FORM.REQUIRED' | translate }}</span>
+    </div>
+
+    <!-- Poids -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-weight me-1 text-success"></i>{{ 'ANIMAL.WEIGHT' | translate }}
+        <span class="am-required">*</span>
+      </label>
+      <input type="number" class="am-input" formControlName="weight"
+        [class.invalid]="isInvalid('weight')"
+        min="0" step="0.1"
+        placeholder="{{ 'ANIMAL.WEIGHT_PLACEHOLDER' | translate }}" />
+      <span class="am-error" *ngIf="isInvalid('weight')">{{ 'FORM.REQUIRED' | translate }}</span>
+    </div>
+
+    <!-- Taille -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-ruler-vertical me-1 text-success"></i>{{ 'ANIMAL.HEIGHT' | translate }}
+        <span class="am-required">*</span>
+      </label>
+      <input type="number" class="am-input" formControlName="height"
+        [class.invalid]="isInvalid('height')"
+        min="0" step="0.1"
+        placeholder="{{ 'ANIMAL.HEIGHT_PLACEHOLDER' | translate }}" />
+      <span class="am-error" *ngIf="isInvalid('height')">{{ 'FORM.REQUIRED' | translate }}</span>
+    </div>
+
+    <!-- Âge -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-hourglass-half me-1 text-success"></i>{{ 'ANIMAL.AGE' | translate }}
+        <span class="am-required">*</span>
+      </label>
+      <input type="number" class="am-input" formControlName="age"
+        [class.invalid]="isInvalid('age')"
+        min="0" step="1"
+        placeholder="{{ 'ANIMAL.AGE_PLACEHOLDER' | translate }}" />
+      <span class="am-error" *ngIf="isInvalid('age')">{{ 'FORM.REQUIRED' | translate }}</span>
+    </div>
+
+    <!-- Date de naissance -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-birthday-cake me-1 text-success"></i>{{ 'ANIMAL.BIRTH_DATE' | translate }}
+      </label>
+      <div class="am-date-wrap">
+        <i class="fas fa-calendar-alt am-date-icon"></i>
+        <input type="date" class="am-input am-date-input" formControlName="date_of_birthday" />
+      </div>
+    </div>
+
+    <!-- Couleur des yeux -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-eye me-1 text-success"></i>{{ 'ANIMAL.COLOR_EYES' | translate }}
+        <span class="am-required">*</span>
+      </label>
+      <input type="text" class="am-input" formControlName="color_eyes"
+        [class.invalid]="isInvalid('color_eyes')"
+        placeholder="{{ 'ANIMAL.COLOR_EYES_PLACEHOLDER' | translate }}" />
+      <span class="am-error" *ngIf="isInvalid('color_eyes')">{{ 'FORM.REQUIRED' | translate }}</span>
+    </div>
+
+    <!-- Couleur du corps -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-palette me-1 text-success"></i>{{ 'ANIMAL.COLOR_BODY' | translate }}
+        <span class="am-required">*</span>
+      </label>
+      <input type="text" class="am-input" formControlName="color_body"
+        [class.invalid]="isInvalid('color_body')"
+        placeholder="{{ 'ANIMAL.COLOR_BODY_PLACEHOLDER' | translate }}" />
+      <span class="am-error" *ngIf="isInvalid('color_body')">{{ 'FORM.REQUIRED' | translate }}</span>
+    </div>
+
+    <!-- Gestante (toggle) -->
+    <div class="am-field am-field-full">
+      <label class="am-toggle-row">
+        <div class="am-toggle-info">
+          <i class="fas fa-heart me-2 text-success"></i>
+          <span class="am-toggle-label">{{ 'ANIMAL.IS_PREGNANT' | translate }}</span>
+        </div>
+        <label class="am-switch">
+          <input type="checkbox" formControlName="ispregnant" />
+          <span class="am-slider"></span>
+        </label>
+      </label>
+    </div>
+
+    <!-- Mère (optionnel) -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-female me-1 text-success"></i>{{ 'ANIMAL.PARENT_MOTHER' | translate }}
+      </label>
+      <input type="text" class="am-input" formControlName="id_parent_mother"
+        placeholder="{{ 'ANIMAL.PARENT_PLACEHOLDER' | translate }}" />
+    </div>
+
+    <!-- Père (optionnel) -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-male me-1 text-success"></i>{{ 'ANIMAL.PARENT_FATHER' | translate }}
+      </label>
+      <input type="text" class="am-input" formControlName="id_parent_father"
+        placeholder="{{ 'ANIMAL.PARENT_PLACEHOLDER' | translate }}" />
+    </div>
+
+    <!-- Description -->
+    <div class="am-field am-field-full">
+      <label class="am-label">
+        <i class="fas fa-align-left me-1 text-success"></i>{{ 'CAGE.DESCRIPTION' | translate }}
+      </label>
+      <textarea class="am-input am-textarea" formControlName="description" rows="2"
+        placeholder="{{ 'ANIMAL.DESC_PLACEHOLDER' | translate }}"></textarea>
+    </div>
+
+  </div>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────── -->
+  <div class="am-footer">
+    <button type="button" class="am-btn-cancel" (click)="modalRef.close()">
+      <i class="fas fa-times me-2"></i>{{ 'COMMON.CANCEL' | translate }}
+    </button>
+    <button type="submit" class="am-btn-save" [disabled]="isSubmitting">
+      <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+      <ng-container *ngIf="!isSubmitting">
+        <i class="fas fa-paw me-2"></i>
+      </ng-container>
+      {{ (isSubmitting ? 'COMMON.LOADING' : 'ANIMAL.ADD_BTN') | translate }}
+    </button>
+  </div>
+
+</form>

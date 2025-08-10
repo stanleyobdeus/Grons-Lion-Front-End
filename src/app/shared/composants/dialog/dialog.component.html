@@ -1,0 +1,35 @@
+<!-- ── HEADER ─────────────────────────────────────────────────── -->
+<div class="dlg-header">
+  <div class="dlg-header-bg"></div>
+  <div class="dlg-header-content">
+    <div class="dlg-header-icon">
+      <i class="fas" [ngClass]="icon"></i>
+    </div>
+    <h5 class="dlg-title">{{ title }}</h5>
+    <button class="dlg-close-btn" (click)="modalRef.close()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ── BODY ───────────────────────────────────────────────────── -->
+<div class="dlg-body">
+  <div class="dlg-body-icon-wrap">
+    <div class="dlg-body-icon">
+      <i class="fas" [ngClass]="icon"></i>
+    </div>
+  </div>
+  <div class="dlg-body-content">
+    <ng-container *ngIf="content" [ngTemplateOutlet]="content"></ng-container>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<div class="dlg-footer">
+  <button type="button" class="dlg-btn-cancel" (click)="onCancel()">
+    <i class="fas fa-times me-2"></i>{{ 'COMMON.NO' | translate }}
+  </button>
+  <button type="button" class="dlg-btn-confirm" (click)="onSave()">
+    <i class="fas fa-check me-2"></i>{{ 'COMMON.YES' | translate }}
+  </button>
+</div>

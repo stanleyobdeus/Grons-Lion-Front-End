@@ -1,0 +1,196 @@
+<div class="al-page">
+
+  <!-- ── HEADER ──────────────────────────────────────────────────── -->
+  <div class="al-header">
+    <div class="al-header-bg"></div>
+    <div class="al-header-content">
+      <div class="al-header-icon">
+        <i class="fas fa-paw"></i>
+      </div>
+      <div class="al-header-text">
+        <h4 class="al-title">{{ 'ANIMAL.TITLE' | translate }}</h4>
+        <p class="al-subtitle" *ngIf="!isLoading">
+          {{ totalElements }} {{ 'ANIMAL.TOTAL' | translate }}
+        </p>
+      </div>
+
+      <!-- Sélecteur taille de page -->
+      <select class="al-page-size-select"
+        [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
+        <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ── ERROR ──────────────────────────────────────────────────── -->
+  <div *ngIf="errorMessage" class="al-alert">
+    <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage | translate }}
+    <button class="al-retry-btn" (click)="load()">
+      <i class="fas fa-redo me-1"></i>{{ 'COMMON.RETRY' | translate }}
+    </button>
+  </div>
+
+  <!-- ── TABLE CARD ──────────────────────────────────────────────── -->
+  <div class="al-card">
+    <div class="al-table-wrap">
+      <table class="al-table">
+        <thead>
+          <tr>
+            <th>{{ 'ANIMAL.PHOTO' | translate }}</th>
+            <th>{{ 'ANIMAL.TYPE' | translate }}</th>
+            <th>{{ 'WORKER.SEX' | translate }}</th>
+            <th>{{ 'ANIMAL.WEIGHT' | translate }}</th>
+            <th>{{ 'ANIMAL.HEIGHT' | translate }}</th>
+            <th>{{ 'ANIMAL.AGE' | translate }}</th>
+            <th>{{ 'ANIMAL.COLOR_EYES' | translate }}</th>
+            <th>{{ 'ANIMAL.COLOR_BODY' | translate }}</th>
+            <th>{{ 'ANIMAL.IS_PREGNANT' | translate }}</th>
+            <th>{{ 'CAGE.NAME' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- Spinner -->
+          <tr *ngIf="isLoading">
+            <td colspan="10" class="al-loading-cell">
+              <div class="al-spinner">
+                <div class="spinner-border text-success" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+                <span class="al-loading-text">{{ 'COMMON.LOADING' | translate }}</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Data rows -->
+          <ng-container *ngIf="!isLoading">
+            <tr *ngFor="let animal of animals" class="al-row" (click)="openDetail(animal)">
+
+              <!-- Photo -->
+              <td>
+                <div class="al-avatar" *ngIf="getImageSrc(animal); else noPhoto">
+                  <img [src]="getImageSrc(animal)!" alt="photo" class="al-avatar-img" />
+                </div>
+                <ng-template #noPhoto>
+                  <div class="al-avatar al-avatar-icon">
+                    <i class="fas fa-paw"></i>
+                  </div>
+                </ng-template>
+              </td>
+
+              <!-- Type -->
+              <td><span class="al-type-badge">{{ animal.typeAnimal }}</span></td>
+
+              <!-- Sexe -->
+              <td>
+                <span class="al-sex-badge"
+                  [class.male]="animal.sexe === 'Male'"
+                  [class.female]="animal.sexe === 'Female'">
+                  <i class="fas me-1"
+                    [class.fa-mars]="animal.sexe === 'Male'"
+                    [class.fa-venus]="animal.sexe === 'Female'"
+                    [class.fa-genderless]="animal.sexe !== 'Male' && animal.sexe !== 'Female'"></i>
+                  {{ animal.sexe }}
+                </span>
+              </td>
+
+              <td><span class="al-info-text">{{ animal.weight }}</span></td>
+              <td><span class="al-info-text">{{ animal.height }}</span></td>
+              <td><span class="al-info-text">{{ animal.age }}</span></td>
+
+              <!-- Couleur yeux -->
+              <td>
+                <span class="al-color-chip">
+                  <span class="al-color-dot" [style.background]="animal.color_eyes"></span>
+                  {{ animal.color_eyes }}
+                </span>
+              </td>
+
+              <!-- Couleur corps -->
+              <td>
+                <span class="al-color-chip">
+                  <span class="al-color-dot" [style.background]="animal.color_body"></span>
+                  {{ animal.color_body }}
+                </span>
+              </td>
+
+              <!-- Gestante -->
+              <td>
+                <span class="al-status-badge"
+                  [class.pregnant]="animal.ispregnant"
+                  [class.not-pregnant]="!animal.ispregnant">
+                  <i class="fas me-1"
+                    [class.fa-heart]="animal.ispregnant"
+                    [class.fa-minus]="!animal.ispregnant"></i>
+                  {{ (animal.ispregnant ? 'COMMON.YES' : 'COMMON.NO') | translate }}
+                </span>
+              </td>
+
+              <!-- Cage -->
+              <td>
+                <span class="al-cage-badge" *ngIf="animal.cageNom; else noName">
+                  <i class="fas fa-border-all me-1"></i>{{ animal.cageNom }}
+                </span>
+                <ng-template #noName><span class="al-muted">—</span></ng-template>
+              </td>
+
+            </tr>
+
+            <!-- Empty state -->
+            <tr *ngIf="animals.length === 0">
+              <td colspan="10" class="al-empty-cell">
+                <div class="al-empty">
+                  <div class="al-empty-icon"><i class="fas fa-paw"></i></div>
+                  <p class="al-empty-title">{{ 'ANIMAL.NONE_FOUND' | translate }}</p>
+                  <p class="al-empty-sub">{{ 'ANIMAL.NONE_FOUND_SUB' | translate }}</p>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── PAGINATION COMPLÈTE ─────────────────────────────────── -->
+    <div *ngIf="!isLoading && totalElements > 0"
+      class="al-pagination-bar">
+
+      <small class="al-pagination-info">
+        {{ 'COMMON.PAGE' | translate }} <strong>{{ page + 1 }}</strong>
+        {{ 'COMMON.OF' | translate }} <strong>{{ totalPages }}</strong>
+        — {{ totalElements }} {{ 'COMMON.RESULTS' | translate }}
+      </small>
+
+      <nav class="al-nav">
+        <!-- Première -->
+        <button class="al-page-btn" [disabled]="page === 0" (click)="goToPage(0)">
+          <i class="fas fa-angle-double-left"></i>
+        </button>
+        <!-- Précédent -->
+        <button class="al-page-btn" [disabled]="page === 0" (click)="goToPage(page - 1)">
+          <i class="fas fa-angle-left"></i>
+        </button>
+
+        <!-- Pages numérotées -->
+        <button *ngFor="let p of pages"
+          class="al-page-btn al-page-num"
+          [class.active]="p === page"
+          (click)="goToPage(p)">
+          {{ p + 1 }}
+        </button>
+
+        <!-- Suivant -->
+        <button class="al-page-btn" [disabled]="page >= totalPages - 1" (click)="goToPage(page + 1)">
+          <i class="fas fa-angle-right"></i>
+        </button>
+        <!-- Dernière -->
+        <button class="al-page-btn" [disabled]="page >= totalPages - 1" (click)="goToPage(totalPages - 1)">
+          <i class="fas fa-angle-double-right"></i>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+</div>

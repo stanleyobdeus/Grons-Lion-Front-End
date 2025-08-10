@@ -1,0 +1,186 @@
+<nav class="app-navbar">
+  <div class="navbar-inner">
+    <!-- Gauche : toggle + brand -->
+    <div class="navbar-left">
+      <button class="btn-toggle d-block d-xxl-none" (click)="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fas fa-tractor"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GrosLion</span>
+          <span class="brand-sub">Farm Management</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Droite : actions -->
+    <div class="navbar-right">
+      <!-- Notifications -->
+      <li mdbDropdown class="nav-item dropdown list-unstyled">
+        <a
+          mdbDropdownToggle
+          class="nav-action-btn dropdown-toggle hidden-arrow"
+          role="button"
+        >
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge">1</span>
+        </a>
+        <ul
+          mdbDropdownMenu
+          class="dropdown-menu dropdown-menu-end dropdown-modern"
+        >
+          <li class="dropdown-header-item">
+            <span class="fw-bold">{{
+              "HEADER.NOTIFICATIONS" | translate
+            }}</span>
+          </li>
+          <li><hr class="dropdown-divider my-1" /></li>
+          <li>
+            <a class="dropdown-item dropdown-item-modern">
+              <i class="fas fa-info-circle text-primary me-2"></i>Some news
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item dropdown-item-modern">
+              <i class="fas fa-bell text-warning me-2"></i>Another news
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Langue -->
+      <li mdbDropdown class="nav-item dropdown list-unstyled">
+        <a
+          mdbDropdownToggle
+          class="nav-action-btn lang-btn dropdown-toggle hidden-arrow"
+          role="button"
+        >
+          <i [ngClass]="selectedFlag.icon + ' flag m-0'"></i>
+          <span class="lang-label d-none d-md-inline">{{
+            selectedFlag.label
+          }}</span>
+          <i class="fas fa-chevron-down fa-xs ms-1 opacity-50"></i>
+        </a>
+        <ul
+          mdbDropdownMenu
+          class="dropdown-menu dropdown-menu-end dropdown-modern"
+        >
+          <li>
+            <a
+              class="dropdown-item dropdown-item-modern"
+              (mousedown)="selectLanguage('en')"
+            >
+              <i class="flag-united-kingdom flag me-2"></i>English
+              <i
+                *ngIf="selectedFlag.label === 'English'"
+                class="fas fa-check text-success ms-auto"
+              ></i>
+            </a>
+          </li>
+          <li><hr class="dropdown-divider my-1" /></li>
+          <li>
+            <a
+              class="dropdown-item dropdown-item-modern"
+              (mousedown)="selectLanguage('ht')"
+            >
+              <i class="flag-haiti flag me-2"></i>Kreyòl
+              <i
+                *ngIf="selectedFlag.label === 'Kreyol'"
+                class="fas fa-check text-success ms-auto"
+              ></i>
+            </a>
+          </li>
+          <li>
+            <a
+              class="dropdown-item dropdown-item-modern"
+              (mousedown)="selectLanguage('fr')"
+            >
+              <i class="flag-france flag me-2"></i>Français
+              <i
+                *ngIf="selectedFlag.label === 'Français'"
+                class="fas fa-check text-success ms-auto"
+              ></i>
+            </a>
+          </li>
+          <li>
+            <a
+              class="dropdown-item dropdown-item-modern"
+              (mousedown)="selectLanguage('es')"
+            >
+              <i class="flag-spain flag me-2"></i>Español
+              <i
+                *ngIf="selectedFlag.label === 'Español'"
+                class="fas fa-check text-success ms-auto"
+              ></i>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Profil utilisateur -->
+      <li mdbDropdown class="nav-item dropdown list-unstyled">
+        <a
+          mdbDropdownToggle
+          class="user-btn dropdown-toggle hidden-arrow"
+          role="button"
+        >
+          <div class="user-avatar">
+            <span *ngIf="userInitials; else iconTpl" class="user-initials">{{ userInitials }}</span>
+            <ng-template #iconTpl><i class="fas fa-user-circle"></i></ng-template>
+          </div>
+          <div class="user-info d-none d-md-flex">
+            <span class="user-name">{{ userDisplayName }}</span>
+            <span class="user-role">{{ userSubLabel }}</span>
+          </div>
+          <i class="fas fa-chevron-down fa-xs opacity-50 ms-1"></i>
+        </a>
+        <ul
+          mdbDropdownMenu
+          class="dropdown-menu dropdown-menu-end dropdown-modern"
+        >
+          <li class="dropdown-header-item">
+            <div class="d-flex align-items-center gap-2">
+              <div class="user-avatar-sm">
+                <span *ngIf="userInitials; else iconSmTpl" class="user-initials" style="font-size:0.8rem">{{ userInitials }}</span>
+                <ng-template #iconSmTpl><i class="fas fa-user-circle fa-lg"></i></ng-template>
+              </div>
+              <div>
+                <div class="fw-bold small">{{ userDisplayName }}</div>
+                <div class="text-muted" style="font-size: 0.75rem">{{ userSubLabel }}</div>
+              </div>
+            </div>
+          </li>
+          <li><hr class="dropdown-divider my-1" /></li>
+          <li>
+            <a
+              class="dropdown-item dropdown-item-modern"
+              (click)="goToProfile()"
+            >
+              <i class="fas fa-user me-2 text-success"></i
+              >{{ "HEADER.MY_PROFILE" | translate }}
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item dropdown-item-modern">
+              <i class="fas fa-cog me-2 text-muted"></i
+              >{{ "HEADER.SETTINGS" | translate }}
+            </a>
+          </li>
+          <li><hr class="dropdown-divider my-1" /></li>
+          <li>
+            <a
+              class="dropdown-item dropdown-item-modern text-danger"
+              (click)="logoff()"
+            >
+              <i class="fas fa-sign-out-alt me-2"></i
+              >{{ "HEADER.LOGOUT" | translate }}
+            </a>
+          </li>
+        </ul>
+      </li>
+    </div>
+  </div>
+</nav>
