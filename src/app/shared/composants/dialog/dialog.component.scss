@@ -13,7 +13,7 @@
 .dlg-header-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #0a3d1f 0%, #1a7a4a 55%, #22c55e 100%);
+  background: linear-gradient(135deg, #1a2e5f 0%, #2040a0 55%, #3a5bc7 100%);
 }
 
 .dlg-header-content {
@@ -117,7 +117,7 @@
 }
 
 .dlg-btn-confirm {
-  background: linear-gradient(135deg, #1a7a4a, #22c55e);
+  background: linear-gradient(135deg, #2040a0, #3a5bc7);
   color: #fff;
   border: none;
   padding: 0.55rem 2rem;
@@ -126,20 +126,20 @@
   font-size: 0.875rem;
   display: inline-flex;
   align-items: center;
-  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+  box-shadow: 0 4px 14px rgba(32, 64, 160, 0.3);
   transition: all 0.2s;
   cursor: pointer;
 
   &:hover {
-    background: linear-gradient(135deg, #155f3a, #16a34a);
-    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+    background: linear-gradient(135deg, #162680, #2e4faf);
+    box-shadow: 0 6px 20px rgba(32, 64, 160, 0.4);
     transform: translateY(-2px);
     color: #fff;
   }
 
   &:active {
     transform: translateY(0);
-    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+    box-shadow: 0 2px 8px rgba(32, 64, 160, 0.25);
   }
 }
 

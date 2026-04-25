@@ -5,7 +5,7 @@
 .page-icon {
   width: 42px;
   height: 42px;
-  background: linear-gradient(135deg, #1a7a4a, #2e9e60);
+  background: linear-gradient(135deg, #2040a0, #4f74d9);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -36,8 +36,8 @@ tbody tr {
 
 tbody tr.row-clickable {
   cursor: pointer;
-  &:hover td { background: #e8f5ee; }
-  &:active td { background: #d1fae5; }
+  &:hover td { background: #e0eaff; }
+  &:active td { background: #d6e4ff; }
 }
 
 // Worker avatar thumbnail
@@ -46,8 +46,8 @@ tbody tr.row-clickable {
   height: 44px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #d1fae5;
-  box-shadow: 0 2px 8px rgba(26, 122, 74, 0.12);
+  border: 2px solid #bfdbfe;
+  box-shadow: 0 2px 8px rgba(32, 64, 160, 0.12);
   display: block;
 }
 
@@ -55,12 +55,12 @@ tbody tr.row-clickable {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
-  border: 2px dashed #a7f3d0;
+  background: linear-gradient(135deg, #eef3ff, #e8eeff);
+  border: 2px dashed #c5d9fb;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6ee7b7;
+  color: #93b4f5;
   font-size: 1rem;
 }
 
@@ -99,8 +99,8 @@ tbody tr.row-clickable {
   height: 72px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #d1fae5;
-  box-shadow: 0 4px 12px rgba(26, 122, 74, 0.15);
+  border: 3px solid #bfdbfe;
+  box-shadow: 0 4px 12px rgba(32, 64, 160, 0.15);
   flex-shrink: 0;
 }
 
@@ -108,12 +108,12 @@ tbody tr.row-clickable {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
-  border: 3px dashed #a7f3d0;
+  background: linear-gradient(135deg, #eef3ff, #e8eeff);
+  border: 3px dashed #c5d9fb;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6ee7b7;
+  color: #93b4f5;
   flex-shrink: 0;
 }
 
@@ -124,7 +124,7 @@ tbody tr.row-clickable {
 }
 
 .detail-block {
-  background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
+  background: linear-gradient(135deg, #eef3ff 0%, #f8fafc 100%);
   border: 1px solid #e5e7eb;
   border-radius: 10px;
   padding: 12px 16px;
@@ -193,8 +193,8 @@ tbody tr.row-clickable {
 }
 
 .pagination .page-item.active .page-link {
-  background: #1a7a4a;
-  border-color: #1a7a4a;
+  background: #2040a0;
+  border-color: #2040a0;
   color: #fff;
 }
 

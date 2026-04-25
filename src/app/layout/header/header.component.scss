@@ -53,14 +53,14 @@
 .brand-icon {
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #1a7a4a, #2e9e60);
+  background: linear-gradient(135deg, #2040a0, #4f74d9);
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
   font-size: 1rem;
-  box-shadow: 0 2px 8px rgba(26, 122, 74, 0.3);
+  box-shadow: 0 2px 8px rgba(32, 64, 160, 0.3);
 }
 
 .brand-text {
@@ -72,7 +72,7 @@
 .brand-name {
   font-size: 1rem;
   font-weight: 800;
-  color: #1a7a4a;
+  color: #2040a0;
   letter-spacing: -0.02em;
 }
 
@@ -103,7 +103,7 @@
   position: relative;
   font-size: 1rem;
 
-  &:hover { background: #f3f4f6; color: #1a7a4a; }
+  &:hover { background: #f3f4f6; color: #2040a0; }
   &::after { display: none !important; }
 }
 
@@ -146,7 +146,7 @@
   text-decoration: none;
   color: #374151;
 
-  &:hover { background: #f0fdf4; }
+  &:hover { background: #eef3ff; }
   &::after { display: none !important; }
 }
 
@@ -154,8 +154,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0f4c2a, #16a34a);
-  border: 2px solid #a7f3d0;
+  background: linear-gradient(135deg, #1a2e5f, #3a5bc7);
+  border: 2px solid #c5d9fb;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -168,8 +168,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0f4c2a, #16a34a);
-  border: 2px solid #a7f3d0;
+  background: linear-gradient(135deg, #1a2e5f, #3a5bc7);
+  border: 2px solid #c5d9fb;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -226,6 +226,6 @@
   cursor: pointer;
   transition: background 0.15s;
 
-  &:hover { background: #f0fdf4; color: #1a7a4a; }
+  &:hover { background: #eef3ff; color: #2040a0; }
   &.text-danger:hover { background: #fee2e2; color: #dc3545; }
 }

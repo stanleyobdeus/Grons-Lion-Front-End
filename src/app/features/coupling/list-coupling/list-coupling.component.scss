@@ -14,7 +14,7 @@
 .cl-header-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #4a1d96 0%, #7c3aed 60%, #ec4899 100%);
+  background: linear-gradient(135deg, #1a2e5f 0%, #2040a0 60%, #3a5bc7 100%);
 }
 
 .cl-header-content {
@@ -115,8 +115,8 @@
   font-size: .875rem;
 
   thead tr {
-    background: linear-gradient(90deg, #faf5ff, #fdf2f8);
-    border-bottom: 2px solid #e9d5ff;
+    background: linear-gradient(90deg, #eef3ff, #d6e4ff);
+    border-bottom: 2px solid #bfdbfe;
   }
 
   th {
@@ -124,7 +124,7 @@
     text-align: left;
     font-size: .75rem;
     font-weight: 700;
-    color: #7c3aed;
+    color: #1e3a8a;
     text-transform: uppercase;
     letter-spacing: .06em;
     white-space: nowrap;
@@ -133,7 +133,7 @@
   tbody tr {
     border-bottom: 1px solid #f3f4f6;
     transition: background .15s;
-    &:hover { background: #faf5ff; }
+    &:hover { background: #eef3ff; }
     &:last-child { border-bottom: none; }
   }
 
@@ -167,7 +167,7 @@
 
 .cl-date-icon {
   font-size: .8rem;
-  color: #7c3aed;
+  color: #2040a0;
   &.baby  { color: #ec4899; }
   &.notif { color: #f59e0b; }
 }
@@ -237,7 +237,7 @@
   color: #374151;
 }
 
-.cl-farm-icon { color: #16a34a; font-size: .8rem; }
+.cl-farm-icon { color: #3a5bc7; font-size: .8rem; }
 
 // ── Statuts (icon badges) ─────────────────────────────────────
 .cl-statuts {
@@ -258,7 +258,7 @@
 
   &:hover { transform: scale(1.15); }
 
-  &.on  { background: #dcfce7; color: #15803d; }
+  &.on  { background: #d6e4ff; color: #1e3a8a; }
   &.off { background: #f3f4f6; color: #d1d5db; }
 }
 
@@ -279,8 +279,8 @@
   display: inline-block;
   padding: 3px 10px;
   border-radius: 20px;
-  background: #f3e8ff;
-  color: #7c3aed;
+  background: #d6e4ff;
+  color: #1e3a8a;
   font-size: .75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -312,8 +312,8 @@
   white-space: nowrap;
 
   &.pending { background: #fef9c3; color: #854d0e; }
-  &.active  { background: #dcfce7; color: #15803d; }
-  &.done    { background: #e0e7ff; color: #3730a3; }
+  &.active  { background: #d6e4ff; color: #1e3a8a; }
+  &.done    { background: #c5d9fb; color: #1a2e5f; }
 }
 
 // ── Muted ─────────────────────────────────────────────────────
@@ -333,12 +333,12 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #f3e8ff;
+  background: #eef3ff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 26px;
-  color: #7c3aed;
+  color: #2040a0;
   margin-bottom: 4px;
 }
 
@@ -352,7 +352,7 @@
   justify-content: space-between;
   padding: 14px 20px;
   border-top: 1px solid #f3f4f6;
-  background: #faf5ff;
+  background: #eef3ff;
   flex-wrap: wrap;
   gap: 10px;
 }
@@ -368,10 +368,10 @@
 .cl-page-btn {
   width: 34px;
   height: 34px;
-  border: 1.5px solid #e9d5ff;
+  border: 1.5px solid #bfdbfe;
   border-radius: 8px;
   background: #fff;
-  color: #7c3aed;
+  color: #2040a0;
   font-size: .8rem;
   cursor: pointer;
   display: flex;
@@ -379,10 +379,10 @@
   justify-content: center;
   transition: all .2s;
 
-  &:hover:not(:disabled) { background: #f3e8ff; border-color: #7c3aed; }
+  &:hover:not(:disabled) { background: #eef3ff; border-color: #2040a0; }
   &:disabled { opacity: .4; cursor: not-allowed; }
   &.active {
-    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    background: linear-gradient(135deg, #2040a0, #3a5bc7);
     border-color: transparent;
     color: #fff;
     font-weight: 700;
