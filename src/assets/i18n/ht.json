@@ -167,7 +167,9 @@
     "CREATED_AT": "Kreye le",
     "TOAST_TITLE": "Bèt ajoute avèk siksè!",
     "TOAST_MSG_1": "Bèt la anrejistre nan kaj",
-    "TOAST_MSG_2": "."
+    "TOAST_MSG_2": ".",
+    "CODE": "Kòd",
+    "CODE_PLACEHOLDER": "Eks: ANI-001"
   },
   "CAGE": {
     "TITLE": "Lis Kaj yo",
@@ -196,6 +198,40 @@
     "TITLE": "Jesyon itilizatè yo",
     "TOTAL": "itilizatè an total",
     "NONE_FOUND": "Pa gen itilizatè jwenn."
+  },
+  "COUPLING": {
+    "TITLE": "Lis Kwazman yo",
+    "TOTAL": "kwazman an total",
+    "NONE_FOUND": "Pa gen kwazman anrejistre.",
+    "NONE_FOUND_SUB": "Kwazman ki fèt yo pral parèt la.",
+    "DATE": "Dat kwazman",
+    "MALE": "Mal",
+    "FEMALE": "Femèl",
+    "FARM": "Fèm",
+    "DATE_ACCOUCHEMENT": "Akouchman prevwa",
+    "DATE_NOTIF": "Notifikasyon",
+    "STATUTS": "Estati",
+    "NOTE": "Nòt",
+    "PREGNANT": "Ansent",
+    "FREE": "Lib pou kwaze",
+    "DELIVERED": "Akouchman anrejistre"
+  },
+  "COUPLE": {
+    "CROSSING_TITLE": "Fè yon kwazman",
+    "CROSSING_SUBTITLE": "Chwazi yon mal ak yon femèl pou kwazman an",
+    "MALE": "Mal",
+    "FEMALE": "Femèl",
+    "SELECT_MALE": "— Chwazi yon mal —",
+    "SELECT_FEMALE": "— Chwazi yon femèl —",
+    "DO_CROSSING": "Kwaze",
+    "CROSSING_SUCCESS": "Kwazman fèt avèk siksè!",
+    "TYPE_MISMATCH": "Bèt sa yo pa ka kwaze paske yo se diferan tip.",
+    "TRY_AGAIN": "Eseye ankò",
+    "SEARCH_PLACEHOLDER": "Chèche pa kòd oswa tip...",
+    "NO_RESULT": "Pa gen bèt jwenn",
+    "NOTIF_LABEL": "Delè notifikasyon anvan akouchman",
+    "NOTIF_UNIT": "jou anvan dat akouchman",
+    "NOTIF_HINT": "Ou pral resevwa yon notifikasyon pa imèl ak SMS kantite jou sa yo anvan dat akouchman prevwa bèt la."
   },
   "FORM": {
     "REQUIRED": "Chan obligatwa",

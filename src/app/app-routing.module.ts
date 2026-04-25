@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './core/guards/authentification.guard';
 import { UserCreateComponent } from './features/account-manager/user-create/user-create.component';
 import { ListAnimalComponent } from './features/animal/list-animal/list-animal.component';
+import { ListCouplingComponent } from './features/coupling/list-coupling/list-coupling.component';
 import { ListCageComponent } from './features/cage/list-cage/list-cage.component';
 import { CreateAccountComponent } from './features/create-account/create-account.component';
 import { ListFamerComponent } from './features/famer/list-famer/list-famer.component';
@@ -52,6 +53,13 @@ export const APP_ROUTES: Routes = [
     canActivate: [AuthGuard],
     children: [
       { path: 'list', component: ListAnimalComponent },
+    ],
+  },
+  {
+    path: 'couple',
+    canActivate: [AuthGuard],
+    children: [
+      { path: 'list', component: ListCouplingComponent },
     ],
   },
 ];

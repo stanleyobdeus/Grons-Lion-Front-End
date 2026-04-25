@@ -167,7 +167,9 @@
     "CREATED_AT": "Créé le",
     "TOAST_TITLE": "Animal ajouté avec succès !",
     "TOAST_MSG_1": "L'animal a bien été enregistré dans la cage",
-    "TOAST_MSG_2": "."
+    "TOAST_MSG_2": ".",
+    "CODE": "Code",
+    "CODE_PLACEHOLDER": "Ex: ANI-001"
   },
   "CAGE": {
     "TITLE": "Liste des Cages",
@@ -196,6 +198,40 @@
     "TITLE": "Gestion des utilisateurs",
     "TOTAL": "utilisateur(s) au total",
     "NONE_FOUND": "Aucun utilisateur trouvé."
+  },
+  "COUPLING": {
+    "TITLE": "Liste des Croisements",
+    "TOTAL": "croisement(s) au total",
+    "NONE_FOUND": "Aucun croisement enregistré.",
+    "NONE_FOUND_SUB": "Les croisements effectués apparaîtront ici.",
+    "DATE": "Date croisement",
+    "MALE": "Mâle",
+    "FEMALE": "Femelle",
+    "FARM": "Ferme",
+    "DATE_ACCOUCHEMENT": "Accouchement prévu",
+    "DATE_NOTIF": "Notification",
+    "STATUTS": "Statuts",
+    "NOTE": "Note",
+    "PREGNANT": "Gestante",
+    "FREE": "Libre au croisement",
+    "DELIVERED": "Accouchement enregistré"
+  },
+  "COUPLE": {
+    "CROSSING_TITLE": "Faire un croisement",
+    "CROSSING_SUBTITLE": "Sélectionnez un mâle et une femelle pour le croisement",
+    "MALE": "Mâle",
+    "FEMALE": "Femelle",
+    "SELECT_MALE": "— Choisir un mâle —",
+    "SELECT_FEMALE": "— Choisir une femelle —",
+    "DO_CROSSING": "Croisement",
+    "CROSSING_SUCCESS": "Croisement effectué avec succès !",
+    "TYPE_MISMATCH": "Ces animaux ne peuvent pas se croiser car ils sont de types différents.",
+    "TRY_AGAIN": "Réessayer",
+    "SEARCH_PLACEHOLDER": "Rechercher par code ou type...",
+    "NO_RESULT": "Aucun animal trouvé",
+    "NOTIF_LABEL": "Délai de notification avant l'accouchement",
+    "NOTIF_UNIT": "jours avant la date d'accouchement",
+    "NOTIF_HINT": "Vous recevrez une notification par email et SMS ce nombre de jours avant la date d'accouchement prévue de l'animal."
   },
   "FORM": {
     "REQUIRED": "Champ requis",

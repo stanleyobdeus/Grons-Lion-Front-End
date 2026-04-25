@@ -1,4 +1,5 @@
 export interface AnimalCreateDto {
+  code: string;
   typeAnimal: string;
   color_eyes: string;
   color_body: string;
@@ -16,6 +17,7 @@ export interface AnimalCreateDto {
 
 export interface AnimalDto {
   id: string;
+  code: string;
   typeAnimal: string;
   color_eyes: string;
   color_body: string;
@@ -32,6 +34,14 @@ export interface AnimalDto {
   id_parent_father?: string;
   photoUrl?: string;
   createdAt?: string;
+}
+
+export interface AnimalBreedingDto {
+  id: string;
+  code: string;
+  typeAnimal: string;
+  sexe: string;
+  image?: string;
 }
 
 export interface AnimalPage {

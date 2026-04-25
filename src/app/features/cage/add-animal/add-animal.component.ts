@@ -36,6 +36,7 @@ export class AddAnimalComponent implements OnInit {
 
   ngOnInit(): void {
     this.form = this.fb.group({
+      code:              ['', [Validators.required, Validators.maxLength(50)]],
       typeAnimal:        ['', [Validators.required, Validators.maxLength(100)]],
       sexe:              ['', [Validators.required, Validators.maxLength(10)]],
       weight:            ['', [Validators.required, Validators.maxLength(50)]],
@@ -76,6 +77,7 @@ export class AddAnimalComponent implements OnInit {
 
     const v = this.form.value;
     const dto = {
+      code:             v.code,
       typeAnimal:       v.typeAnimal,
       sexe:             v.sexe,
       weight:           v.weight != null ? String(v.weight) : '',

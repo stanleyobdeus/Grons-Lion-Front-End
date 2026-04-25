@@ -51,6 +51,18 @@
   <!-- Grid de champs -->
   <div class="am-grid">
 
+    <!-- Code -->
+    <div class="am-field">
+      <label class="am-label">
+        <i class="fas fa-barcode me-1 text-success"></i>{{ 'ANIMAL.CODE' | translate }}
+        <span class="am-required">*</span>
+      </label>
+      <input type="text" class="am-input" formControlName="code"
+        [class.invalid]="isInvalid('code')"
+        placeholder="{{ 'ANIMAL.CODE_PLACEHOLDER' | translate }}" />
+      <span class="am-error" *ngIf="isInvalid('code')">{{ 'FORM.REQUIRED' | translate }}</span>
+    </div>
+
     <!-- Type d'animal -->
     <div class="am-field">
       <label class="am-label">

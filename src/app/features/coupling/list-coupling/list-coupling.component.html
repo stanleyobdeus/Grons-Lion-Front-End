@@ -1,0 +1,201 @@
+<div class="cl-page">
+
+  <!-- ── HEADER ──────────────────────────────────────────────── -->
+  <div class="cl-header">
+    <div class="cl-header-bg"></div>
+    <div class="cl-header-content">
+      <div class="cl-header-icon">
+        <i class="fas fa-venus-mars"></i>
+      </div>
+      <div class="cl-header-text">
+        <h4 class="cl-title">{{ 'COUPLING.TITLE' | translate }}</h4>
+        <p class="cl-subtitle" *ngIf="!isLoading">
+          {{ totalElements }} {{ 'COUPLING.TOTAL' | translate }}
+        </p>
+      </div>
+      <select class="cl-page-size-select"
+        [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
+        <option *ngFor="let s of pageSizeOptions" [value]="s">
+          {{ s }} {{ 'COMMON.PER_PAGE' | translate }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ── ERROR ────────────────────────────────────────────────── -->
+  <div *ngIf="errorMessage" class="cl-alert">
+    <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage | translate }}
+    <button class="cl-retry-btn" (click)="load()">
+      <i class="fas fa-redo me-1"></i>{{ 'COMMON.RETRY' | translate }}
+    </button>
+  </div>
+
+  <!-- ── TABLE CARD ────────────────────────────────────────────── -->
+  <div class="cl-card">
+    <div class="cl-table-wrap">
+      <table class="cl-table">
+        <thead>
+          <tr>
+            <th>{{ 'COUPLING.DATE' | translate }}</th>
+            <th>{{ 'COUPLING.MALE' | translate }}</th>
+            <th>{{ 'COUPLING.FEMALE' | translate }}</th>
+            <th>{{ 'COUPLING.FARM' | translate }}</th>
+            <th>{{ 'COUPLING.DATE_ACCOUCHEMENT' | translate }}</th>
+            <th>{{ 'COUPLING.DATE_NOTIF' | translate }}</th>
+            <th>{{ 'COUPLING.STATUTS' | translate }}</th>
+            <th>{{ 'COUPLING.NOTE' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- Spinner -->
+          <tr *ngIf="isLoading">
+            <td colspan="8" class="cl-loading-cell">
+              <div class="cl-spinner">
+                <div class="spinner-border text-success" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+                <span class="cl-loading-text">{{ 'COMMON.LOADING' | translate }}</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Data rows -->
+          <ng-container *ngIf="!isLoading">
+            <tr *ngFor="let c of couplings" class="cl-row">
+
+              <!-- Date croisement -->
+              <td>
+                <div class="cl-date-cell">
+                  <i class="fas fa-calendar-alt cl-date-icon"></i>
+                  <span>{{ formatDate(c.dateCoupling) }}</span>
+                </div>
+              </td>
+
+              <!-- Mâle -->
+              <td>
+                <div class="cl-animal-cell male">
+                  <div class="cl-sex-icon male"><i class="fas fa-mars"></i></div>
+                  <div class="cl-animal-info">
+                    <span class="cl-animal-code">{{ c.maleCode || '—' }}</span>
+                    <span class="cl-animal-type">{{ c.maleType || '—' }}</span>
+                    <span class="cl-cage-tag" *ngIf="c.maleCage">
+                      <i class="fas fa-border-all"></i> {{ c.maleCage }}
+                    </span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Femelle -->
+              <td>
+                <div class="cl-animal-cell female">
+                  <div class="cl-sex-icon female"><i class="fas fa-venus"></i></div>
+                  <div class="cl-animal-info">
+                    <span class="cl-animal-code">{{ c.femaleCode || '—' }}</span>
+                    <span class="cl-animal-type">{{ c.femaleType || '—' }}</span>
+                    <span class="cl-cage-tag" *ngIf="c.femaleCage">
+                      <i class="fas fa-border-all"></i> {{ c.femaleCage }}
+                    </span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Ferme -->
+              <td>
+                <div class="cl-farm-cell">
+                  <i class="fas fa-tractor cl-farm-icon"></i>
+                  <span>{{ c.famerName || '—' }}</span>
+                </div>
+              </td>
+
+              <!-- Date accouchement -->
+              <td>
+                <div class="cl-date-cell" *ngIf="c.dateAccouchementPrevu; else noDate1">
+                  <i class="fas fa-baby cl-date-icon baby"></i>
+                  <span>{{ formatDate(c.dateAccouchementPrevu) }}</span>
+                </div>
+                <ng-template #noDate1><span class="cl-muted">—</span></ng-template>
+              </td>
+
+              <!-- Date notification -->
+              <td>
+                <div class="cl-date-cell" *ngIf="c.dateNotificationAccouchement; else noDate2">
+                  <i class="fas fa-bell cl-date-icon notif"></i>
+                  <span>{{ formatDate(c.dateNotificationAccouchement) }}</span>
+                </div>
+                <ng-template #noDate2><span class="cl-muted">—</span></ng-template>
+              </td>
+
+              <!-- Statuts (3 badges) -->
+              <td>
+                <div class="cl-statuts">
+                  <span class="cl-stat-badge" [class.on]="c.pregnant" [class.off]="!c.pregnant"
+                    [title]="'COUPLING.PREGNANT' | translate">
+                    <i class="fas fa-heart"></i>
+                  </span>
+                  <span class="cl-stat-badge" [class.on]="c.freeToCoupling" [class.off]="!c.freeToCoupling"
+                    [title]="'COUPLING.FREE' | translate">
+                    <i class="fas fa-unlock"></i>
+                  </span>
+                  <span class="cl-stat-badge" [class.on]="c.accouchementEnregistre" [class.off]="!c.accouchementEnregistre"
+                    [title]="'COUPLING.DELIVERED' | translate">
+                    <i class="fas fa-baby-carriage"></i>
+                  </span>
+                </div>
+              </td>
+
+              <!-- Note -->
+              <td>
+                <span class="cl-note" *ngIf="c.note" [title]="c.note">{{ c.note }}</span>
+                <span class="cl-muted" *ngIf="!c.note">—</span>
+              </td>
+
+            </tr>
+
+            <!-- Empty state -->
+            <tr *ngIf="couplings.length === 0">
+              <td colspan="8" class="cl-empty-cell">
+                <div class="cl-empty">
+                  <div class="cl-empty-icon"><i class="fas fa-venus-mars"></i></div>
+                  <p class="cl-empty-title">{{ 'COUPLING.NONE_FOUND' | translate }}</p>
+                  <p class="cl-empty-sub">{{ 'COUPLING.NONE_FOUND_SUB' | translate }}</p>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── PAGINATION ─────────────────────────────────────────── -->
+    <div *ngIf="!isLoading && totalElements > 0" class="cl-pagination-bar">
+      <small class="cl-pagination-info">
+        {{ 'COMMON.PAGE' | translate }} <strong>{{ page + 1 }}</strong>
+        {{ 'COMMON.OF' | translate }} <strong>{{ totalPages }}</strong>
+        — {{ totalElements }} {{ 'COMMON.RESULTS' | translate }}
+      </small>
+      <nav class="cl-nav">
+        <button class="cl-page-btn" [disabled]="page === 0" (click)="goToPage(0)">
+          <i class="fas fa-angle-double-left"></i>
+        </button>
+        <button class="cl-page-btn" [disabled]="page === 0" (click)="goToPage(page - 1)">
+          <i class="fas fa-angle-left"></i>
+        </button>
+        <button *ngFor="let p of pages"
+          class="cl-page-btn cl-page-num"
+          [class.active]="p === page"
+          (click)="goToPage(p)">
+          {{ p + 1 }}
+        </button>
+        <button class="cl-page-btn" [disabled]="page >= totalPages - 1" (click)="goToPage(page + 1)">
+          <i class="fas fa-angle-right"></i>
+        </button>
+        <button class="cl-page-btn" [disabled]="page >= totalPages - 1" (click)="goToPage(totalPages - 1)">
+          <i class="fas fa-angle-double-right"></i>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+</div>

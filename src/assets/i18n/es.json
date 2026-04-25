@@ -167,7 +167,9 @@
     "CREATED_AT": "Creado el",
     "TOAST_TITLE": "¡Animal añadido con éxito!",
     "TOAST_MSG_1": "El animal fue guardado en la jaula",
-    "TOAST_MSG_2": "."
+    "TOAST_MSG_2": ".",
+    "CODE": "Código",
+    "CODE_PLACEHOLDER": "Ej: ANI-001"
   },
   "CAGE": {
     "TITLE": "Lista de Jaulas",
@@ -196,6 +198,40 @@
     "TITLE": "Gestión de usuarios",
     "TOTAL": "usuario(s) en total",
     "NONE_FOUND": "No se encontró ningún usuario."
+  },
+  "COUPLING": {
+    "TITLE": "Lista de Cruces",
+    "TOTAL": "cruce(s) en total",
+    "NONE_FOUND": "Ningún cruce registrado.",
+    "NONE_FOUND_SUB": "Los cruces completados aparecerán aquí.",
+    "DATE": "Fecha del cruce",
+    "MALE": "Macho",
+    "FEMALE": "Hembra",
+    "FARM": "Granja",
+    "DATE_ACCOUCHEMENT": "Parto previsto",
+    "DATE_NOTIF": "Notificación",
+    "STATUTS": "Estados",
+    "NOTE": "Nota",
+    "PREGNANT": "Gestante",
+    "FREE": "Libre para cruzar",
+    "DELIVERED": "Parto registrado"
+  },
+  "COUPLE": {
+    "CROSSING_TITLE": "Hacer un cruce",
+    "CROSSING_SUBTITLE": "Seleccione un macho y una hembra para el cruce",
+    "MALE": "Macho",
+    "FEMALE": "Hembra",
+    "SELECT_MALE": "— Elegir un macho —",
+    "SELECT_FEMALE": "— Elegir una hembra —",
+    "DO_CROSSING": "Cruzar",
+    "CROSSING_SUCCESS": "¡Cruce realizado con éxito!",
+    "TYPE_MISMATCH": "Estos animales no pueden cruzarse porque son de tipos diferentes.",
+    "TRY_AGAIN": "Intentar de nuevo",
+    "SEARCH_PLACEHOLDER": "Buscar por código o tipo...",
+    "NO_RESULT": "No se encontró ningún animal",
+    "NOTIF_LABEL": "Días de aviso antes del parto",
+    "NOTIF_UNIT": "días antes de la fecha de parto",
+    "NOTIF_HINT": "Recibirá una notificación por correo electrónico y SMS este número de días antes de la fecha de parto prevista del animal."
   },
   "FORM": {
     "REQUIRED": "Campo requerido",

@@ -37,6 +37,7 @@
         <thead>
           <tr>
             <th>{{ 'ANIMAL.PHOTO' | translate }}</th>
+            <th>{{ 'ANIMAL.CODE' | translate }}</th>
             <th>{{ 'ANIMAL.TYPE' | translate }}</th>
             <th>{{ 'WORKER.SEX' | translate }}</th>
             <th>{{ 'ANIMAL.WEIGHT' | translate }}</th>
@@ -52,7 +53,7 @@
 
           <!-- Spinner -->
           <tr *ngIf="isLoading">
-            <td colspan="10" class="al-loading-cell">
+            <td colspan="11" class="al-loading-cell">
               <div class="al-spinner">
                 <div class="spinner-border text-success" role="status">
                   <span class="visually-hidden">Loading...</span>
@@ -77,6 +78,9 @@
                   </div>
                 </ng-template>
               </td>
+
+              <!-- Code -->
+              <td><span class="al-info-text al-code">{{ animal.code || '—' }}</span></td>
 
               <!-- Type -->
               <td><span class="al-type-badge">{{ animal.typeAnimal }}</span></td>
@@ -138,7 +142,7 @@
 
             <!-- Empty state -->
             <tr *ngIf="animals.length === 0">
-              <td colspan="10" class="al-empty-cell">
+              <td colspan="11" class="al-empty-cell">
                 <div class="al-empty">
                   <div class="al-empty-icon"><i class="fas fa-paw"></i></div>
                   <p class="al-empty-title">{{ 'ANIMAL.NONE_FOUND' | translate }}</p>

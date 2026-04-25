@@ -158,12 +158,7 @@
         <span>{{ "NAV.ANIMAL" | translate }}</span>
       </a>
       <ul mdbCollapse class="sidenav-collapse">
-        <li class="sidenav-item">
-          <a class="sidenav-link sidebar-sub-link" routerLinkActive="active">
-            <i class="fas fa-plus-circle me-2"></i
-            >{{ "NAV.ANIMAL_REGISTER" | translate }}
-          </a>
-        </li>
+
         <li class="sidenav-item">
           <a
             class="sidenav-link sidebar-sub-link"
@@ -186,13 +181,14 @@
       </a>
       <ul mdbCollapse class="sidenav-collapse">
         <li class="sidenav-item">
-          <a class="sidenav-link sidebar-sub-link" routerLinkActive="active">
+          <a class="sidenav-link sidebar-sub-link" (click)="openCrossing()">
             <i class="fas fa-random me-2"></i
             >{{ "NAV.COUPLE_CROSSING" | translate }}
           </a>
         </li>
         <li class="sidenav-item">
-          <a class="sidenav-link sidebar-sub-link" routerLinkActive="active">
+          <a class="sidenav-link sidebar-sub-link"
+            routerLink="/couple/list" routerLinkActive="active">
             <i class="fas fa-list me-2"></i>{{ "NAV.COUPLE_LIST" | translate }}
           </a>
         </li>

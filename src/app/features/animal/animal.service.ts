@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AnimalDto, AnimalPage } from './animal.model';
+import { AnimalBreedingDto, AnimalDto, AnimalPage } from './animal.model';
 
 @Injectable({ providedIn: 'root' })
 export class AnimalService {
@@ -15,5 +15,16 @@ export class AnimalService {
   getAnimals(page = 0, size = 10): Observable<AnimalPage> {
     const params = new HttpParams().set('page', page).set('size', size);
     return this.http.get<AnimalPage>(`${this.base}/paginated`, { params });
+  }
+
+  getAvailableAnimals(): Observable<AnimalBreedingDto[]> {
+    return this.http.get<AnimalBreedingDto[]>(`${this.base}/available`);
+  }
+
+  coupling(maleId: string, femaleId: string, nbrJours: number): Observable<void> {
+    return this.http.post<void>(
+      `${this.base}/coupling/${maleId}/${femaleId}/${nbrJours}`,
+      null
+    );
   }
 }

@@ -167,7 +167,9 @@
     "CREATED_AT": "Created on",
     "TOAST_TITLE": "Animal added successfully!",
     "TOAST_MSG_1": "The animal has been saved in cage",
-    "TOAST_MSG_2": "."
+    "TOAST_MSG_2": ".",
+    "CODE": "Code",
+    "CODE_PLACEHOLDER": "Ex: ANI-001"
   },
   "CAGE": {
     "TITLE": "Cage List",
@@ -196,6 +198,40 @@
     "TITLE": "User management",
     "TOTAL": "user(s) total",
     "NONE_FOUND": "No user found."
+  },
+  "COUPLING": {
+    "TITLE": "Crossing List",
+    "TOTAL": "crossing(s) total",
+    "NONE_FOUND": "No crossings recorded.",
+    "NONE_FOUND_SUB": "Completed crossings will appear here.",
+    "DATE": "Crossing date",
+    "MALE": "Male",
+    "FEMALE": "Female",
+    "FARM": "Farm",
+    "DATE_ACCOUCHEMENT": "Expected delivery",
+    "DATE_NOTIF": "Notification",
+    "STATUTS": "Status",
+    "NOTE": "Note",
+    "PREGNANT": "Pregnant",
+    "FREE": "Free to cross",
+    "DELIVERED": "Delivery recorded"
+  },
+  "COUPLE": {
+    "CROSSING_TITLE": "Animal Crossing",
+    "CROSSING_SUBTITLE": "Select a male and a female for crossing",
+    "MALE": "Male",
+    "FEMALE": "Female",
+    "SELECT_MALE": "— Choose a male —",
+    "SELECT_FEMALE": "— Choose a female —",
+    "DO_CROSSING": "Cross",
+    "CROSSING_SUCCESS": "Crossing completed successfully!",
+    "TYPE_MISMATCH": "These animals cannot be crossed because they are of different types.",
+    "TRY_AGAIN": "Try again",
+    "SEARCH_PLACEHOLDER": "Search by code or type...",
+    "NO_RESULT": "No animal found",
+    "NOTIF_LABEL": "Notification delay before delivery",
+    "NOTIF_UNIT": "days before the delivery date",
+    "NOTIF_HINT": "You will receive an email and SMS notification this many days before the animal's expected delivery date."
   },
   "FORM": {
     "REQUIRED": "Required field",

@@ -1,0 +1,334 @@
+<!-- ── HEADER ──────────────────────────────────────────────────── -->
+<div class="cr-header">
+  <div class="cr-header-bg"></div>
+  <div class="cr-header-content">
+    <div class="cr-header-icon">
+      <i class="fas fa-venus-mars"></i>
+    </div>
+    <div class="cr-header-text">
+      <h5 class="cr-title">{{ "COUPLE.CROSSING_TITLE" | translate }}</h5>
+      <p class="cr-subtitle">{{ "COUPLE.CROSSING_SUBTITLE" | translate }}</p>
+    </div>
+    <button class="cr-close-btn" (click)="modalRef.close()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ── ERROR ──────────────────────────────────────────────────── -->
+<div *ngIf="errorMessage" class="cr-alert">
+  <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage | translate }}
+</div>
+
+<!-- ── LOADING ────────────────────────────────────────────────── -->
+<div *ngIf="isLoading" class="cr-loading">
+  <div class="spinner-border text-success" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<!-- ── BODY ───────────────────────────────────────────────────── -->
+<div class="cr-body" *ngIf="!isLoading && !errorMessage">
+  <!-- Hearts animation overlay (success) -->
+  <div class="cr-hearts-overlay" *ngIf="showHearts">
+    <div class="cr-hearts">
+      <span class="cr-heart" *ngFor="let h of [1, 2, 3, 4, 5, 6, 7, 8]">
+        <i class="fas fa-heart"></i>
+      </span>
+    </div>
+    <div class="cr-success-msg">
+      <i class="fas fa-check-circle me-2 text-success"></i>
+      {{ "COUPLE.CROSSING_SUCCESS" | translate }}
+    </div>
+  </div>
+
+  <!-- Type mismatch overlay -->
+  <div class="cr-mismatch-overlay" *ngIf="typeMismatch">
+    <div class="cr-mismatch-illustration">
+      <div class="cr-mismatch-animal">
+        <i class="fas fa-paw"></i>
+        <span class="cr-mismatch-label">{{ selectedMale?.typeAnimal }}</span>
+      </div>
+      <div class="cr-mismatch-ban">
+        <i class="fas fa-ban"></i>
+      </div>
+      <div class="cr-mismatch-animal">
+        <i class="fas fa-paw"></i>
+        <span class="cr-mismatch-label">{{ selectedFemale?.typeAnimal }}</span>
+      </div>
+    </div>
+    <p class="cr-mismatch-msg">{{ "COUPLE.TYPE_MISMATCH" | translate }}</p>
+    <button class="cr-btn-retry" (click)="resetCrossing()">
+      <i class="fas fa-redo me-2"></i>{{ "COUPLE.TRY_AGAIN" | translate }}
+    </button>
+  </div>
+
+  <form [formGroup]="form" novalidate>
+    <div class="cr-panels">
+      <!-- ── LEFT : Mâle ── -->
+      <div class="cr-panel cr-panel-male">
+        <div class="cr-panel-header">
+          <div class="cr-panel-icon male">
+            <i class="fas fa-mars"></i>
+          </div>
+          <span class="cr-panel-label">{{ "COUPLE.MALE" | translate }}</span>
+        </div>
+
+        <!-- Searchable dropdown mâle -->
+        <div
+          class="cr-search-wrap"
+          [class.open]="showMaleDropdown"
+          [class.invalid]="
+            form.get('maleId')!.invalid && form.get('maleId')!.touched
+          "
+        >
+          <div class="cr-search-row">
+            <i class="fas fa-search cr-search-icon"></i>
+            <input
+              type="text"
+              class="cr-search-input"
+              [value]="maleSearch"
+              (input)="
+                maleSearch = $any($event.target).value; showMaleDropdown = true
+              "
+              (focus)="onMaleFocus()"
+              (blur)="onMaleBlur()"
+              [placeholder]="'COUPLE.SEARCH_PLACEHOLDER' | translate"
+              autocomplete="off"
+            />
+            <button
+              *ngIf="selectedMale"
+              type="button"
+              class="cr-clear-btn"
+              (mousedown)="$event.stopPropagation(); clearMale()"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div
+            class="cr-dropdown"
+            *ngIf="showMaleDropdown"
+            (mousedown)="$event.stopPropagation()"
+          >
+            <div class="cr-dropdown-empty" *ngIf="filteredMales.length === 0">
+              <i class="fas fa-search me-2"></i
+              >{{ "COUPLE.NO_RESULT" | translate }}
+            </div>
+            <div
+              class="cr-dropdown-item"
+              *ngFor="let m of filteredMales"
+              (mousedown)="$event.stopPropagation(); selectMale(m)"
+              [class.selected]="m.id === form.value.maleId"
+            >
+              <span class="cr-item-code">{{ m.code }}</span>
+              <span class="cr-item-sep">—</span>
+              <span class="cr-item-type">{{ m.typeAnimal }}</span>
+              <span class="cr-item-sex male">
+                <i class="fas fa-mars"></i> {{ m.sexe }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <span
+          class="cr-field-error"
+          *ngIf="form.get('maleId')!.invalid && form.get('maleId')!.touched"
+        >
+          {{ "FORM.REQUIRED" | translate }}
+        </span>
+
+        <!-- Preview card -->
+        <div class="cr-animal-card male" *ngIf="selectedMale">
+          <div class="cr-animal-avatar">
+            <img
+              *ngIf="selectedMale.image"
+              [src]="selectedMale.image"
+              alt="male"
+            />
+            <i *ngIf="!selectedMale.image" class="fas fa-paw"></i>
+          </div>
+          <div class="cr-animal-info">
+            <span class="cr-animal-code">{{ selectedMale.code }}</span>
+            <span class="cr-animal-type">{{ selectedMale.typeAnimal }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CENTER : icône croisement ── -->
+      <div class="cr-center">
+        <div class="cr-cross-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+      </div>
+
+      <!-- ── RIGHT : Femelle ── -->
+      <div class="cr-panel cr-panel-female">
+        <div class="cr-panel-header">
+          <div class="cr-panel-icon female">
+            <i class="fas fa-venus"></i>
+          </div>
+          <span class="cr-panel-label">{{ "COUPLE.FEMALE" | translate }}</span>
+        </div>
+
+        <!-- Searchable dropdown femelle -->
+        <div
+          class="cr-search-wrap"
+          [class.open]="showFemaleDropdown"
+          [class.invalid]="
+            form.get('femaleId')!.invalid && form.get('femaleId')!.touched
+          "
+        >
+          <div class="cr-search-row">
+            <i class="fas fa-search cr-search-icon"></i>
+            <input
+              type="text"
+              class="cr-search-input"
+              [value]="femaleSearch"
+              (input)="
+                femaleSearch = $any($event.target).value;
+                showFemaleDropdown = true
+              "
+              (focus)="onFemaleFocus()"
+              (blur)="onFemaleBlur()"
+              [placeholder]="'COUPLE.SEARCH_PLACEHOLDER' | translate"
+              autocomplete="off"
+            />
+            <button
+              *ngIf="selectedFemale"
+              type="button"
+              class="cr-clear-btn"
+              (mousedown)="$event.stopPropagation(); clearFemale()"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div
+            class="cr-dropdown"
+            *ngIf="showFemaleDropdown"
+            (mousedown)="$event.stopPropagation()"
+          >
+            <div class="cr-dropdown-empty" *ngIf="filteredFemales.length === 0">
+              <i class="fas fa-search me-2"></i
+              >{{ "COUPLE.NO_RESULT" | translate }}
+            </div>
+            <div
+              class="cr-dropdown-item"
+              *ngFor="let f of filteredFemales"
+              (mousedown)="$event.stopPropagation(); selectFemale(f)"
+              [class.selected]="f.id === form.value.femaleId"
+            >
+              <span class="cr-item-code">{{ f.code }}</span>
+              <span class="cr-item-sep">—</span>
+              <span class="cr-item-type">{{ f.typeAnimal }}</span>
+              <span class="cr-item-sex female">
+                <i class="fas fa-venus"></i> {{ f.sexe }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <span
+          class="cr-field-error"
+          *ngIf="form.get('femaleId')!.invalid && form.get('femaleId')!.touched"
+        >
+          {{ "FORM.REQUIRED" | translate }}
+        </span>
+
+        <!-- Preview card -->
+        <div class="cr-animal-card female" *ngIf="selectedFemale">
+          <div class="cr-animal-avatar">
+            <img
+              *ngIf="selectedFemale.image"
+              [src]="selectedFemale.image"
+              alt="female"
+            />
+            <i *ngIf="!selectedFemale.image" class="fas fa-paw"></i>
+          </div>
+          <div class="cr-animal-info">
+            <span class="cr-animal-code">{{ selectedFemale.code }}</span>
+            <span class="cr-animal-type">{{ selectedFemale.typeAnimal }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Notification avant accouchement ── -->
+    <div class="cr-notif-section">
+      <div
+        class="cr-notif-card"
+        [class.invalid]="isInvalid('nbrJourAvantDateAccouchement')"
+      >
+        <!-- Label row -->
+        <div class="cr-notif-top">
+          <div class="cr-notif-icon-wrap">
+            <i class="fas fa-bell"></i>
+          </div>
+          <div class="cr-notif-label-block">
+            <span class="cr-notif-title">
+              {{ "COUPLE.NOTIF_LABEL" | translate }}
+              <span class="cr-required">*</span>
+            </span>
+            <div class="cr-notif-channels">
+              <span class="cr-channel email">
+                <i class="fas fa-envelope"></i> Email
+              </span>
+              <span class="cr-channel sms">
+                <i class="fas fa-mobile-alt"></i> SMS
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input + unité -->
+        <div class="cr-notif-input-row">
+          <input
+            type="number"
+            class="cr-notif-input"
+            formControlName="nbrJourAvantDateAccouchement"
+            min="1"
+            max="365"
+            placeholder="Ex: 30"
+          />
+          <span class="cr-notif-unit">{{
+            "COUPLE.NOTIF_UNIT" | translate
+          }}</span>
+        </div>
+
+        <!-- Hint -->
+        <p class="cr-notif-hint">
+          <i class="fas fa-info-circle"></i>
+          {{ "COUPLE.NOTIF_HINT" | translate }}
+        </p>
+
+        <!-- Erreur -->
+        <span
+          class="cr-notif-error"
+          *ngIf="isInvalid('nbrJourAvantDateAccouchement')"
+        >
+          <i class="fas fa-exclamation-circle me-1"></i
+          >{{ "FORM.REQUIRED" | translate }}
+        </span>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<div class="cr-footer">
+  <button type="button" class="cr-btn-cancel" (click)="modalRef.close()">
+    <i class="fas fa-times me-2"></i>{{ "COMMON.CANCEL" | translate }}
+  </button>
+  <button
+    type="button"
+    class="cr-btn-cross"
+    [disabled]="isSubmitting || showHearts"
+    (click)="doCrossing()"
+  >
+    <span
+      *ngIf="isSubmitting"
+      class="spinner-border spinner-border-sm me-2"
+    ></span>
+    <ng-container *ngIf="!isSubmitting">
+      <i class="fas fa-venus-mars me-2"></i>
+    </ng-container>
+    {{ "COUPLE.DO_CROSSING" | translate }}
+  </button>
+</div>
