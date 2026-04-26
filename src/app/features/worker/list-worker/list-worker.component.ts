@@ -78,6 +78,7 @@ export class ListWorkerComponent implements OnInit {
     });
     ref.component.title = this.translate.instant('WORKER.DETAIL_TITLE');
     ref.component.content = template;
+    ref.component.showBodyIcon = false;
     ref.component.cancel.subscribe(() => {});
     ref.component.save.subscribe(() => {});
   }
@@ -89,6 +90,7 @@ export class ListWorkerComponent implements OnInit {
     });
     ref.component.title = this.translate.instant('COMMON.CONFIRM_DELETE');
     ref.component.content = template;
+    ref.component.showBodyIcon = false;
     ref.component.save.subscribe(() => this.confirmDelete());
     ref.component.cancel.subscribe(() => {});
   }

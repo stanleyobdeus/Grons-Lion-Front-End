@@ -1,11 +1,11 @@
 .create-account-page {
   min-height: 100vh;
-  background: linear-gradient(160deg, #f0fdf4 0%, #ecfdf5 40%, #f8fafc 100%);
+  background: linear-gradient(160deg, var(--clr-blue-50) 0%, var(--clr-blue-50) 40%, var(--clr-bg-page) 100%);
 }
 
 // Hero banner
 .hero-banner {
-  background: linear-gradient(135deg, #1a7a4a 0%, #2e9e60 50%, #16a34a 100%);
+  background: linear-gradient(135deg, var(--clr-navy) 0%, var(--clr-blue-dark) 50%, var(--clr-blue) 100%);
   position: relative;
   overflow: hidden;
 
@@ -48,11 +48,11 @@
 
 // Form cards
 .form-card {
-  background: #fff;
+  background: var(--clr-bg-white);
   border-radius: 16px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   overflow: hidden;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--clr-border);
 }
 
 .form-card-header {
@@ -60,14 +60,14 @@
   align-items: center;
   gap: 14px;
   padding: 18px 24px;
-  background: #f8fafb;
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--clr-bg-page);
+  border-bottom: 1px solid var(--clr-border);
 }
 
 .section-icon {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #1a7a4a, #2e9e60);
+  background: linear-gradient(135deg, var(--clr-blue-dark), var(--clr-blue-btn));
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -94,8 +94,8 @@
   height: 110px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #d1fae5;
-  box-shadow: 0 4px 12px rgba(26, 122, 74, 0.15);
+  border: 3px solid var(--clr-blue-200);
+  box-shadow: 0 4px 12px var(--clr-blue-dark-a15);
 }
 
 .avatar-edit-btn {
@@ -104,7 +104,7 @@
   right: 2px;
   width: 30px;
   height: 30px;
-  background: linear-gradient(135deg, #1a7a4a, #2e9e60);
+  background: linear-gradient(135deg, var(--clr-blue-dark), var(--clr-blue));
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -112,7 +112,7 @@
   color: #fff;
   font-size: 0.75rem;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   &:hover { transform: scale(1.1); }
 }
 
@@ -123,9 +123,9 @@
   top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
-  color: #6b7280;
+  color: var(--clr-text-muted);
   z-index: 10;
-  &:hover { color: #1a7a4a; }
+  &:hover { color: var(--clr-blue-dark); }
 }
 
 mdb-form-control { position: relative; }
@@ -136,26 +136,22 @@ mdb-form-control { position: relative; }
   font-weight: 600;
   border-radius: 12px;
   min-width: 220px;
-  background: linear-gradient(135deg, #1a7a4a, #2e9e60);
+  background: linear-gradient(135deg, var(--clr-blue-dark), var(--clr-blue));
   border: none;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(26, 122, 74, 0.3);
 
-  &:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(26, 122, 74, 0.4);
-  }
+  &:hover:not(:disabled) { transform: translateY(-1px); }
   &:disabled { opacity: 0.7; cursor: not-allowed; }
 }
 
 // Success screen
 .success-screen {
   min-height: 100vh;
-  background: linear-gradient(160deg, #f0fdf4 0%, #ecfdf5 100%);
+  background: linear-gradient(160deg, var(--clr-blue-50) 0%, var(--clr-blue-50) 100%);
 }
 
 .success-card {
-  background: #fff;
+  background: var(--clr-bg-white);
   border-radius: 20px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   max-width: 480px;
@@ -165,7 +161,7 @@ mdb-form-control { position: relative; }
 .success-icon {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, #1a7a4a, #2e9e60);
+  background: linear-gradient(135deg, var(--clr-navy), var(--clr-blue));
   border-radius: 50%;
   display: flex;
   align-items: center;

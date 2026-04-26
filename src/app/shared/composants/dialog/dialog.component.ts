@@ -17,6 +17,7 @@ export class DialogComponent {
   @Input() title: string = '';
   @Input() content!: TemplateRef<any>;
   @Input() icon: string = 'fa-exclamation-triangle';
+  @Input() showBodyIcon: boolean = false;
   @Output() save = new EventEmitter<void>();
   @Output() cancel = new EventEmitter<void>();
 

@@ -1,28 +1,26 @@
 .at-toast {
   min-width: 320px;
   max-width: 400px;
-  background: #fff;
+  background: var(--clr-bg-white);
   border-radius: 16px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
   overflow: hidden;
-  border-left: 5px solid #16a34a;
+  border-left: 5px solid var(--clr-blue);
 }
 
-// ── Barre de progression ──────────────────────────────────────────
 .at-progress {
   height: 3px;
-  background: #dcfce7;
+  background: var(--clr-blue-100);
   width: 100%;
 }
 
 .at-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #16a34a, #22c55e);
+  background: linear-gradient(90deg, var(--clr-blue-dark), var(--clr-blue));
   transition: width 0.05s linear;
   border-radius: 0 2px 2px 0;
 }
 
-// ── Contenu ───────────────────────────────────────────────────────
 .at-body {
   display: flex;
   align-items: flex-start;
@@ -30,31 +28,25 @@
   padding: 16px 16px 18px;
 }
 
-// ── Icône ─────────────────────────────────────────────────────────
 .at-icon {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #0f4c2a, #16a34a);
+  background: linear-gradient(135deg, var(--clr-navy), var(--clr-blue));
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
   font-size: 1.1rem;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
 }
 
-// ── Texte ─────────────────────────────────────────────────────────
-.at-content {
-  flex: 1;
-  min-width: 0;
-}
+.at-content { flex: 1; min-width: 0; }
 
 .at-title {
   font-size: 0.875rem;
   font-weight: 700;
-  color: #166534;
+  color: var(--clr-blue-text);
   margin: 0 0 4px;
 }
 
@@ -65,19 +57,15 @@
   line-height: 1.5;
 }
 
-.at-cage-name {
-  color: #0f4c2a;
-  font-weight: 700;
-}
+.at-cage-name { color: var(--clr-navy); font-weight: 700; }
 
-// ── Bouton fermer ─────────────────────────────────────────────────
 .at-close {
   width: 28px;
   height: 28px;
   border: none;
-  background: #f3f4f6;
+  background: var(--clr-border-light);
   border-radius: 8px;
-  color: #6b7280;
+  color: var(--clr-text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -87,7 +75,7 @@
   transition: background 0.2s, color 0.2s;
 
   &:hover {
-    background: #e5e7eb;
-    color: #111827;
+    background: var(--clr-border);
+    color: var(--clr-text);
   }
 }

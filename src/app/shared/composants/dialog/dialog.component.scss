@@ -1,7 +1,4 @@
-// ── Reset MDB modal defaults ──────────────────────────────────────
-:host {
-  display: block;
-}
+:host { display: block; }
 
 // ── Header ───────────────────────────────────────────────────────
 .dlg-header {
@@ -13,7 +10,7 @@
 .dlg-header-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #1a2e5f 0%, #2040a0 55%, #3a5bc7 100%);
+  background: var(--clr-blue-header);
 }
 
 .dlg-header-content {
@@ -72,7 +69,7 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
-  background: #fff;
+  background: var(--clr-bg-white);
 }
 
 .dlg-body-icon-wrap {
@@ -84,26 +81,22 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #fef9c3, #fef08a);
-  border: 3px solid #fde047;
+  background: linear-gradient(135deg, var(--clr-warning-light), #fef08a);
+  border: 3px solid var(--clr-warning-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ca8a04;
+  color: var(--clr-warning);
   font-size: 1.8rem;
-  box-shadow: 0 6px 24px rgba(202, 138, 4, 0.2);
 }
 
 .dlg-body-content {
   text-align: center;
   font-size: 0.95rem;
-  color: #374151;
+  color: var(--clr-text-secondary);
   line-height: 1.6;
 
-  p {
-    margin: 0;
-    font-weight: 500;
-  }
+  p { margin: 0; font-weight: 500; }
 }
 
 // ── Footer ───────────────────────────────────────────────────────
@@ -112,12 +105,12 @@
   justify-content: center;
   gap: 12px;
   padding: 16px 24px 24px;
-  background: #fff;
-  border-top: 1px solid #f3f4f6;
+  background: var(--clr-bg-white);
+  border-top: 1px solid var(--clr-border-light);
 }
 
 .dlg-btn-confirm {
-  background: linear-gradient(135deg, #2040a0, #3a5bc7);
+  background: linear-gradient(135deg, var(--clr-blue-dark), var(--clr-blue));
   color: #fff;
   border: none;
   padding: 0.55rem 2rem;
@@ -126,27 +119,19 @@
   font-size: 0.875rem;
   display: inline-flex;
   align-items: center;
-  box-shadow: 0 4px 14px rgba(32, 64, 160, 0.3);
   transition: all 0.2s;
   cursor: pointer;
 
   &:hover {
-    background: linear-gradient(135deg, #162680, #2e4faf);
-    box-shadow: 0 6px 20px rgba(32, 64, 160, 0.4);
-    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--clr-navy-hover), var(--clr-blue-hover));
     color: #fff;
-  }
-
-  &:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 8px rgba(32, 64, 160, 0.25);
   }
 }
 
 .dlg-btn-cancel {
-  background: #f9fafb;
-  color: #374151;
-  border: 1.5px solid #e5e7eb;
+  background: var(--clr-bg-input);
+  color: var(--clr-text-secondary);
+  border: 1.5px solid var(--clr-border);
   padding: 0.55rem 1.8rem;
   border-radius: 10px;
   font-weight: 600;
@@ -157,18 +142,13 @@
   cursor: pointer;
 
   &:hover {
-    background: #f3f4f6;
-    border-color: #d1d5db;
-    transform: translateY(-1px);
-    color: #374151;
-  }
-
-  &:active {
-    transform: translateY(0);
+    background: var(--clr-border-light);
+    border-color: var(--clr-text-light);
+    color: var(--clr-text-secondary);
   }
 }
 
-// ── Override MDB modal padding ────────────────────────────────────
+// ── Override MDB modal ────────────────────────────────────────────
 ::ng-deep .modal-content {
   border: none;
   border-radius: 20px;

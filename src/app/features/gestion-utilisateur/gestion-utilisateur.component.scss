@@ -1,30 +1,60 @@
 .list-page {
   padding: 24px;
+  min-height: 100%;
+  background: var(--clr-bg-page);
 }
 
-.page-icon {
-  width: 42px;
-  height: 42px;
-  background: linear-gradient(135deg, #1a7a4a, #2e9e60);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 1.1rem;
+// ── Header Card (Bootstrap card → bleu via CSS) ───────────────────
+.card.mb-4 {
+  background: var(--clr-blue-header) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+
+  h5 { color: #fff !important; }
+  small { color: rgba(255, 255, 255, 0.8) !important; }
+
+  .page-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.18) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff !important;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    box-shadow: none !important;
+  }
+
+  .form-select {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #fff !important;
+    option { background: var(--clr-navy); color: #fff; }
+  }
 }
 
 // Table header
-.table-header th {
-  background: #f8fafb;
-  color: #374151;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  border-bottom: 2px solid #e5e7eb;
-  padding: 12px 16px;
-  white-space: nowrap;
+.table-header {
+  tr {
+    background: linear-gradient(90deg, var(--clr-blue-50), var(--clr-blue-100));
+    border-bottom: 2px solid var(--clr-blue-200);
+  }
+
+  th {
+    background: transparent !important;
+    color: var(--clr-blue-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: none !important;
+    padding: 14px 16px;
+    white-space: nowrap;
+  }
 }
 
 tbody tr {
@@ -35,8 +65,8 @@ tbody tr {
 
 tbody tr.row-clickable {
   cursor: pointer;
-  &:hover td { background: #e8f5ee; }
-  &:active td { background: #d1fae5; }
+  &:hover td { background: var(--clr-hover-row); }
+  &:active td { background: var(--clr-blue-100); }
 }
 
 // Avatar thumbnail
@@ -45,8 +75,8 @@ tbody tr.row-clickable {
   height: 44px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #d1fae5;
-  box-shadow: 0 2px 8px rgba(26, 122, 74, 0.12);
+  border: 2px solid var(--clr-blue-200);
+  box-shadow: 0 2px 8px var(--clr-blue-dark-a12);
   display: block;
 }
 
@@ -54,7 +84,7 @@ tbody tr.row-clickable {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0f4c2a, #16a34a);
+  background: linear-gradient(135deg, var(--clr-navy), var(--clr-blue));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,7 +97,7 @@ tbody tr.row-clickable {
 // Badges
 .badge-username {
   background: #ede9fe;
-  color: #5b21b6;
+  color: var(--clr-blue-header);
   padding: 3px 10px;
   border-radius: 20px;
   font-size: 0.75rem;
@@ -75,7 +105,7 @@ tbody tr.row-clickable {
 }
 
 .badge-sexe {
-  background: #dbeafe;
+  background: var(--clr-blue-100);
   color: #1e40af;
   padding: 3px 10px;
   border-radius: 20px;
@@ -84,8 +114,8 @@ tbody tr.row-clickable {
 }
 
 .badge-farm {
-  background: #f0fdf4;
-  color: #166534;
+  background: var(--clr-blue-50);
+  color: var(--clr-blue-text);
   padding: 3px 10px;
   border-radius: 20px;
   font-size: 0.75rem;
@@ -99,12 +129,12 @@ tbody tr.row-clickable {
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #fee2e2;
-  color: #ef4444;
+  background: var(--clr-danger-light);
+  color: var(--clr-danger);
 
   &.active {
-    background: #dcfce7;
-    color: #16a34a;
+    background: var(--clr-blue-100);
+    color: var(--clr-blue-text);
   }
 }
 
@@ -125,13 +155,13 @@ tbody tr.row-clickable {
   border-radius: 6px !important;
   margin: 0 2px;
   font-size: 0.82rem;
-  color: #374151;
-  border-color: #e5e7eb;
+  color: var(--clr-text-secondary);
+  border-color: var(--clr-border);
 }
 
 .pagination .page-item.active .page-link {
-  background: #1a7a4a;
-  border-color: #1a7a4a;
+  background: var(--clr-blue-dark);
+  border-color: var(--clr-blue-dark);
   color: #fff;
 }
 
@@ -148,7 +178,7 @@ tbody tr.row-clickable {
   align-items: center;
   gap: 16px;
   padding: 4px 0 12px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--clr-border);
 }
 
 .detail-avatar {
@@ -156,8 +186,8 @@ tbody tr.row-clickable {
   height: 72px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #d1fae5;
-  box-shadow: 0 4px 12px rgba(26, 122, 74, 0.15);
+  border: 3px solid var(--clr-blue-200);
+  box-shadow: 0 4px 12px var(--clr-blue-dark-a15);
   flex-shrink: 0;
 }
 
@@ -165,7 +195,7 @@ tbody tr.row-clickable {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0f4c2a, #16a34a);
+  background: linear-gradient(135deg, var(--clr-navy), var(--clr-blue));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -182,8 +212,8 @@ tbody tr.row-clickable {
 }
 
 .detail-block {
-  background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
-  border: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, var(--clr-blue-50) 0%, var(--clr-bg-page) 100%);
+  border: 1px solid var(--clr-border);
   border-radius: 10px;
   padding: 12px 16px;
 }
@@ -193,21 +223,21 @@ tbody tr.row-clickable {
 .detail-block-title {
   font-weight: 700;
   font-size: 0.78rem;
-  color: #374151;
+  color: var(--clr-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 8px;
   padding-bottom: 6px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--clr-border);
 }
 
 .detail-row {
   display: flex;
   justify-content: space-between;
   padding: 4px 0;
-  border-bottom: 1px dashed #f0f0f0;
+  border-bottom: 1px dashed var(--clr-border-dashed);
   &:last-child { border-bottom: none; }
 }
 
-.detail-label { color: #6b7280; font-size: 0.83rem; }
-.detail-value { font-weight: 600; color: #111827; font-size: 0.83rem; text-align: right; max-width: 60%; word-break: break-word; }
+.detail-label { color: var(--clr-text-muted); font-size: 0.83rem; }
+.detail-value { font-weight: 600; color: var(--clr-text); font-size: 0.83rem; text-align: right; max-width: 60%; word-break: break-word; }

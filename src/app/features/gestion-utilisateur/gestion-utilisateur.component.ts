@@ -79,6 +79,7 @@ export class GestionUtilisateurComponent implements OnInit {
     });
     ref.component.title = this.translate.instant('WORKER.DETAIL_TITLE');
     ref.component.content = template;
+    ref.component.showBodyIcon = false;
     ref.component.cancel.subscribe(() => {});
     ref.component.save.subscribe(() => {});
   }

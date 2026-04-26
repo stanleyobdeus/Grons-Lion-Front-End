@@ -1,0 +1,322 @@
+<div class="db-page">
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  HEADER                                                    -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="db-header">
+    <div class="db-header-bg"></div>
+    <div class="db-header-content">
+      <div class="db-header-icon">
+        <i class="fas fa-chart-line"></i>
+      </div>
+      <div class="db-header-text">
+        <h1 class="db-title">Tableau de bord</h1>
+        <p class="db-subtitle">Vue d'ensemble de la plateforme GrosLion</p>
+      </div>
+      <div class="db-header-date">
+        <i class="fas fa-calendar-alt me-2"></i>{{ todayFormatted }}
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  LOADING                                                   -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div *ngIf="loading" class="db-loading-wrap">
+    <div class="db-spinner-ring"></div>
+    <p class="db-loading-text">Chargement des statistiques…</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  ERROR                                                     -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div *ngIf="error && !loading" class="db-error-wrap">
+    <div class="db-error-icon"><i class="fas fa-satellite-dish"></i></div>
+    <p class="db-error-title">Impossible de charger les statistiques</p>
+    <p class="db-error-sub">Vérifiez que le serveur est en ligne et réessayez.</p>
+    <button class="db-retry-btn" (click)="loadStats()">
+      <i class="fas fa-redo me-2"></i>Réessayer
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!--  MAIN CONTENT                                              -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="db-body" *ngIf="stats && !loading && !error">
+
+    <!-- ──────────────────────────────────────────────────────── -->
+    <!--  KPI CARDS                                               -->
+    <!-- ──────────────────────────────────────────────────────── -->
+    <div class="db-kpi-grid">
+
+      <!-- Fermes -->
+      <div class="db-kpi-card">
+        <div class="db-kpi-icon-wrap db-kpi-blue-deep">
+          <i class="fas fa-store-alt"></i>
+        </div>
+        <div class="db-kpi-content">
+          <span class="db-kpi-value">{{ stats.fermes.totalFermes }}</span>
+          <span class="db-kpi-label">Fermes enregistrées</span>
+          <span class="db-kpi-hint">
+            <i class="fas fa-clock me-1"></i>{{ stats.fermes.demandesEnAttente }} demandes en attente
+          </span>
+        </div>
+        <div class="db-kpi-badge-wrap">
+          <span class="db-kpi-icon-bg"><i class="fas fa-store-alt"></i></span>
+        </div>
+      </div>
+
+      <!-- Travailleurs -->
+      <div class="db-kpi-card">
+        <div class="db-kpi-icon-wrap db-kpi-blue-mid">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="db-kpi-content">
+          <span class="db-kpi-value">{{ stats.fermes.totalWorkers }}</span>
+          <span class="db-kpi-label">Travailleurs actifs</span>
+          <span class="db-kpi-hint">
+            <i class="fas fa-building me-1"></i>Répartis sur {{ stats.fermes.totalFermes }} fermes
+          </span>
+        </div>
+        <div class="db-kpi-badge-wrap">
+          <span class="db-kpi-icon-bg"><i class="fas fa-users"></i></span>
+        </div>
+      </div>
+
+      <!-- Animaux -->
+      <div class="db-kpi-card">
+        <div class="db-kpi-icon-wrap db-kpi-blue-light">
+          <i class="fas fa-paw"></i>
+        </div>
+        <div class="db-kpi-content">
+          <span class="db-kpi-value">{{ stats.animaux.total }}</span>
+          <span class="db-kpi-label">Animaux au total</span>
+          <span class="db-kpi-hint">
+            <i class="fas fa-heart me-1"></i>{{ stats.animaux.enGestation }} en gestation
+          </span>
+        </div>
+        <div class="db-kpi-badge-wrap">
+          <span class="db-kpi-icon-bg"><i class="fas fa-paw"></i></span>
+        </div>
+      </div>
+
+      <!-- Occupation -->
+      <div class="db-kpi-card" [class.db-kpi-warn]="stats.cages.tauxOccupation >= 70"
+                               [class.db-kpi-danger]="stats.cages.tauxOccupation >= 90">
+        <div class="db-kpi-icon-wrap" [style.background]="cageGradient">
+          <i class="fas fa-box-open"></i>
+        </div>
+        <div class="db-kpi-content">
+          <span class="db-kpi-value">{{ stats.cages.tauxOccupation | number:'1.0-1' }}%</span>
+          <span class="db-kpi-label">Occupation des cages</span>
+          <span class="db-kpi-hint">
+            <i class="fas fa-boxes me-1"></i>{{ stats.cages.animauxEnCage }} / {{ stats.cages.capaciteTotale }} places
+          </span>
+        </div>
+        <div class="db-kpi-badge-wrap">
+          <span class="db-kpi-icon-bg"><i class="fas fa-box-open"></i></span>
+        </div>
+      </div>
+
+    </div><!-- /db-kpi-grid -->
+
+    <!-- ──────────────────────────────────────────────────────── -->
+    <!--  BAR CHART — Animaux par type                           -->
+    <!-- ──────────────────────────────────────────────────────── -->
+    <div class="db-card db-card-full">
+      <div class="db-card-header">
+        <div class="db-card-title-wrap">
+          <div class="db-card-accent"></div>
+          <div>
+            <div class="db-card-title">
+              <i class="fas fa-layer-group me-2"></i>Répartition des animaux par type
+            </div>
+            <div class="db-card-subtitle">Distribution de votre cheptel selon l'espèce animale</div>
+          </div>
+        </div>
+        <div class="db-card-total-badge">{{ stats.animaux.total }} animaux</div>
+      </div>
+
+      <div *ngIf="hasTypeData(); else noTypeData" class="db-chart-container" style="height: 220px; padding: 16px 20px 12px;">
+        <canvas #typeChart></canvas>
+      </div>
+      <ng-template #noTypeData>
+        <div class="db-empty-state">
+          <i class="fas fa-chart-bar"></i>
+          <span>Aucune donnée de type disponible pour l'instant.</span>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- ──────────────────────────────────────────────────────── -->
+    <!--  ROW 3 : Sexe · Demandes · Occupation                  -->
+    <!-- ──────────────────────────────────────────────────────── -->
+    <div class="db-three-col">
+
+      <!-- ── Donut Sexe ── -->
+      <div class="db-card">
+        <div class="db-card-header">
+          <div class="db-card-title-wrap">
+            <div class="db-card-accent"></div>
+            <div>
+              <div class="db-card-title">
+                <i class="fas fa-venus-mars me-2"></i>Répartition par sexe
+              </div>
+              <div class="db-card-subtitle">Mâles et femelles dans le troupeau</div>
+            </div>
+          </div>
+        </div>
+        <div class="db-chart-container" style="height: 200px; padding: 8px 16px 0;">
+          <canvas #sexChart></canvas>
+        </div>
+        <div class="db-sex-stats">
+          <div class="db-sex-pill male">
+            <span class="db-sex-dot male-dot"></span>
+            {{ stats.animaux.males }} mâles
+          </div>
+          <div class="db-sex-pill female">
+            <span class="db-sex-dot female-dot"></span>
+            {{ stats.animaux.femelles }} femelles
+          </div>
+          <div class="db-sex-pill pregnant" *ngIf="stats.animaux.enGestation > 0">
+            <i class="fas fa-heart me-1" style="font-size:0.65rem"></i>
+            {{ stats.animaux.enGestation }} gestantes
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Donut Demandes ── -->
+      <div class="db-card">
+        <div class="db-card-header">
+          <div class="db-card-title-wrap">
+            <div class="db-card-accent"></div>
+            <div>
+              <div class="db-card-title">
+                <i class="fas fa-file-signature me-2"></i>Demandes d'inscription
+              </div>
+              <div class="db-card-subtitle">{{ totalDemandes }} demandes au total</div>
+            </div>
+          </div>
+        </div>
+        <div class="db-chart-container" style="height: 200px; padding: 8px 16px 0;">
+          <canvas #requestsChart></canvas>
+        </div>
+        <div class="db-demand-pills">
+          <div class="db-demand-pill pending">
+            <i class="fas fa-hourglass-half me-1"></i>
+            {{ stats.fermes.demandesEnAttente }} en attente
+          </div>
+          <div class="db-demand-pill validated">
+            <i class="fas fa-check-circle me-1"></i>
+            {{ stats.fermes.demandesValidees }} validées
+          </div>
+          <div class="db-demand-pill rejected">
+            <i class="fas fa-times-circle me-1"></i>
+            {{ stats.fermes.demandesRejetees }} rejetées
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Gauge Cages ── -->
+      <div class="db-card">
+        <div class="db-card-header">
+          <div class="db-card-title-wrap">
+            <div class="db-card-accent"></div>
+            <div>
+              <div class="db-card-title">
+                <i class="fas fa-border-all me-2"></i>Occupation des cages
+              </div>
+              <div class="db-card-subtitle">{{ stats.cages.totalCages }} cages disponibles</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gauge canvas -->
+        <div class="db-gauge-wrap">
+          <canvas #cageChart></canvas>
+          <div class="db-gauge-overlay">
+            <span class="db-gauge-pct" [style.color]="cageOccupancyColor">
+              {{ stats.cages.tauxOccupation | number:'1.0-1' }}%
+            </span>
+            <span class="db-gauge-label" [style.color]="cageOccupancyColor">{{ occupancyLabel }}</span>
+          </div>
+        </div>
+
+        <!-- Cage details -->
+        <div class="db-cage-details">
+          <div class="db-cage-row">
+            <div class="db-cage-row-icon" style="background:var(--clr-blue-100);color:var(--clr-blue-dark)">
+              <i class="fas fa-paw"></i>
+            </div>
+            <span class="db-cage-row-label">Animaux en cage</span>
+            <span class="db-cage-row-val">{{ stats.cages.animauxEnCage }}</span>
+          </div>
+          <div class="db-cage-row">
+            <div class="db-cage-row-icon" style="background:var(--clr-blue-50);color:var(--clr-blue)">
+              <i class="fas fa-box-open"></i>
+            </div>
+            <span class="db-cage-row-label">Capacité totale</span>
+            <span class="db-cage-row-val">{{ stats.cages.capaciteTotale }}</span>
+          </div>
+          <div class="db-cage-row">
+            <div class="db-cage-row-icon" style="background:var(--clr-border-light);color:var(--clr-text-muted)">
+              <i class="fas fa-th-large"></i>
+            </div>
+            <span class="db-cage-row-label">Nombre de cages</span>
+            <span class="db-cage-row-val">{{ stats.cages.totalCages }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /db-three-col -->
+
+    <!-- ──────────────────────────────────────────────────────── -->
+    <!--  NAISSANCES                                             -->
+    <!-- ──────────────────────────────────────────────────────── -->
+    <div class="db-section-label">
+      <i class="fas fa-baby me-2"></i>Naissances &amp; Accouchements
+      <span class="db-section-desc">Suivi des mises bas sur votre plateforme</span>
+    </div>
+
+    <div class="db-births-grid">
+
+      <div class="db-birth-card">
+        <div class="db-birth-icon-wrap" style="background:linear-gradient(135deg,var(--clr-blue-dark),var(--clr-blue))">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <div class="db-birth-value">{{ stats.naissances.totalAccouchements }}</div>
+        <div class="db-birth-label">Accouchements total</div>
+        <div class="db-birth-hint">Depuis le début</div>
+      </div>
+
+      <div class="db-birth-card">
+        <div class="db-birth-icon-wrap" style="background:linear-gradient(135deg,var(--clr-navy),var(--clr-blue-dark))">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="db-birth-value">{{ stats.naissances.accouchementsCeMois }}</div>
+        <div class="db-birth-label">Ce mois-ci</div>
+        <div class="db-birth-hint">Accouchements du mois</div>
+      </div>
+
+      <div class="db-birth-card db-birth-success">
+        <div class="db-birth-icon-wrap" style="background:linear-gradient(135deg,#16a34a,#22c55e)">
+          <i class="fas fa-baby"></i>
+        </div>
+        <div class="db-birth-value db-birth-val-green">{{ stats.naissances.bebesSauvesCeMois }}</div>
+        <div class="db-birth-label">Bébés sauvés</div>
+        <div class="db-birth-hint">Ce mois-ci</div>
+      </div>
+
+      <div class="db-birth-card db-birth-danger">
+        <div class="db-birth-icon-wrap" style="background:linear-gradient(135deg,var(--clr-danger-dark),var(--clr-danger))">
+          <i class="fas fa-times-circle"></i>
+        </div>
+        <div class="db-birth-value db-birth-val-red">{{ stats.naissances.bebesMortsCeMois }}</div>
+        <div class="db-birth-label">Bébés perdus</div>
+        <div class="db-birth-hint">Ce mois-ci</div>
+      </div>
+
+    </div><!-- /db-births-grid -->
+
+  </div><!-- /db-body -->
+</div><!-- /db-page -->

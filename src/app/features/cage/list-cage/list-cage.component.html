@@ -1,26 +1,25 @@
 <div class="list-page">
 
-  <!-- ── Page header ──────────────────────────────────────────── -->
-  <div class="cage-page-header">
-    <div class="d-flex align-items-center gap-3">
-      <div class="page-icon">
+  <!-- Blue Header -->
+  <div class="cg-header">
+    <div class="cg-header-bg"></div>
+    <div class="cg-header-content">
+      <div class="cg-header-icon">
         <i class="fas fa-border-all"></i>
       </div>
-      <div>
-        <h4 class="mb-0 fw-bold text-dark">{{ 'CAGE.TITLE' | translate }}</h4>
-        <small class="text-muted">
-          {{ totalElements }} {{ 'CAGE.TOTAL' | translate }}
-        </small>
+      <div class="cg-header-text">
+        <h4 class="cg-title">{{ 'CAGE.TITLE' | translate }}</h4>
+        <p class="cg-subtitle">{{ totalElements }} {{ 'CAGE.TOTAL' | translate }}</p>
       </div>
-    </div>
-    <div class="d-flex align-items-center gap-3 flex-wrap">
-      <select class="form-select form-select-sm" style="width:auto"
-        [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
-        <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
-      </select>
-      <button class="btn btn-add-cage" (click)="openAddModal()">
-        <i class="fas fa-plus me-2"></i>{{ 'CAGE.ADD' | translate }}
-      </button>
+      <div class="cg-controls">
+        <select class="cg-page-size-select"
+          [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
+          <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
+        </select>
+        <button class="btn btn-add-cage" (click)="openAddModal()">
+          <i class="fas fa-plus me-2"></i>{{ 'CAGE.ADD' | translate }}
+        </button>
+      </div>
     </div>
   </div>
 
@@ -50,7 +49,7 @@
             <!-- Spinner -->
             <tr *ngIf="isLoading">
               <td [attr.colspan]="headers.length" class="text-center py-5">
-                <div class="spinner-border text-success" role="status"></div>
+                <div class="spinner-border spinner-blue" role="status"></div>
                 <p class="mt-2 mb-0 text-muted small">{{ 'COMMON.LOADING' | translate }}</p>
               </td>
             </tr>

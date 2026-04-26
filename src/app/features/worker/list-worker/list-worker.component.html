@@ -112,29 +112,25 @@
 <!-- ─── Page ───────────────────────────────────────────────────── -->
 <div class="list-page">
 
-  <!-- Header Card -->
-  <div class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-3 py-3 px-4">
-      <div class="d-flex align-items-center gap-2">
-        <div class="page-icon">
-          <i class="fas fa-hard-hat"></i>
-        </div>
-        <div>
-          <h5 class="mb-0 fw-bold">{{ 'WORKER.TITLE' | translate }}</h5>
-          <small class="text-muted">{{ totalElements }} {{ 'WORKER.TOTAL' | translate }}</small>
-        </div>
+  <!-- Blue Header -->
+  <div class="lw-header">
+    <div class="lw-header-bg"></div>
+    <div class="lw-header-content">
+      <div class="lw-header-icon">
+        <i class="fas fa-hard-hat"></i>
       </div>
-
-      <div class="d-flex align-items-center gap-3 flex-wrap">
-        <mdb-form-control style="min-width:220px">
-          <input mdbInput type="text" class="form-control form-control-sm"
-            id="search" [(ngModel)]="searchTerm" />
-          <label mdbLabel class="form-label" for="search">
-            <i class="fas fa-search me-1"></i>{{ 'COMMON.SEARCH' | translate }}
-          </label>
-        </mdb-form-control>
-
-        <select class="form-select form-select-sm" style="width:auto"
+      <div class="lw-header-text">
+        <h4 class="lw-title">{{ 'WORKER.TITLE' | translate }}</h4>
+        <p class="lw-subtitle">{{ totalElements }} {{ 'WORKER.TOTAL' | translate }}</p>
+      </div>
+      <div class="lw-controls">
+        <div class="lw-search-wrap">
+          <i class="fas fa-search lw-search-icon"></i>
+          <input type="text" class="lw-search-input"
+            [(ngModel)]="searchTerm"
+            [placeholder]="'COMMON.SEARCH' | translate" />
+        </div>
+        <select class="lw-page-size-select"
           [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
           <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
         </select>
@@ -167,7 +163,7 @@
             <!-- Spinner pendant le chargement -->
             <tr *ngIf="isLoading">
               <td [attr.colspan]="headers.length" class="text-center py-5">
-                <div class="spinner-border text-success" role="status"></div>
+                <div class="spinner-border spinner-blue" role="status"></div>
                 <p class="mt-2 mb-0 text-muted small">{{ 'COMMON.LOADING' | translate }}</p>
               </td>
             </tr>

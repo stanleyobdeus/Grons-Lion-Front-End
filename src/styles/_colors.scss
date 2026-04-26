@@ -1,0 +1,110 @@
+// ══════════════════════════════════════════════════════════════════
+//  PALETTE CENTRALISÉE — GrosLion
+//  Modifier ce fichier change la couleur de toute l'application.
+//
+//  COMMENT UTILISER :
+//    Dans n'importe quel fichier SCSS ou HTML utilisez :
+//      background: var(--clr-blue-header);
+//      color: var(--clr-text-muted);
+//
+//  SECTIONS :
+//    1. Palette bleue principale
+//    2. Variantes opaques (semi-transparences pré-calculées)
+//    3. Fonds clairs (backgrounds)
+//    4. Texte
+//    5. Bordures / séparateurs
+//    6. Fonds de page et inputs
+//    7. Statuts (danger, warning, pink)
+// ══════════════════════════════════════════════════════════════════
+
+:root {
+
+  // ── 1. PALETTE BLEUE PRINCIPALE ──────────────────────────────────
+  //    ↓ Ces 6 valeurs définissent l'identité visuelle de l'application
+
+  --clr-navy:          #1a2e5f;   // Bleu marine (le plus foncé)
+  --clr-blue-dark:     #2040a0;   // Bleu foncé — boutons principaux, actif
+  --clr-blue:          #3a5bc7;   // Bleu accent — hover, focus, bordures actives
+  --clr-blue-header:   #4a6abb;   // Bleu header / plat — toutes les barres de titre
+  --clr-blue-btn:      #4f74d9;   // Bleu bouton secondaire
+  --clr-blue-text:     #1e3a8a;   // Texte bleu foncé — badges, titres de sections
+
+  // Hover states (automatiquement plus sombres que les couleurs de base)
+  --clr-navy-hover:    #162680;   // Hover de --clr-blue-dark
+  --clr-blue-hover:    #2e4faf;   // Hover de --clr-blue
+  --clr-navy-deep:     #12204a;   // Hover profond
+
+  // ── 2. VARIANTES SEMI-TRANSPARENTES ──────────────────────────────
+  //    ⚠  Si vous changez --clr-blue-dark, mettez aussi à jour
+  //       les rgba() ci-dessous en remplaçant (32, 64, 160) par vos
+  //       nouvelles valeurs RGB.
+
+  // Basées sur --clr-blue-dark #2040a0 → RGB(32, 64, 160)
+  --clr-blue-dark-a08: rgba(32, 64, 160, 0.08);
+  --clr-blue-dark-a12: rgba(32, 64, 160, 0.12);
+  --clr-blue-dark-a15: rgba(32, 64, 160, 0.15);
+  --clr-blue-dark-a20: rgba(32, 64, 160, 0.20);
+  --clr-blue-dark-a25: rgba(32, 64, 160, 0.25);
+  --clr-blue-dark-a30: rgba(32, 64, 160, 0.30);
+  --clr-blue-dark-a35: rgba(32, 64, 160, 0.35);
+  --clr-blue-dark-a40: rgba(32, 64, 160, 0.40);
+  --clr-blue-dark-a45: rgba(32, 64, 160, 0.45);
+
+  // Basées sur --clr-blue #3a5bc7 → RGB(58, 91, 199)
+  --clr-blue-a10:      rgba(58, 91, 199, 0.10);
+  --clr-blue-a12:      rgba(58, 91, 199, 0.12);
+  --clr-blue-a15:      rgba(58, 91, 199, 0.15);
+
+  // ── 3. FONDS CLAIRS (BACKGROUNDS BLEUTÉS) ────────────────────────
+  --clr-blue-50:       #eef3ff;   // Fond très clair — blocs recap, hover léger
+  --clr-blue-50b:      #e8eeff;   // Variante de --clr-blue-50
+  --clr-blue-100:      #d6e4ff;   // Fond clair — badges actifs, progress bar
+  --clr-blue-200:      #bfdbfe;   // Bordure bleue claire — avatars, cartes
+  --clr-blue-300:      #c5d9fb;   // Bordure dashed — upload zones
+  --clr-blue-400:      #93b4f5;   // Icône claire — placeholders
+
+  --clr-hover-row:     #e0eaff;   // Survol d'une ligne de tableau
+
+  // ── 4. TEXTE ─────────────────────────────────────────────────────
+  --clr-text:          #111827;   // Texte principal (noir quasi)
+  --clr-text-secondary:#374151;   // Texte secondaire
+  --clr-text-muted:    #6b7280;   // Texte discret (labels, hints)
+  --clr-text-light:    #9ca3af;   // Texte très discret (placeholders)
+
+  // ── 5. BORDURES / SÉPARATEURS ────────────────────────────────────
+  --clr-border:        #e5e7eb;   // Bordure standard
+  --clr-border-light:  #f3f4f6;   // Bordure légère (séparateurs de sections)
+  --clr-border-dashed: #f0f0f0;   // Pointillés de lignes dans les blocs recap
+
+  // ── 6. FONDS DE PAGE ET INPUTS ───────────────────────────────────
+  --clr-bg-page:       #f9fafb;   // Fond de la page entière
+  --clr-bg-white:      #ffffff;   // Blanc pur
+  --clr-bg-input:      #fafafa;   // Fond des champs de saisie
+
+  // ── 7. STATUTS ───────────────────────────────────────────────────
+
+  // Danger / Erreur
+  --clr-danger:        #ef4444;
+  --clr-danger-mid:    #dc2626;
+  --clr-danger-dark:   #b91c1c;
+  --clr-danger-deeper: #991b1b;
+  --clr-danger-light:  #fee2e2;
+  --clr-danger-border: #fca5a5;
+  --clr-danger-a10:    rgba(239, 68, 68, 0.10);
+  --clr-danger-a12:    rgba(239, 68, 68, 0.12);
+
+  // Warning
+  --clr-warning:       #f59e0b;
+  --clr-warning-light: #fef9c3;
+  --clr-warning-border:#fde047;
+
+  // Rose / gestante
+  --clr-pink:          #ec4899;
+  --clr-pink-dark:     #be185d;
+  --clr-pink-deeper:   #9d174d;
+  --clr-pink-50:       #fff1f2;
+  --clr-pink-100:      #fce7f3;
+  --clr-pink-200:      #fbcfe8;
+  --clr-pink-300:      #fecdd3;
+  --clr-pink-a25:      rgba(236, 72, 153, 0.25);
+}

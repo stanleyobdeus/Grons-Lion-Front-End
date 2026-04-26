@@ -1,5 +1,8 @@
 @import "@fortawesome/fontawesome-free/css/all.css";
 
+// ── Palette centralisée ──────────────────────────────────────────
+@import "styles/colors";
+
 @import "mdb-angular-ui-kit/assets/scss/mdb.scss";
 
 // ─── Boutons globaux : carrés, sans ombre ────────────────────────
@@ -13,6 +16,16 @@ a.btn {
   &:focus,
   &:active,
   &.active {
+    box-shadow: none !important;
+  }
+}
+
+button {
+  box-shadow: none !important;
+
+  &:hover,
+  &:focus,
+  &:active {
     box-shadow: none !important;
   }
 }
@@ -49,6 +62,16 @@ mdb-sidenav {
 
 mdb-sidenav-layout mdb-sidenav-content {
   padding-left: 240px !important;
+}
+
+// ─── Override text-success → dark blue across entire app ─────────
+.text-success {
+  color: #1e3a8a !important;
+}
+
+// ─── Blue spinner ────────────────────────────────────────────────
+.spinner-blue {
+  color: #2040a0 !important;
 }
 
 // ─── Date input global ───────────────────────────────────────────

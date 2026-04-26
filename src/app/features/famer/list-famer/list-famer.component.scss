@@ -1,65 +1,151 @@
 .list-page {
-  padding: 24px;
+  padding: 0;
+  min-height: 100%;
+  background: var(--clr-bg-page);
 }
 
-.page-icon {
-  width: 42px;
-  height: 42px;
-  background: linear-gradient(135deg, #2040a0, #4f74d9);
-  border-radius: 10px;
+// ── Blue Header ───────────────────────────────────────────────────
+.lf-header {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.lf-header-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--clr-blue-header);
+}
+
+.lf-header-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 32px;
+  flex-wrap: wrap;
+}
+
+.lf-header-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
+  flex-shrink: 0;
 }
 
-// Table header
-.table-header th {
-  background: #f8fafb;
-  color: #374151;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  border-bottom: 2px solid #e5e7eb;
-  padding: 12px 16px;
-  white-space: nowrap;
+.lf-header-text { flex: 1; }
 
-  &.sortable {
-    cursor: pointer;
-    user-select: none;
-    &:hover { background: #eef3ff; color: #2040a0; }
+.lf-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.lf-subtitle {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.lf-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lf-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0 12px;
+  min-width: 200px;
+  backdrop-filter: blur(4px);
+}
+
+.lf-search-icon {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.lf-search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 7px 0;
+  width: 100%;
+
+  &::placeholder { color: rgba(255, 255, 255, 0.6); }
+}
+
+.lf-page-size-select {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+
+  option { background: var(--clr-navy); color: #fff; }
+}
+
+// ── Table ────────────────────────────────────────────────────────
+.table-header {
+  tr {
+    background: linear-gradient(90deg, var(--clr-blue-50), var(--clr-blue-100));
+    border-bottom: 2px solid var(--clr-blue-200);
+  }
+
+  th {
+    background: transparent !important;
+    color: var(--clr-blue-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: none !important;
+    padding: 14px 16px;
+    white-space: nowrap;
   }
 }
 
-// Table rows
 tbody tr {
   font-size: 0.875rem;
   transition: background 0.15s;
-
-  td { padding: 12px 16px; vertical-align: middle; }
-
-  &:hover td { background: #eef3ff; }
+  td { padding: 10px 16px; vertical-align: middle; }
 }
 
 tbody tr.row-clickable {
   cursor: pointer;
-
-  &:hover td { background: #e0eaff; }
-  &:active td { background: #d6e4ff; }
+  &:hover td { background: var(--clr-hover-row); }
+  &:active td { background: var(--clr-blue-100); }
 }
 
-// Status badges
-.badge-success  { background: #d6e4ff; color: #1e3a8a; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
-.badge-warning  { background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
-.badge-danger   { background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
-.badge-secondary{ background: #f3f4f6; color: #6b7280; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
-
-// Type badge
+// Badges
 .badge-type {
-  background: #ede9fe;
-  color: #5b21b6;
+  background: var(--clr-blue-50);
+  color: var(--clr-blue-text);
   padding: 3px 10px;
   border-radius: 20px;
   font-size: 0.75rem;
@@ -83,13 +169,13 @@ tbody tr.row-clickable {
   border-radius: 6px !important;
   margin: 0 2px;
   font-size: 0.82rem;
-  color: #374151;
-  border-color: #e5e7eb;
+  color: var(--clr-text-secondary);
+  border-color: var(--clr-border);
 }
 
 .pagination .page-item.active .page-link {
-  background: #2040a0;
-  border-color: #2040a0;
+  background: var(--clr-blue-dark);
+  border-color: var(--clr-blue-dark);
   color: #fff;
 }
 

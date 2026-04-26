@@ -6,6 +6,7 @@ import { ListAnimalComponent } from './features/animal/list-animal/list-animal.c
 import { ListCouplingComponent } from './features/coupling/list-coupling/list-coupling.component';
 import { ListCageComponent } from './features/cage/list-cage/list-cage.component';
 import { CreateAccountComponent } from './features/create-account/create-account.component';
+import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { ListFamerComponent } from './features/famer/list-famer/list-famer.component';
 import { SaveFamerComponent } from './features/famer/savefamer/save-famer.component';
 import { GestionUtilisateurComponent } from './features/gestion-utilisateur/gestion-utilisateur.component';
@@ -16,11 +17,12 @@ import { SaveWorkerComponent } from './features/worker/save-worker/save-worker.c
 export const APP_ROUTES: Routes = [
   { path: 'save-famer', component: SaveFamerComponent },
   { path: 'create-account', component: CreateAccountComponent },
-  { path: '', redirectTo: 'list-famer', pathMatch: 'full' },
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   {
     path: '',
     canActivate: [AuthGuard],
     children: [
+      { path: 'dashboard', component: DashboardComponent },
       { path: 'list-famer', component: ListFamerComponent },
       { path: 'profile', component: ProfileComponent },
       { path: 'gestion-utilisateur', component: GestionUtilisateurComponent },
