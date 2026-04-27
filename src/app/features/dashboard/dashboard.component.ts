@@ -8,6 +8,7 @@ import {
   OnInit,
   ViewChild,
 } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Chart, ChartConfiguration, registerables } from 'chart.js';
 import { DashboardStats } from './dashboard-stats.model';
 import { DashboardService } from './dashboard.service';
@@ -38,6 +39,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private readonly svc = inject(DashboardService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly translate = inject(TranslateService);
 
   // ─── Lifecycle ───────────────────────────────────────────────────
   ngOnInit(): void {
@@ -281,7 +283,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   get todayFormatted(): string {
-    return new Date().toLocaleDateString('fr-FR', {
+    const localeMap: Record<string, string> = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', ht: 'fr-FR' };
+    const locale = localeMap[this.translate.currentLang] ?? 'fr-FR';
+    return new Date().toLocaleDateString(locale, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
@@ -305,10 +309,10 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   get occupancyLabel(): string {
     const t = this.stats?.cages.tauxOccupation ?? 0;
-    if (t >= 90) return 'Critique';
-    if (t >= 70) return 'Élevé';
-    if (t >= 50) return 'Modéré';
-    return 'Disponible';
+    if (t >= 90) return 'DASHBOARD.OCC_CRITICAL';
+    if (t >= 70) return 'DASHBOARD.OCC_HIGH';
+    if (t >= 50) return 'DASHBOARD.OCC_MODERATE';
+    return 'DASHBOARD.OCC_AVAILABLE';
   }
 
   get totalDemandes(): number {

@@ -10,8 +10,8 @@
         <i class="fas fa-chart-line"></i>
       </div>
       <div class="db-header-text">
-        <h1 class="db-title">Tableau de bord</h1>
-        <p class="db-subtitle">Vue d'ensemble de la plateforme GrosLion</p>
+        <h1 class="db-title">{{ 'DASHBOARD.TITLE' | translate }}</h1>
+        <p class="db-subtitle">{{ 'DASHBOARD.SUBTITLE' | translate }}</p>
       </div>
       <div class="db-header-date">
         <i class="fas fa-calendar-alt me-2"></i>{{ todayFormatted }}
@@ -24,7 +24,7 @@
   <!-- ══════════════════════════════════════════════════════════ -->
   <div *ngIf="loading" class="db-loading-wrap">
     <div class="db-spinner-ring"></div>
-    <p class="db-loading-text">Chargement des statistiques…</p>
+    <p class="db-loading-text">{{ 'DASHBOARD.LOADING' | translate }}</p>
   </div>
 
   <!-- ══════════════════════════════════════════════════════════ -->
@@ -32,10 +32,10 @@
   <!-- ══════════════════════════════════════════════════════════ -->
   <div *ngIf="error && !loading" class="db-error-wrap">
     <div class="db-error-icon"><i class="fas fa-satellite-dish"></i></div>
-    <p class="db-error-title">Impossible de charger les statistiques</p>
-    <p class="db-error-sub">Vérifiez que le serveur est en ligne et réessayez.</p>
+    <p class="db-error-title">{{ 'DASHBOARD.ERROR_TITLE' | translate }}</p>
+    <p class="db-error-sub">{{ 'DASHBOARD.ERROR_SUB' | translate }}</p>
     <button class="db-retry-btn" (click)="loadStats()">
-      <i class="fas fa-redo me-2"></i>Réessayer
+      <i class="fas fa-redo me-2"></i>{{ 'DASHBOARD.RETRY' | translate }}
     </button>
   </div>
 
@@ -56,9 +56,9 @@
         </div>
         <div class="db-kpi-content">
           <span class="db-kpi-value">{{ stats.fermes.totalFermes }}</span>
-          <span class="db-kpi-label">Fermes enregistrées</span>
+          <span class="db-kpi-label">{{ 'DASHBOARD.KPI_FARMS' | translate }}</span>
           <span class="db-kpi-hint">
-            <i class="fas fa-clock me-1"></i>{{ stats.fermes.demandesEnAttente }} demandes en attente
+            <i class="fas fa-clock me-1"></i>{{ stats.fermes.demandesEnAttente }} {{ 'DASHBOARD.KPI_FARMS_HINT' | translate }}
           </span>
         </div>
         <div class="db-kpi-badge-wrap">
@@ -73,9 +73,9 @@
         </div>
         <div class="db-kpi-content">
           <span class="db-kpi-value">{{ stats.fermes.totalWorkers }}</span>
-          <span class="db-kpi-label">Travailleurs actifs</span>
+          <span class="db-kpi-label">{{ 'DASHBOARD.KPI_WORKERS' | translate }}</span>
           <span class="db-kpi-hint">
-            <i class="fas fa-building me-1"></i>Répartis sur {{ stats.fermes.totalFermes }} fermes
+            <i class="fas fa-building me-1"></i>{{ 'DASHBOARD.KPI_WORKERS_HINT' | translate }} {{ stats.fermes.totalFermes }} {{ 'DASHBOARD.KPI_WORKERS_HINT2' | translate }}
           </span>
         </div>
         <div class="db-kpi-badge-wrap">
@@ -90,9 +90,9 @@
         </div>
         <div class="db-kpi-content">
           <span class="db-kpi-value">{{ stats.animaux.total }}</span>
-          <span class="db-kpi-label">Animaux au total</span>
+          <span class="db-kpi-label">{{ 'DASHBOARD.KPI_ANIMALS' | translate }}</span>
           <span class="db-kpi-hint">
-            <i class="fas fa-heart me-1"></i>{{ stats.animaux.enGestation }} en gestation
+            <i class="fas fa-heart me-1"></i>{{ stats.animaux.enGestation }} {{ 'DASHBOARD.KPI_ANIMALS_HINT' | translate }}
           </span>
         </div>
         <div class="db-kpi-badge-wrap">
@@ -108,9 +108,9 @@
         </div>
         <div class="db-kpi-content">
           <span class="db-kpi-value">{{ stats.cages.tauxOccupation | number:'1.0-1' }}%</span>
-          <span class="db-kpi-label">Occupation des cages</span>
+          <span class="db-kpi-label">{{ 'DASHBOARD.KPI_CAGE_OCC' | translate }}</span>
           <span class="db-kpi-hint">
-            <i class="fas fa-boxes me-1"></i>{{ stats.cages.animauxEnCage }} / {{ stats.cages.capaciteTotale }} places
+            <i class="fas fa-boxes me-1"></i>{{ stats.cages.animauxEnCage }} / {{ stats.cages.capaciteTotale }} {{ 'DASHBOARD.KPI_CAGE_OCC_HINT' | translate }}
           </span>
         </div>
         <div class="db-kpi-badge-wrap">
@@ -129,12 +129,12 @@
           <div class="db-card-accent"></div>
           <div>
             <div class="db-card-title">
-              <i class="fas fa-layer-group me-2"></i>Répartition des animaux par type
+              <i class="fas fa-layer-group me-2"></i>{{ 'DASHBOARD.CHART_BY_TYPE' | translate }}
             </div>
-            <div class="db-card-subtitle">Distribution de votre cheptel selon l'espèce animale</div>
+            <div class="db-card-subtitle">{{ 'DASHBOARD.CHART_BY_TYPE_SUB' | translate }}</div>
           </div>
         </div>
-        <div class="db-card-total-badge">{{ stats.animaux.total }} animaux</div>
+        <div class="db-card-total-badge">{{ stats.animaux.total }} {{ 'DASHBOARD.CHART_ANIMALS_COUNT' | translate }}</div>
       </div>
 
       <div *ngIf="hasTypeData(); else noTypeData" class="db-chart-container" style="height: 220px; padding: 16px 20px 12px;">
@@ -143,7 +143,7 @@
       <ng-template #noTypeData>
         <div class="db-empty-state">
           <i class="fas fa-chart-bar"></i>
-          <span>Aucune donnée de type disponible pour l'instant.</span>
+          <span>{{ 'DASHBOARD.CHART_BY_TYPE_EMPTY' | translate }}</span>
         </div>
       </ng-template>
     </div>
@@ -160,9 +160,9 @@
             <div class="db-card-accent"></div>
             <div>
               <div class="db-card-title">
-                <i class="fas fa-venus-mars me-2"></i>Répartition par sexe
+                <i class="fas fa-venus-mars me-2"></i>{{ 'DASHBOARD.CHART_SEX' | translate }}
               </div>
-              <div class="db-card-subtitle">Mâles et femelles dans le troupeau</div>
+              <div class="db-card-subtitle">{{ 'DASHBOARD.CHART_SEX_SUB' | translate }}</div>
             </div>
           </div>
         </div>
@@ -172,15 +172,15 @@
         <div class="db-sex-stats">
           <div class="db-sex-pill male">
             <span class="db-sex-dot male-dot"></span>
-            {{ stats.animaux.males }} mâles
+            {{ stats.animaux.males }} {{ 'DASHBOARD.SEX_MALES' | translate }}
           </div>
           <div class="db-sex-pill female">
             <span class="db-sex-dot female-dot"></span>
-            {{ stats.animaux.femelles }} femelles
+            {{ stats.animaux.femelles }} {{ 'DASHBOARD.SEX_FEMALES' | translate }}
           </div>
           <div class="db-sex-pill pregnant" *ngIf="stats.animaux.enGestation > 0">
             <i class="fas fa-heart me-1" style="font-size:0.65rem"></i>
-            {{ stats.animaux.enGestation }} gestantes
+            {{ stats.animaux.enGestation }} {{ 'DASHBOARD.SEX_PREGNANT' | translate }}
           </div>
         </div>
       </div>
@@ -192,9 +192,9 @@
             <div class="db-card-accent"></div>
             <div>
               <div class="db-card-title">
-                <i class="fas fa-file-signature me-2"></i>Demandes d'inscription
+                <i class="fas fa-file-signature me-2"></i>{{ 'DASHBOARD.CHART_REQUESTS' | translate }}
               </div>
-              <div class="db-card-subtitle">{{ totalDemandes }} demandes au total</div>
+              <div class="db-card-subtitle">{{ totalDemandes }} {{ 'DASHBOARD.CHART_REQUESTS_SUB' | translate }}</div>
             </div>
           </div>
         </div>
@@ -204,15 +204,15 @@
         <div class="db-demand-pills">
           <div class="db-demand-pill pending">
             <i class="fas fa-hourglass-half me-1"></i>
-            {{ stats.fermes.demandesEnAttente }} en attente
+            {{ stats.fermes.demandesEnAttente }} {{ 'DASHBOARD.REQUESTS_PENDING' | translate }}
           </div>
           <div class="db-demand-pill validated">
             <i class="fas fa-check-circle me-1"></i>
-            {{ stats.fermes.demandesValidees }} validées
+            {{ stats.fermes.demandesValidees }} {{ 'DASHBOARD.REQUESTS_VALIDATED' | translate }}
           </div>
           <div class="db-demand-pill rejected">
             <i class="fas fa-times-circle me-1"></i>
-            {{ stats.fermes.demandesRejetees }} rejetées
+            {{ stats.fermes.demandesRejetees }} {{ 'DASHBOARD.REQUESTS_REJECTED' | translate }}
           </div>
         </div>
       </div>
@@ -224,9 +224,9 @@
             <div class="db-card-accent"></div>
             <div>
               <div class="db-card-title">
-                <i class="fas fa-border-all me-2"></i>Occupation des cages
+                <i class="fas fa-border-all me-2"></i>{{ 'DASHBOARD.CHART_CAGE_OCC' | translate }}
               </div>
-              <div class="db-card-subtitle">{{ stats.cages.totalCages }} cages disponibles</div>
+              <div class="db-card-subtitle">{{ stats.cages.totalCages }} {{ 'DASHBOARD.CHART_CAGE_OCC_SUB' | translate }}</div>
             </div>
           </div>
         </div>
@@ -238,7 +238,7 @@
             <span class="db-gauge-pct" [style.color]="cageOccupancyColor">
               {{ stats.cages.tauxOccupation | number:'1.0-1' }}%
             </span>
-            <span class="db-gauge-label" [style.color]="cageOccupancyColor">{{ occupancyLabel }}</span>
+            <span class="db-gauge-label" [style.color]="cageOccupancyColor">{{ occupancyLabel | translate }}</span>
           </div>
         </div>
 
@@ -248,21 +248,21 @@
             <div class="db-cage-row-icon" style="background:var(--clr-blue-100);color:var(--clr-blue-dark)">
               <i class="fas fa-paw"></i>
             </div>
-            <span class="db-cage-row-label">Animaux en cage</span>
+            <span class="db-cage-row-label">{{ 'DASHBOARD.CAGE_ANIMALS' | translate }}</span>
             <span class="db-cage-row-val">{{ stats.cages.animauxEnCage }}</span>
           </div>
           <div class="db-cage-row">
             <div class="db-cage-row-icon" style="background:var(--clr-blue-50);color:var(--clr-blue)">
               <i class="fas fa-box-open"></i>
             </div>
-            <span class="db-cage-row-label">Capacité totale</span>
+            <span class="db-cage-row-label">{{ 'DASHBOARD.CAGE_CAPACITY' | translate }}</span>
             <span class="db-cage-row-val">{{ stats.cages.capaciteTotale }}</span>
           </div>
           <div class="db-cage-row">
             <div class="db-cage-row-icon" style="background:var(--clr-border-light);color:var(--clr-text-muted)">
               <i class="fas fa-th-large"></i>
             </div>
-            <span class="db-cage-row-label">Nombre de cages</span>
+            <span class="db-cage-row-label">{{ 'DASHBOARD.CAGE_COUNT' | translate }}</span>
             <span class="db-cage-row-val">{{ stats.cages.totalCages }}</span>
           </div>
         </div>
@@ -274,8 +274,8 @@
     <!--  NAISSANCES                                             -->
     <!-- ──────────────────────────────────────────────────────── -->
     <div class="db-section-label">
-      <i class="fas fa-baby me-2"></i>Naissances &amp; Accouchements
-      <span class="db-section-desc">Suivi des mises bas sur votre plateforme</span>
+      <i class="fas fa-baby me-2"></i>{{ 'DASHBOARD.BIRTHS_SECTION' | translate }}
+      <span class="db-section-desc">{{ 'DASHBOARD.BIRTHS_SECTION_DESC' | translate }}</span>
     </div>
 
     <div class="db-births-grid">
@@ -285,8 +285,8 @@
           <i class="fas fa-heartbeat"></i>
         </div>
         <div class="db-birth-value">{{ stats.naissances.totalAccouchements }}</div>
-        <div class="db-birth-label">Accouchements total</div>
-        <div class="db-birth-hint">Depuis le début</div>
+        <div class="db-birth-label">{{ 'DASHBOARD.BIRTHS_TOTAL' | translate }}</div>
+        <div class="db-birth-hint">{{ 'DASHBOARD.BIRTHS_TOTAL_HINT' | translate }}</div>
       </div>
 
       <div class="db-birth-card">
@@ -294,8 +294,8 @@
           <i class="fas fa-calendar-check"></i>
         </div>
         <div class="db-birth-value">{{ stats.naissances.accouchementsCeMois }}</div>
-        <div class="db-birth-label">Ce mois-ci</div>
-        <div class="db-birth-hint">Accouchements du mois</div>
+        <div class="db-birth-label">{{ 'DASHBOARD.BIRTHS_THIS_MONTH' | translate }}</div>
+        <div class="db-birth-hint">{{ 'DASHBOARD.BIRTHS_MONTH_HINT' | translate }}</div>
       </div>
 
       <div class="db-birth-card db-birth-success">
@@ -303,8 +303,8 @@
           <i class="fas fa-baby"></i>
         </div>
         <div class="db-birth-value db-birth-val-green">{{ stats.naissances.bebesSauvesCeMois }}</div>
-        <div class="db-birth-label">Bébés sauvés</div>
-        <div class="db-birth-hint">Ce mois-ci</div>
+        <div class="db-birth-label">{{ 'DASHBOARD.BIRTHS_SAVED' | translate }}</div>
+        <div class="db-birth-hint">{{ 'DASHBOARD.BIRTHS_MONTH_LABEL' | translate }}</div>
       </div>
 
       <div class="db-birth-card db-birth-danger">
@@ -312,8 +312,8 @@
           <i class="fas fa-times-circle"></i>
         </div>
         <div class="db-birth-value db-birth-val-red">{{ stats.naissances.bebesMortsCeMois }}</div>
-        <div class="db-birth-label">Bébés perdus</div>
-        <div class="db-birth-hint">Ce mois-ci</div>
+        <div class="db-birth-label">{{ 'DASHBOARD.BIRTHS_LOST' | translate }}</div>
+        <div class="db-birth-hint">{{ 'DASHBOARD.BIRTHS_MONTH_LABEL' | translate }}</div>
       </div>
 
     </div><!-- /db-births-grid -->

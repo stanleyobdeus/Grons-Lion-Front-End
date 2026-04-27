@@ -20,6 +20,8 @@ export class ListAnimalComponent implements OnInit {
   isLoading = false;
   errorMessage: string | null = null;
 
+  searchTerm = '';
+
   page = 0;
   pageSize = 5;
   totalElements = 0;
@@ -77,6 +79,17 @@ export class ListAnimalComponent implements OnInit {
       range.push(i);
     }
     return range;
+  }
+
+  get filteredAnimals(): AnimalDto[] {
+    const term = this.searchTerm.toLowerCase().trim();
+    if (!term) return this.animals;
+    return this.animals.filter(a =>
+      a.code?.toLowerCase().includes(term) ||
+      a.typeAnimal?.toLowerCase().includes(term) ||
+      a.sexe?.toLowerCase().includes(term) ||
+      a.cageNom?.toLowerCase().includes(term)
+    );
   }
 
   openDetail(animal: AnimalDto): void {

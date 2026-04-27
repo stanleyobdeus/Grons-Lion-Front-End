@@ -14,11 +14,18 @@
         </p>
       </div>
 
-      <!-- Sélecteur taille de page -->
-      <select class="al-page-size-select"
-        [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
-        <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
-      </select>
+      <div class="al-controls">
+        <div class="al-search-wrap">
+          <i class="fas fa-search al-search-icon"></i>
+          <input type="text" class="al-search-input"
+            [(ngModel)]="searchTerm"
+            [placeholder]="'COMMON.SEARCH' | translate" />
+        </div>
+        <select class="al-page-size-select"
+          [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
+          <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
+        </select>
+      </div>
     </div>
   </div>
 
@@ -65,7 +72,7 @@
 
           <!-- Data rows -->
           <ng-container *ngIf="!isLoading">
-            <tr *ngFor="let animal of animals" class="al-row" (click)="openDetail(animal)">
+            <tr *ngFor="let animal of filteredAnimals" class="al-row" (click)="openDetail(animal)">
 
               <!-- Photo -->
               <td>
@@ -141,7 +148,7 @@
             </tr>
 
             <!-- Empty state -->
-            <tr *ngIf="animals.length === 0">
+            <tr *ngIf="filteredAnimals.length === 0">
               <td colspan="11" class="al-empty-cell">
                 <div class="al-empty">
                   <div class="al-empty-icon"><i class="fas fa-paw"></i></div>

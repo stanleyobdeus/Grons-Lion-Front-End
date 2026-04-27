@@ -1,6 +1,6 @@
-<div class="cl-page">
+<div class="list-page">
 
-  <!-- ── HEADER ──────────────────────────────────────────────── -->
+  <!-- ── HEADER ──────────────────────────────────────────────────── -->
   <div class="cl-header">
     <div class="cl-header-bg"></div>
     <div class="cl-header-content">
@@ -13,188 +13,382 @@
           {{ totalElements }} {{ 'COUPLING.TOTAL' | translate }}
         </p>
       </div>
-      <select class="cl-page-size-select"
-        [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
-        <option *ngFor="let s of pageSizeOptions" [value]="s">
-          {{ s }} {{ 'COMMON.PER_PAGE' | translate }}
-        </option>
-      </select>
+      <div class="cl-controls">
+        <div class="cl-search-wrap">
+          <i class="fas fa-search cl-search-icon"></i>
+          <input type="text" class="cl-search-input"
+            [(ngModel)]="searchTerm"
+            [placeholder]="'COMMON.SEARCH' | translate" />
+        </div>
+        <select class="cl-page-size-select"
+          [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
+          <option *ngFor="let s of pageSizeOptions" [value]="s">
+            {{ s }} {{ 'COMMON.PER_PAGE' | translate }}
+          </option>
+        </select>
+      </div>
     </div>
   </div>
 
-  <!-- ── ERROR ────────────────────────────────────────────────── -->
-  <div *ngIf="errorMessage" class="cl-alert">
-    <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage | translate }}
-    <button class="cl-retry-btn" (click)="load()">
-      <i class="fas fa-redo me-1"></i>{{ 'COMMON.RETRY' | translate }}
-    </button>
+  <!-- ── TABLE CARD ────────────────────────────────────────────────── -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+
+      <!-- Erreur -->
+      <div *ngIf="errorMessage && !isLoading" class="alert alert-danger m-3 d-flex align-items-center gap-2">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>{{ errorMessage | translate }}</span>
+        <button class="btn btn-sm btn-outline-danger ms-auto" (click)="load()">
+          <i class="fas fa-redo me-1"></i>{{ 'COMMON.RETRY' | translate }}
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-header">
+            <tr>
+              <th>{{ 'COUPLING.DATE' | translate }}</th>
+              <th>{{ 'COUPLING.MALE' | translate }}</th>
+              <th>{{ 'COUPLING.FEMALE' | translate }}</th>
+              <th>{{ 'COUPLING.FARM' | translate }}</th>
+              <th>{{ 'COUPLING.DATE_ACCOUCHEMENT' | translate }}</th>
+              <th>{{ 'COUPLING.DATE_NOTIF' | translate }}</th>
+              <th>{{ 'COUPLING.STATUTS' | translate }}</th>
+              <th>Accouchement</th>
+              <th>{{ 'COUPLING.NOTE' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- Spinner -->
+            <tr *ngIf="isLoading">
+              <td colspan="9" class="text-center py-5">
+                <div class="spinner-border spinner-blue" role="status"></div>
+                <p class="mt-2 mb-0 text-muted small">{{ 'COMMON.LOADING' | translate }}</p>
+              </td>
+            </tr>
+
+            <!-- Vide -->
+            <tr *ngIf="!isLoading && filteredCouplings.length === 0 && !errorMessage">
+              <td colspan="9" class="text-center py-5 text-muted">
+                <i class="fas fa-venus-mars fa-2x mb-2 d-block opacity-50"></i>
+                {{ 'COUPLING.NONE_FOUND' | translate }}
+              </td>
+            </tr>
+
+            <!-- Données -->
+            <ng-container *ngIf="!isLoading">
+              <tr *ngFor="let c of filteredCouplings">
+
+                <!-- Date croisement -->
+                <td>
+                  <div class="cl-date-cell">
+                    <i class="fas fa-calendar-alt cl-date-icon"></i>
+                    <span>{{ formatDate(c.dateCoupling) }}</span>
+                  </div>
+                </td>
+
+                <!-- Mâle -->
+                <td>
+                  <div class="cl-animal-cell">
+                    <div class="cl-sex-icon male"><i class="fas fa-mars"></i></div>
+                    <div class="cl-animal-info">
+                      <span class="cl-animal-code">{{ c.maleCode || '—' }}</span>
+                      <span class="cl-animal-type">{{ c.maleType || '—' }}</span>
+                      <span class="cl-cage-tag" *ngIf="c.maleCage">
+                        <i class="fas fa-border-all"></i> {{ c.maleCage }}
+                      </span>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Femelle -->
+                <td>
+                  <div class="cl-animal-cell">
+                    <div class="cl-sex-icon female"><i class="fas fa-venus"></i></div>
+                    <div class="cl-animal-info">
+                      <span class="cl-animal-code">{{ c.femaleCode || '—' }}</span>
+                      <span class="cl-animal-type">{{ c.femaleType || '—' }}</span>
+                      <span class="cl-cage-tag" *ngIf="c.femaleCage">
+                        <i class="fas fa-border-all"></i> {{ c.femaleCage }}
+                      </span>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Ferme -->
+                <td>
+                  <div class="cl-farm-cell">
+                    <i class="fas fa-tractor cl-farm-icon"></i>
+                    <span>{{ c.famerName || '—' }}</span>
+                  </div>
+                </td>
+
+                <!-- Date accouchement prévue -->
+                <td>
+                  <div class="cl-date-cell" *ngIf="c.dateAccouchementPrevu; else noDate1">
+                    <i class="fas fa-baby cl-date-icon baby"></i>
+                    <span>{{ formatDate(c.dateAccouchementPrevu) }}</span>
+                  </div>
+                  <ng-template #noDate1><span class="text-muted">—</span></ng-template>
+                </td>
+
+                <!-- Date notification -->
+                <td>
+                  <div class="cl-date-cell" *ngIf="c.dateNotificationAccouchement; else noDate2">
+                    <i class="fas fa-bell cl-date-icon notif"></i>
+                    <span>{{ formatDate(c.dateNotificationAccouchement) }}</span>
+                  </div>
+                  <ng-template #noDate2><span class="text-muted">—</span></ng-template>
+                </td>
+
+                <!-- Statut -->
+                <td>
+                  <span class="cl-statut-badge cl-statut-attente" *ngIf="c.statut === 'EN_ATTENTE'">
+                    <i class="fas fa-hourglass-half me-1"></i>En attente
+                  </span>
+                  <span class="cl-statut-badge cl-statut-echec" *ngIf="c.statut === 'ECHEC'">
+                    <i class="fas fa-times-circle me-1"></i>Échec
+                  </span>
+                  <span class="cl-statut-badge cl-statut-termine" *ngIf="c.statut === 'TERMINE'">
+                    <i class="fas fa-check-circle me-1"></i>Terminé
+                  </span>
+                </td>
+
+                <!-- ── Accouchement ── -->
+                <td>
+                  <!-- EN_ATTENTE : peut enregistrer -->
+                  <button *ngIf="c.statut === 'EN_ATTENTE'"
+                    class="cl-acc-btn"
+                    title="Enregistrer l'accouchement"
+                    (click)="openAccouchement(c, $event)">
+                    <i class="fas fa-baby me-1"></i>
+                    <span>Accoucher</span>
+                  </button>
+
+                  <!-- TERMINE : déjà enregistré -->
+                  <span *ngIf="c.statut === 'TERMINE'" class="cl-acc-done-badge">
+                    <i class="fas fa-check-circle me-1"></i>Enregistré
+                  </span>
+
+                  <!-- ECHEC : stérile / raté -->
+                  <span *ngIf="c.statut === 'ECHEC'" class="cl-acc-echec-badge">
+                    <i class="fas fa-ban me-1"></i>Échec
+                  </span>
+                </td>
+
+                <!-- Note -->
+                <td>
+                  <button class="btn btn-sm btn-action"
+                    [class.btn-outline-primary]="c.note"
+                    [class.cl-note-btn-empty]="!c.note"
+                    title="Voir la note"
+                    (click)="openNote(c.note || ''); $event.stopPropagation()">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </td>
+
+              </tr>
+            </ng-container>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="!isLoading && totalElements > 0"
+        class="d-flex align-items-center justify-content-between px-4 py-3 border-top flex-wrap gap-2">
+        <small class="text-muted">
+          {{ 'COMMON.PAGE' | translate }} <strong>{{ page + 1 }}</strong>
+          {{ 'COMMON.OF' | translate }} <strong>{{ totalPages }}</strong>
+          — {{ totalElements }} {{ 'COMMON.RESULTS' | translate }}
+        </small>
+        <nav>
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" [class.disabled]="page === 0">
+              <button class="page-link" (click)="goToPage(0)">
+                <i class="fas fa-angle-double-left"></i>
+              </button>
+            </li>
+            <li class="page-item" [class.disabled]="page === 0">
+              <button class="page-link" (click)="goToPage(page - 1)">
+                <i class="fas fa-angle-left"></i>
+              </button>
+            </li>
+            <li *ngFor="let p of pages" class="page-item" [class.active]="p === page">
+              <button class="page-link" (click)="goToPage(p)">{{ p + 1 }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="page >= totalPages - 1">
+              <button class="page-link" (click)="goToPage(page + 1)">
+                <i class="fas fa-angle-right"></i>
+              </button>
+            </li>
+            <li class="page-item" [class.disabled]="page >= totalPages - 1">
+              <button class="page-link" (click)="goToPage(totalPages - 1)">
+                <i class="fas fa-angle-double-right"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
   </div>
 
-  <!-- ── TABLE CARD ────────────────────────────────────────────── -->
-  <div class="cl-card">
-    <div class="cl-table-wrap">
-      <table class="cl-table">
-        <thead>
-          <tr>
-            <th>{{ 'COUPLING.DATE' | translate }}</th>
-            <th>{{ 'COUPLING.MALE' | translate }}</th>
-            <th>{{ 'COUPLING.FEMALE' | translate }}</th>
-            <th>{{ 'COUPLING.FARM' | translate }}</th>
-            <th>{{ 'COUPLING.DATE_ACCOUCHEMENT' | translate }}</th>
-            <th>{{ 'COUPLING.DATE_NOTIF' | translate }}</th>
-            <th>{{ 'COUPLING.STATUTS' | translate }}</th>
-            <th>{{ 'COUPLING.NOTE' | translate }}</th>
-          </tr>
-        </thead>
-        <tbody>
-
-          <!-- Spinner -->
-          <tr *ngIf="isLoading">
-            <td colspan="8" class="cl-loading-cell">
-              <div class="cl-spinner">
-                <div class="spinner-border spinner-blue" role="status">
-                  <span class="visually-hidden">Loading...</span>
-                </div>
-                <span class="cl-loading-text">{{ 'COMMON.LOADING' | translate }}</span>
-              </div>
-            </td>
-          </tr>
-
-          <!-- Data rows -->
-          <ng-container *ngIf="!isLoading">
-            <tr *ngFor="let c of couplings" class="cl-row">
-
-              <!-- Date croisement -->
-              <td>
-                <div class="cl-date-cell">
-                  <i class="fas fa-calendar-alt cl-date-icon"></i>
-                  <span>{{ formatDate(c.dateCoupling) }}</span>
-                </div>
-              </td>
-
-              <!-- Mâle -->
-              <td>
-                <div class="cl-animal-cell male">
-                  <div class="cl-sex-icon male"><i class="fas fa-mars"></i></div>
-                  <div class="cl-animal-info">
-                    <span class="cl-animal-code">{{ c.maleCode || '—' }}</span>
-                    <span class="cl-animal-type">{{ c.maleType || '—' }}</span>
-                    <span class="cl-cage-tag" *ngIf="c.maleCage">
-                      <i class="fas fa-border-all"></i> {{ c.maleCage }}
-                    </span>
-                  </div>
-                </div>
-              </td>
-
-              <!-- Femelle -->
-              <td>
-                <div class="cl-animal-cell female">
-                  <div class="cl-sex-icon female"><i class="fas fa-venus"></i></div>
-                  <div class="cl-animal-info">
-                    <span class="cl-animal-code">{{ c.femaleCode || '—' }}</span>
-                    <span class="cl-animal-type">{{ c.femaleType || '—' }}</span>
-                    <span class="cl-cage-tag" *ngIf="c.femaleCage">
-                      <i class="fas fa-border-all"></i> {{ c.femaleCage }}
-                    </span>
-                  </div>
-                </div>
-              </td>
-
-              <!-- Ferme -->
-              <td>
-                <div class="cl-farm-cell">
-                  <i class="fas fa-tractor cl-farm-icon"></i>
-                  <span>{{ c.famerName || '—' }}</span>
-                </div>
-              </td>
-
-              <!-- Date accouchement -->
-              <td>
-                <div class="cl-date-cell" *ngIf="c.dateAccouchementPrevu; else noDate1">
-                  <i class="fas fa-baby cl-date-icon baby"></i>
-                  <span>{{ formatDate(c.dateAccouchementPrevu) }}</span>
-                </div>
-                <ng-template #noDate1><span class="cl-muted">—</span></ng-template>
-              </td>
-
-              <!-- Date notification -->
-              <td>
-                <div class="cl-date-cell" *ngIf="c.dateNotificationAccouchement; else noDate2">
-                  <i class="fas fa-bell cl-date-icon notif"></i>
-                  <span>{{ formatDate(c.dateNotificationAccouchement) }}</span>
-                </div>
-                <ng-template #noDate2><span class="cl-muted">—</span></ng-template>
-              </td>
-
-              <!-- Statuts (3 badges) -->
-              <td>
-                <div class="cl-statuts">
-                  <span class="cl-stat-badge" [class.on]="c.pregnant" [class.off]="!c.pregnant"
-                    [title]="'COUPLING.PREGNANT' | translate">
-                    <i class="fas fa-heart"></i>
-                  </span>
-                  <span class="cl-stat-badge" [class.on]="c.freeToCoupling" [class.off]="!c.freeToCoupling"
-                    [title]="'COUPLING.FREE' | translate">
-                    <i class="fas fa-unlock"></i>
-                  </span>
-                  <span class="cl-stat-badge" [class.on]="c.accouchementEnregistre" [class.off]="!c.accouchementEnregistre"
-                    [title]="'COUPLING.DELIVERED' | translate">
-                    <i class="fas fa-baby-carriage"></i>
-                  </span>
-                </div>
-              </td>
-
-              <!-- Note -->
-              <td>
-                <span class="cl-note" *ngIf="c.note" [title]="c.note">{{ c.note }}</span>
-                <span class="cl-muted" *ngIf="!c.note">—</span>
-              </td>
-
-            </tr>
-
-            <!-- Empty state -->
-            <tr *ngIf="couplings.length === 0">
-              <td colspan="8" class="cl-empty-cell">
-                <div class="cl-empty">
-                  <div class="cl-empty-icon"><i class="fas fa-venus-mars"></i></div>
-                  <p class="cl-empty-title">{{ 'COUPLING.NONE_FOUND' | translate }}</p>
-                  <p class="cl-empty-sub">{{ 'COUPLING.NONE_FOUND_SUB' | translate }}</p>
-                </div>
-              </td>
-            </tr>
-          </ng-container>
-
-        </tbody>
-      </table>
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  POPUP : Note                                               -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="cl-note-overlay" *ngIf="notePopupOpen" (click)="closeNote()">
+    <div class="cl-note-dialog" (click)="$event.stopPropagation()">
+      <div class="cl-note-dialog-header">
+        <div class="cl-note-dialog-title">
+          <i class="fas fa-sticky-note me-2"></i>Note du croisement
+        </div>
+        <button class="cl-note-close" (click)="closeNote()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="cl-note-dialog-body">
+        <span *ngIf="selectedNote">{{ selectedNote }}</span>
+        <span *ngIf="!selectedNote" class="cl-note-empty">
+          <i class="fas fa-sticky-note me-2"></i>Aucune note pour ce croisement.
+        </span>
+      </div>
     </div>
+  </div>
 
-    <!-- ── PAGINATION ─────────────────────────────────────────── -->
-    <div *ngIf="!isLoading && totalElements > 0" class="cl-pagination-bar">
-      <small class="cl-pagination-info">
-        {{ 'COMMON.PAGE' | translate }} <strong>{{ page + 1 }}</strong>
-        {{ 'COMMON.OF' | translate }} <strong>{{ totalPages }}</strong>
-        — {{ totalElements }} {{ 'COMMON.RESULTS' | translate }}
-      </small>
-      <nav class="cl-nav">
-        <button class="cl-page-btn" [disabled]="page === 0" (click)="goToPage(0)">
-          <i class="fas fa-angle-double-left"></i>
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <!--  POPUP : Accouchement                                       -->
+  <!-- ════════════════════════════════════════════════════════════ -->
+  <div class="cl-acc-overlay" *ngIf="accouchementPopupOpen" (click)="closeAccouchement()">
+    <div class="cl-acc-dialog" (click)="$event.stopPropagation()">
+
+      <!-- Header -->
+      <div class="cl-acc-header">
+        <div class="cl-acc-header-icon">
+          <i class="fas fa-baby"></i>
+        </div>
+        <div class="cl-acc-header-text">
+          <div class="cl-acc-title">Enregistrer l'accouchement</div>
+          <div class="cl-acc-subtitle" *ngIf="selectedCoupling">
+            <i class="fas fa-mars me-1"></i>{{ selectedCoupling.maleCode }}
+            <span class="cl-acc-sep">×</span>
+            <i class="fas fa-venus me-1"></i>{{ selectedCoupling.femaleCode }}
+            <span class="cl-acc-farm">
+              <i class="fas fa-tractor me-1"></i>{{ selectedCoupling.famerName }}
+            </span>
+          </div>
+        </div>
+        <button class="cl-note-close" (click)="closeAccouchement()">
+          <i class="fas fa-times"></i>
         </button>
-        <button class="cl-page-btn" [disabled]="page === 0" (click)="goToPage(page - 1)">
-          <i class="fas fa-angle-left"></i>
+      </div>
+
+      <!-- Body — Form -->
+      <div class="cl-acc-body" [formGroup]="accouchementForm">
+
+        <!-- Date -->
+        <div class="cl-acc-field">
+          <label class="cl-acc-label">
+            <i class="fas fa-calendar-check me-2"></i>Date de l'accouchement
+            <span class="cl-acc-required">*</span>
+          </label>
+          <input type="date" class="cl-acc-input"
+            formControlName="dateAccouchement"
+            [class.cl-acc-input-error]="accouchementForm.get('dateAccouchement')?.invalid
+                                       && accouchementForm.get('dateAccouchement')?.touched" />
+          <span class="cl-acc-hint-err"
+            *ngIf="accouchementForm.get('dateAccouchement')?.invalid
+                && accouchementForm.get('dateAccouchement')?.touched">
+            La date est obligatoire.
+          </span>
+        </div>
+
+        <!-- Bébés -->
+        <div class="cl-acc-row">
+          <div class="cl-acc-field">
+            <label class="cl-acc-label">
+              <i class="fas fa-smile me-2" style="color:#16a34a"></i>Bébés vivants
+              <span class="cl-acc-required">*</span>
+            </label>
+            <input type="number" class="cl-acc-input cl-acc-input-number"
+              formControlName="nombreBebeVivants" min="0" />
+          </div>
+          <div class="cl-acc-field">
+            <label class="cl-acc-label">
+              <i class="fas fa-times-circle me-2" style="color:#dc2626"></i>Bébés morts
+              <span class="cl-acc-required">*</span>
+            </label>
+            <input type="number" class="cl-acc-input cl-acc-input-number"
+              formControlName="nombreBebeMorts" min="0" />
+          </div>
+        </div>
+
+        <!-- Total dynamique -->
+        <div class="cl-acc-summary">
+          <div class="cl-acc-summary-item success">
+            <span class="cl-acc-summary-num">{{ accouchementForm.value.nombreBebeVivants ?? 0 }}</span>
+            <span class="cl-acc-summary-lbl">Vivants</span>
+          </div>
+          <div class="cl-acc-summary-sep">+</div>
+          <div class="cl-acc-summary-item danger">
+            <span class="cl-acc-summary-num">{{ accouchementForm.value.nombreBebeMorts ?? 0 }}</span>
+            <span class="cl-acc-summary-lbl">Morts</span>
+          </div>
+          <div class="cl-acc-summary-sep">=</div>
+          <div class="cl-acc-summary-item total">
+            <span class="cl-acc-summary-num">
+              {{ (accouchementForm.value.nombreBebeVivants ?? 0) + (accouchementForm.value.nombreBebeMorts ?? 0) }}
+            </span>
+            <span class="cl-acc-summary-lbl">Total</span>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="cl-acc-field">
+          <label class="cl-acc-label">
+            <i class="fas fa-comment-alt me-2"></i>Observations
+          </label>
+          <textarea class="cl-acc-textarea"
+            formControlName="noteAccouchement"
+            rows="3"
+            placeholder="Conditions de l'accouchement, état de la mère, particularités…"></textarea>
+        </div>
+
+        <!-- Erreur API -->
+        <div class="cl-acc-api-error" *ngIf="accouchementError">
+          <i class="fas fa-exclamation-triangle me-2"></i>{{ accouchementError }}
+        </div>
+
+        <!-- Succès -->
+        <div class="cl-acc-api-success" *ngIf="accouchementSuccess">
+          <i class="fas fa-check-circle me-2"></i>Accouchement enregistré avec succès !
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="cl-acc-footer">
+        <button class="cl-acc-cancel-btn" (click)="closeAccouchement()"
+          [disabled]="accouchementSubmitting">
+          Annuler
         </button>
-        <button *ngFor="let p of pages"
-          class="cl-page-btn cl-page-num"
-          [class.active]="p === page"
-          (click)="goToPage(p)">
-          {{ p + 1 }}
+        <button class="cl-acc-submit-btn"
+          [disabled]="accouchementForm.invalid || accouchementSubmitting || accouchementSuccess"
+          (click)="submitAccouchement()">
+          <span *ngIf="!accouchementSubmitting && !accouchementSuccess">
+            <i class="fas fa-save me-2"></i>Enregistrer
+          </span>
+          <span *ngIf="accouchementSubmitting">
+            <i class="fas fa-spinner fa-spin me-2"></i>Enregistrement…
+          </span>
+          <span *ngIf="accouchementSuccess">
+            <i class="fas fa-check me-2"></i>Enregistré !
+          </span>
         </button>
-        <button class="cl-page-btn" [disabled]="page >= totalPages - 1" (click)="goToPage(page + 1)">
-          <i class="fas fa-angle-right"></i>
-        </button>
-        <button class="cl-page-btn" [disabled]="page >= totalPages - 1" (click)="goToPage(totalPages - 1)">
-          <i class="fas fa-angle-double-right"></i>
-        </button>
-      </nav>
+      </div>
+
     </div>
   </div>
 

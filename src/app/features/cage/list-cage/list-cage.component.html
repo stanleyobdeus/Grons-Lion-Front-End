@@ -12,6 +12,12 @@
         <p class="cg-subtitle">{{ totalElements }} {{ 'CAGE.TOTAL' | translate }}</p>
       </div>
       <div class="cg-controls">
+        <div class="cg-search-wrap">
+          <i class="fas fa-search cg-search-icon"></i>
+          <input type="text" class="cg-search-input"
+            [(ngModel)]="searchTerm"
+            [placeholder]="'COMMON.SEARCH' | translate" />
+        </div>
         <select class="cg-page-size-select"
           [value]="pageSize" (change)="onPageSizeChange(+$any($event.target).value)">
           <option *ngFor="let s of pageSizeOptions" [value]="s">{{ s }} {{ 'COMMON.PER_PAGE' | translate }}</option>
@@ -55,7 +61,7 @@
             </tr>
 
             <!-- Vide -->
-            <tr *ngIf="!isLoading && dataSource.length === 0 && !errorMessage">
+            <tr *ngIf="!isLoading && filteredCages.length === 0 && !errorMessage">
               <td [attr.colspan]="headers.length" class="text-center py-5 text-muted">
                 <div class="empty-state">
                   <div class="empty-icon"><i class="fas fa-border-all"></i></div>
@@ -71,7 +77,7 @@
 
             <!-- Données -->
             <ng-container *ngIf="!isLoading">
-              <tr *ngFor="let cage of dataSource" class="row-data">
+              <tr *ngFor="let cage of filteredCages" class="row-data">
 
                 <!-- Photo -->
                 <td>

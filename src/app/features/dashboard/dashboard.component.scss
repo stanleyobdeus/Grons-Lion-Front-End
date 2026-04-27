@@ -178,15 +178,16 @@
 }
 
 .db-kpi-icon-wrap {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 0.95rem;
   flex-shrink: 0;
+  overflow: hidden;
 
   &.db-kpi-blue-deep  { background: linear-gradient(135deg, var(--clr-navy), var(--clr-blue-dark)); }
   &.db-kpi-blue-mid   { background: linear-gradient(135deg, var(--clr-blue-dark), var(--clr-blue)); }

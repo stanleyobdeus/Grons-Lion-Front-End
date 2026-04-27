@@ -21,6 +21,7 @@ export class ListCageComponent implements OnInit {
   private readonly translate          = inject(TranslateService);
 
   dataSource: CageDto[] = [];
+  searchTerm = '';
 
   currentPage     = 0;
   pageSize        = 10;
@@ -130,6 +131,17 @@ export class ListCageComponent implements OnInit {
     this.pageSize    = size;
     this.currentPage = 0;
     this.loadPage();
+  }
+
+  get filteredCages(): CageDto[] {
+    const term = this.searchTerm.toLowerCase().trim();
+    if (!term) return this.dataSource;
+    return this.dataSource.filter(c =>
+      c.nom?.toLowerCase().includes(term) ||
+      c.code?.toLowerCase().includes(term) ||
+      c.famerName?.toLowerCase().includes(term) ||
+      c.description?.toLowerCase().includes(term)
+    );
   }
 
   get pages(): number[] {

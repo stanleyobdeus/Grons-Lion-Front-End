@@ -1,3 +1,5 @@
+export type StatutCouplage = 'EN_ATTENTE' | 'ECHEC' | 'TERMINE';
+
 export interface CouplingDto {
   id: string;
 
@@ -18,13 +20,19 @@ export interface CouplingDto {
   dateAccouchementPrevu?: string;
   dateNotificationAccouchement?: string;
   note?: string;
-  pregnant: boolean;
-  freeToCoupling: boolean;
-  accouchementEnregistre: boolean;
+  statut: StatutCouplage;
 
   // Ferme
   famerId: string;
   famerName: string;
+}
+
+export interface AccouchementRequest {
+  couplingId: string;
+  dateAccouchement: string;
+  nombreBebeVivants: number;
+  nombreBebeMorts: number;
+  noteAccouchement?: string;
 }
 
 export interface CouplingPage {

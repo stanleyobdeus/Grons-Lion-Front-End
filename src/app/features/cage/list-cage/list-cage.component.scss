@@ -64,6 +64,36 @@
   flex-wrap: wrap;
 }
 
+.cg-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0 12px;
+  min-width: 200px;
+  backdrop-filter: blur(4px);
+}
+
+.cg-search-icon {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.cg-search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 7px 0;
+  width: 100%;
+  &::placeholder { color: rgba(255, 255, 255, 0.6); }
+}
+
 .cg-page-size-select {
   appearance: none;
   background: rgba(255, 255, 255, 0.15);
